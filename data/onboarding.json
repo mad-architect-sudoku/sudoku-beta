@@ -1,0 +1,963 @@
+{
+	"diagrams": {
+		"block": {
+			"grid": [
+				[
+					1.0,
+					2.0,
+					0.0,
+					0.0
+				],
+				[
+					3.0,
+					4.0,
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					0.0,
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					0.0,
+					0.0,
+					0.0
+				]
+			],
+			"hl_block": [
+				0.0,
+				0.0,
+				1.0,
+				1.0
+			],
+			"items": [
+				"toys_car",
+				"toys_cube",
+				"toys_ball",
+				"toys_bear"
+			],
+			"regions": [
+				[
+					0.0,
+					0.0,
+					1.0,
+					1.0
+				],
+				[
+					0.0,
+					0.0,
+					1.0,
+					1.0
+				],
+				[
+					2.0,
+					2.0,
+					3.0,
+					3.0
+				],
+				[
+					2.0,
+					2.0,
+					3.0,
+					3.0
+				]
+			]
+		},
+		"howto": {
+			"conflict": [
+				[
+					3.0,
+					1.0
+				],
+				[
+					1.0,
+					3.0
+				]
+			],
+			"grid": [
+				[
+					4.0,
+					2.0,
+					0.0,
+					3.0
+				],
+				[
+					3.0,
+					1.0,
+					0.0,
+					1.0
+				],
+				[
+					0.0,
+					0.0,
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					1.0,
+					0.0,
+					0.0
+				]
+			],
+			"items": [
+				"toys_car",
+				"toys_cube",
+				"toys_ball",
+				"toys_bear"
+			],
+			"notes": {
+				"2,3": [
+					2.0,
+					4.0
+				]
+			},
+			"regions": [
+				[
+					0.0,
+					0.0,
+					1.0,
+					1.0
+				],
+				[
+					0.0,
+					0.0,
+					1.0,
+					1.0
+				],
+				[
+					2.0,
+					2.0,
+					3.0,
+					3.0
+				],
+				[
+					2.0,
+					2.0,
+					3.0,
+					3.0
+				]
+			]
+		},
+		"jigsaw": {
+			"grid": [
+				[
+					1.0,
+					0.0,
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					0.0,
+					0.0,
+					1.0
+				],
+				[
+					0.0,
+					1.0,
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					0.0,
+					1.0,
+					0.0
+				]
+			],
+			"items": [
+				"sea_shell",
+				"sea_star",
+				"sea_pebble",
+				"sea_glass"
+			],
+			"regions": [
+				[
+					0.0,
+					0.0,
+					1.0,
+					1.0
+				],
+				[
+					0.0,
+					3.0,
+					3.0,
+					1.0
+				],
+				[
+					0.0,
+					3.0,
+					3.0,
+					1.0
+				],
+				[
+					2.0,
+					2.0,
+					2.0,
+					2.0
+				]
+			]
+		},
+		"rowcol": {
+			"grid": [
+				[
+					0.0,
+					0.0,
+					2.0,
+					0.0
+				],
+				[
+					1.0,
+					2.0,
+					4.0,
+					3.0
+				],
+				[
+					0.0,
+					0.0,
+					1.0,
+					0.0
+				],
+				[
+					0.0,
+					0.0,
+					3.0,
+					0.0
+				]
+			],
+			"hl_cols": [
+				2.0
+			],
+			"hl_rows": [
+				1.0
+			],
+			"items": [
+				"toys_car",
+				"toys_cube",
+				"toys_ball",
+				"toys_bear"
+			],
+			"regions": [
+				[
+					0.0,
+					0.0,
+					1.0,
+					1.0
+				],
+				[
+					0.0,
+					0.0,
+					1.0,
+					1.0
+				],
+				[
+					2.0,
+					2.0,
+					3.0,
+					3.0
+				],
+				[
+					2.0,
+					2.0,
+					3.0,
+					3.0
+				]
+			]
+		},
+		"stars": {
+			"stars": 3.0
+		}
+	},
+	"jit": {
+		"jigsaw": {
+			"badge": "onb.badge.jigsaw",
+			"btn": "onb.ok",
+			"diagram": "jigsaw",
+			"flag": "jigsaw_intro_seen",
+			"text": "onb.jigsaw"
+		}
+	},
+	"pages": [
+		{
+			"art": "akane_adult",
+			"badge": "onb.badge.story",
+			"btn": "onb.next",
+			"id": "intro",
+			"text": "onb.intro"
+		},
+		{
+			"badge": "onb.badge.rule1",
+			"btn": "onb.next",
+			"diagram": "rowcol",
+			"id": "rule1",
+			"text": "onb.rule1"
+		},
+		{
+			"badge": "onb.badge.rule2",
+			"btn": "onb.next",
+			"diagram": "block",
+			"id": "rule2",
+			"text": "onb.rule2"
+		},
+		{
+			"badge": "onb.badge.howto",
+			"btn": "onb.next",
+			"diagram": "howto",
+			"id": "howto",
+			"text": "onb.howto"
+		},
+		{
+			"badge": "onb.badge.stars",
+			"btn": "onb.start",
+			"diagram": "stars",
+			"id": "stars",
+			"text": "onb.stars"
+		}
+	],
+	"themes": {
+		"boardgames": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.boardgames.s1",
+					"text": "theme.boardgames.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.boardgames.s2",
+					"text": "theme.boardgames.d2"
+				}
+			],
+			"narr": "Семейные настольные игры",
+			"vn_bg": "res://assets/art/boardgames/boardgames_bg.png"
+		},
+		"books": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.books.s1",
+					"text": "theme.books.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.books.s2",
+					"text": "theme.books.d2"
+				}
+			],
+			"narr": "Коробки с книгами",
+			"vn_bg": "res://assets/art/books/books_bg.png"
+		},
+		"botanical": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.botanical.s1",
+					"text": "theme.botanical.d1"
+				},
+				{
+					"portrait": "mikan",
+					"speaker": "theme.botanical.s2",
+					"text": "theme.botanical.d2"
+				}
+			],
+			"narr": "Ботанический сад",
+			"vn_bg": "res://assets/art/botanical/botanical_bg.png"
+		},
+		"cattoys": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.cattoys.s1",
+					"text": "theme.cattoys.d1"
+				},
+				{
+					"portrait": "mikan",
+					"speaker": "theme.cattoys.s2",
+					"text": "theme.cattoys.d2"
+				}
+			],
+			"narr": "Кошачьи игрушки",
+			"vn_bg": "res://assets/art/cattoys/cattoys_bg.png"
+		},
+		"cityparks": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.cityparks.s1",
+					"text": "theme.cityparks.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.cityparks.s2",
+					"text": "theme.cityparks.d2"
+				}
+			],
+			"narr": "Парки и зоны отдыха",
+			"vn_bg": "res://assets/art/cityparks/cityparks_bg.png"
+		},
+		"coffee": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.coffee.s1",
+					"text": "theme.coffee.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.coffee.s2",
+					"text": "theme.coffee.d2"
+				}
+			],
+			"narr": "Подработка в кофейне",
+			"vn_bg": "res://assets/art/coffee/cafe_bg.png"
+		},
+		"coins": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.coins.s1",
+					"text": "theme.coins.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.coins.s2",
+					"text": "theme.coins.d2"
+				}
+			],
+			"narr": "Коллекция монет",
+			"vn_bg": "res://assets/art/coins/coins_bg.png"
+		},
+		"consoles": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.consoles.s1",
+					"text": "theme.consoles.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.consoles.s2",
+					"text": "theme.consoles.d2"
+				}
+			],
+			"narr": "Игровые приставки в антикафе",
+			"vn_bg": "res://assets/art/consoles/consoles_bg.png"
+		},
+		"construction": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.construction.s1",
+					"text": "theme.construction.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.construction.s2",
+					"text": "theme.construction.d2"
+				}
+			],
+			"narr": "Строительная площадка",
+			"vn_bg": "res://assets/art/construction/construction_bg.png"
+		},
+		"districts": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.districts.s1",
+					"text": "theme.districts.d1"
+				},
+				{
+					"portrait": "mikan",
+					"speaker": "theme.districts.s2",
+					"text": "theme.districts.d2"
+				}
+			],
+			"narr": "Городская среда",
+			"vn_bg": "res://assets/art/districts/districts_bg.png"
+		},
+		"dorm": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.dorm.s1",
+					"text": "theme.dorm.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.dorm.s2",
+					"text": "theme.dorm.d2"
+				}
+			],
+			"narr": "Комната в общежитии",
+			"vn_bg": "res://assets/art/dorm/dorm_bg.png"
+		},
+		"dreamhouse": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.dreamhouse.s1",
+					"text": "theme.dreamhouse.d1"
+				},
+				{
+					"portrait": "mikan",
+					"speaker": "theme.dreamhouse.s2",
+					"text": "theme.dreamhouse.d2"
+				}
+			],
+			"narr": "Финальный проект: Дом мечты",
+			"vn_bg": "res://assets/art/dreamhouse/dreamhouse_bg.png"
+		},
+		"expo": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.expo.s1",
+					"text": "theme.expo.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.expo.s2",
+					"text": "theme.expo.d2"
+				}
+			],
+			"narr": "Выставочный центр",
+			"vn_bg": "res://assets/art/expo/expo_bg.png"
+		},
+		"festival": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.festival.s1",
+					"text": "theme.festival.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.festival.s2",
+					"text": "theme.festival.d2"
+				}
+			],
+			"narr": "Фестиваль под открытым небом",
+			"vn_bg": "res://assets/art/festival/festival_bg.png"
+		},
+		"garden": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.garden.s1",
+					"text": "theme.garden.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.garden.s2",
+					"text": "theme.garden.d2"
+				}
+			],
+			"narr": "Огород",
+			"vn_bg": "res://assets/art/garden/garden_bg.png"
+		},
+		"hiking": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.hiking.s1",
+					"text": "theme.hiking.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.hiking.s2",
+					"text": "theme.hiking.d2"
+				}
+			],
+			"narr": "Семейный поход",
+			"vn_bg": "res://assets/art/hiking/hiking_bg.png"
+		},
+		"hospital": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.hospital.s1",
+					"text": "theme.hospital.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.hospital.s2",
+					"text": "theme.hospital.d2"
+				}
+			],
+			"narr": "План больницы",
+			"vn_bg": "res://assets/art/hospital/hospital_bg.png"
+		},
+		"instruments": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.instruments.s1",
+					"text": "theme.instruments.d1"
+				},
+				{
+					"portrait": "akane",
+					"speaker": "theme.instruments.s2",
+					"text": "theme.instruments.d2"
+				}
+			],
+			"narr": "Музыкальные инструменты в студии",
+			"vn_bg": "res://assets/art/instruments/instruments_bg.png"
+		},
+		"japanese": {
+			"dialogue": [
+				{
+					"portrait": "akane",
+					"speaker": "theme.japanese.s1",
+					"text": "theme.japanese.d1"
+				},
+				{
+					"portrait": "mikan",
+					"speaker": "theme.japanese.s2",
+					"text": "theme.japanese.d2"
+				}
+			],
+			"narr": "Японский обед",
+			"vn_bg": "res://assets/art/japanese/japanese_bg.png"
+},
+"library": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.library.s1",
+"text": "theme.library.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.library.s2",
+"text": "theme.library.d2"
+}
+],
+"narr": "Университетская библиотека",
+"vn_bg": "res://assets/art/library/library_bg.png"
+},
+"locker": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.locker.s1",
+"text": "theme.locker.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.locker.s2",
+"text": "theme.locker.d2"
+}
+],
+"narr": "Вещи в школьном шкафчике",
+"vn_bg": "res://assets/art/locker/locker_bg.png"
+},
+"museum": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.museum.s1",
+"text": "theme.museum.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.museum.s2",
+"text": "theme.museum.d2"
+}
+],
+"narr": "Музей",
+"vn_bg": "res://assets/art/museum/museum_bg.png"
+},
+"openspace": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.openspace.s1",
+"text": "theme.openspace.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.openspace.s2",
+"text": "theme.openspace.d2"
+}
+],
+"narr": "Офисное пространство",
+"vn_bg": "res://assets/art/openspace/openspace_bg.png"
+},
+"photos": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.photos.s1",
+"text": "theme.photos.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.photos.s2",
+"text": "theme.photos.d2"
+}
+],
+"narr": "Фотографии в семейном альбоме",
+"vn_bg": "res://assets/art/photos/photos_bg.png"
+},
+"plants": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.plants.s1",
+"text": "theme.plants.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.plants.s2",
+"text": "theme.plants.d2"
+}
+],
+"narr": "Оранжерея",
+"vn_bg": "res://assets/art/plants/plants_bg.png"
+},
+"port": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.port.s1",
+"text": "theme.port.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.port.s2",
+"text": "theme.port.d2"
+}
+],
+"narr": "Морской порт",
+"vn_bg": "res://assets/art/port/port_bg.png"
+},
+"school": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.school.s1",
+"text": "theme.school.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.school.s2",
+"text": "theme.school.d2"
+}
+],
+"narr": "Школьные принадлежности",
+"vn_bg": "res://assets/art/school/school_bg.png"
+},
+"sea": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.sea.s1",
+"text": "theme.sea.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.sea.s2",
+"text": "theme.sea.d2"
+}
+],
+"narr": "Поездка на море",
+"vn_bg": "res://assets/art/sea/sea_bg.png"
+},
+"sketches": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.sketches.s1",
+"text": "theme.sketches.d1"
+},
+{
+"portrait": "mikan",
+"speaker": "theme.sketches.s2",
+"text": "theme.sketches.d2"
+}
+],
+"narr": "Первые архитектурные наброски",
+"vn_bg": "res://assets/art/sketches/sketches_bg.png"
+},
+"souvenirs": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.souvenirs.s1",
+"text": "theme.souvenirs.d1"
+},
+{
+"portrait": "mikan",
+"speaker": "theme.souvenirs.s2",
+"text": "theme.souvenirs.d2"
+}
+],
+"narr": "Сувениры из путешествий",
+"vn_bg": "res://assets/art/souvenirs/souvenirs_bg.png"
+},
+"sport": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.sport.s1",
+"text": "theme.sport.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.sport.s2",
+"text": "theme.sport.d2"
+}
+],
+"narr": "Спортивный зал",
+"vn_bg": "res://assets/art/sport/sport_bg.png"
+},
+"stationery": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.stationery.s1",
+"text": "theme.stationery.d1"
+},
+{
+"portrait": "mikan",
+"speaker": "theme.stationery.s2",
+"text": "theme.stationery.d2"
+}
+],
+"narr": "Канцелярия на рабочем столе",
+"vn_bg": "res://assets/art/stationery/stationery_bg.png"
+},
+"study": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.study.s1",
+"text": "theme.study.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.study.s2",
+"text": "theme.study.d2"
+}
+],
+"narr": "Учебные материалы и чертежи",
+"vn_bg": "res://assets/art/study/study_bg.png"
+},
+"suitcases": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.suitcases.s1",
+"text": "theme.suitcases.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.suitcases.s2",
+"text": "theme.suitcases.d2"
+}
+],
+"narr": "Чемоданы на ленте в аэропорту",
+"vn_bg": "res://assets/art/suitcases/suitcases_bg.png"
+},
+"sweets": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.sweets.s1",
+"text": "theme.sweets.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.sweets.s2",
+"text": "theme.sweets.d2"
+}
+],
+"narr": "Сладости",
+"vn_bg": "res://assets/art/sweets/sweets_bg.png"
+},
+"tableware": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.tableware.s1",
+"text": "theme.tableware.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.tableware.s2",
+"text": "theme.tableware.d2"
+}
+],
+"narr": "Праздничный стол",
+"vn_bg": "res://assets/art/tableware/tableware_bg.png"
+},
+"tools": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.tools.s1",
+"text": "theme.tools.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.tools.s2",
+"text": "theme.tools.d2"
+}
+],
+"narr": "Инструменты архитектора",
+"vn_bg": "res://assets/art/tools/tools_bg.png"
+},
+"toys": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.toys.s1",
+"text": "theme.toys.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.toys.s2",
+"text": "theme.toys.d2"
+}
+],
+"narr": "Игрушки в детском саду",
+"vn_bg": "res://assets/art/toys/toys_bg.png"
+},
+"wardrobe": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.wardrobe.s1",
+"text": "theme.wardrobe.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.wardrobe.s2",
+"text": "theme.wardrobe.d2"
+}
+],
+"narr": "Вещи в гардеробе",
+"vn_bg": "res://assets/art/wardrobe/wardrobe_bg.png"
+},
+"warehouse": {
+"dialogue": [
+{
+"portrait": "akane",
+"speaker": "theme.warehouse.s1",
+"text": "theme.warehouse.d1"
+},
+{
+"portrait": "akane",
+"speaker": "theme.warehouse.s2",
+"text": "theme.warehouse.d2"
+}
+],
+"narr": "Склад логистической компании",
+"vn_bg": "res://assets/art/warehouse/warehouse_bg.png"
+}
+}
+}

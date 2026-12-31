@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://3chdvn8b6jkl"]
+
+[ext_resource type="Texture2D" uid="uid://dq28ln2ax4wld" path="res://assets/art/common/bg_title.png" id="1_g3eks"]
+[ext_resource type="Script" uid="uid://bpala4k32nae5" path="res://scenes/menu.gd" id="1_v86rl"]
+[ext_resource type="Texture2D" uid="uid://c4kb7eej31q35" path="res://assets/ui/gear.png" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://dacst1k8g7lji" path="res://assets/forAi/Akane_18pb.png" id="3_g3eks"]
+[ext_resource type="Texture2D" uid="uid://xhb0fg33bylx" path="res://assets/forAi/MikanAdult.png" id="4_g3eks"]
+[ext_resource type="Texture2D" uid="uid://b4ccmpnw04kjt" path="res://assets/art/common/logo_ru.png" id="4_mhnvy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sj058"]
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.9843137, 0.9529412, 0.89411765, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="Control" type="Control" unique_id=1892755868]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v86rl")
+
+[node name="Bg" type="TextureRect" parent="." unique_id=2136560502]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_g3eks")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Akane" type="TextureRect" parent="." unique_id=2124263555]
+custom_minimum_size = Vector2(400, 600)
+layout_mode = 1
+offset_left = 124.0
+offset_right = 734.0
+offset_bottom = 1086.9463
+texture = ExtResource("3_g3eks")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Mikan" type="TextureRect" parent="." unique_id=1211737543]
+layout_mode = 0
+offset_left = 567.0
+offset_top = 318.0
+offset_right = 891.0
+offset_bottom = 901.8196
+texture = ExtResource("4_g3eks")
+expand_mode = 1
+
+[node name="Logo" type="TextureRect" parent="." unique_id=356325694]
+texture_filter = 4
+layout_mode = 0
+offset_left = 121.0
+offset_top = 686.0
+offset_right = 958.0
+offset_bottom = 1070.0
+texture = ExtResource("4_mhnvy")
+expand_mode = 1
+
+[node name="BtnSettings" type="TextureButton" parent="." unique_id=1503544621]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -148.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 148.0
+grow_horizontal = 0
+texture_normal = ExtResource("1_vjb58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ProgressPanel" type="PanelContainer" parent="." unique_id=1368814772]
+custom_minimum_size = Vector2(960, 160)
+layout_mode = 1
+offset_left = 60.0
+offset_top = 1700.0
+offset_right = 100.0
+offset_bottom = 1740.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sj058")
+
+[node name="ProgressBox" type="VBoxContainer" parent="ProgressPanel" unique_id=29797514]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ActsLabel" type="Label" parent="ProgressPanel/ProgressBox" unique_id=788711669]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.18039216, 0.14509805, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="BarBg" type="ColorRect" parent="ProgressPanel/ProgressBox" unique_id=847340636]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+color = Color(0.9411765, 0.8509804, 0.70980394, 1)
+
+[node name="BarFill" type="ColorRect" parent="ProgressPanel/ProgressBox/BarBg" unique_id=629787816]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+color = Color(0.9607843, 0.77254903, 0.25882354, 1)
+
+[node name="Tagline" type="Label" parent="." unique_id=1620224616]
+custom_minimum_size = Vector2(960, 100)
+layout_mode = 1
+offset_left = 57.0
+offset_top = 1040.0
+offset_right = 1017.0
+offset_bottom = 1140.0
+theme_override_colors/font_color = Color(0.22745098, 0.18039216, 0.14509805, 1)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[connection signal="pressed" from="BtnSettings" to="." method="_on_btn_settings_pressed"]

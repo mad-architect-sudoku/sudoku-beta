@@ -1,0 +1,55 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Sudoku_Beta"
+run/main_scene="uid://3chdvn8b6jkl"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Levels="*uid://clhujvbp85g21"
+GameState="*uid://cea8xymfjvi4a"
+SaveSystem="*uid://bp7r4x38pogf7"
+SettingsUi="*uid://b1siceihgugjm"
+AdService="*uid://dx50u5j5h7ay6"
+Onboarding="*uid://bpeyuf72lo4ta"
+ShopUi="*uid://gjyasa8nwysj"
+GdharnessRuntime="res://gdharness/loader.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=360
+window/size/window_height_override=640
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=5
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/orca/plugin.cfg", "res://addons/gdharness_editor/plugin.cfg", "res://addons/auto_reload/plugin.cfg")
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

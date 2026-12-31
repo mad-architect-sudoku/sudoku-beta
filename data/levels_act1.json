@@ -1,0 +1,145 @@
+{
+  "name": "Акт 1 · Школьные годы",
+  "themes": [
+	{
+	  "id": "school",
+	  "name": "Школьные принадлежности",
+	  "items": ["school_backpack", "school_pencil", "school_notebook", "school_pencil_case", "school_sharpener", "school_markers"],
+	  "size": 6,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "hiking",
+	  "name": "Семейный поход",
+	  "items": ["hiking_tent", "hiking_mat", "hiking_pot", "hiking_compass", "hiking_mug", "hiking_flashlight"],
+	  "size": 6,
+	  "region_type": "classic",
+	  "bw": 2,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "coins",
+	  "name": "Коллекция монет",
+	  "items": ["coins_zeus", "coins_seahorse_bill", "coins_red_bill", "coins_rai_stone", "coins_green_bill", "coins_square_coin"],
+	  "size": 6,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "cattoys",
+	  "name": "Кошачьи игрушки",
+	  "items": ["cattoys_scratcher", "cattoys_yarn", "cattoys_laser", "cattoys_fish", "cattoys_mouse", "cattoys_teaser"],
+	  "size": 6,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "sport",
+	  "name": "Спортивный зал",
+	  "items": ["sport_stopwatch", "sport_basketball", "sport_dumbbell", "sport_jumprope", "sport_glove", "sport_puck"],
+	  "size": 6,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "boardgames",
+	  "name": "Семейные настольные игры",
+	  "items": ["boardgames_knight", "boardgames_cards", "boardgames_dice", "boardgames_meeple", "boardgames_puzzle", "boardgames_box"],
+	  "size": 6,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "tableware",
+	  "name": "Праздничный стол",
+	  "items": ["tableware_sake", "tableware_bowls", "tableware_steamer", "tableware_kyusu", "tableware_chopsticks", "tableware_bento"],
+	  "size": 6,
+	  "region_type": "classic",
+	  "bw": 2,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "locker",
+	  "name": "Вещи в школьном шкафчике",
+	  "items": ["locker_uwabaki", "locker_umbrella", "locker_uniform", "locker_mirror", "locker_schedule", "locker_watch"],
+	  "size": 6,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "sketches",
+	  "name": "Первые архитектурные наброски",
+	  "items": ["sketches_sketchbook", "sketches_pencils", "sketches_eraser", "sketches_watercolor", "sketches_pastels", "sketches_inkwell"],
+	  "size": 6,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "dorm",
+	  "name": "Комната в общежитии",
+	  "items": ["dorm_laptop", "dorm_kettle", "dorm_fan", "dorm_fridge", "dorm_lamp", "dorm_iron", "dorm_hairdryer", "dorm_books", "dorm_pillow"],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	}
+  ]
+}

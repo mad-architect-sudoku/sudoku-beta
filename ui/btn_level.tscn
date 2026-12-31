@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme.tres" id="1_j5ya3"]
+[ext_resource type="Script" path="res://ui/btn_level.gd" id="2_w707p"]
+
+[node name="BtnLevel" type="Button" unique_id=1476740543]
+custom_minimum_size = Vector2(240, 124)
+theme = ExtResource("1_j5ya3")
+script = ExtResource("2_w707p")
+
+[node name="Box" type="VBoxContainer" parent="." unique_id=76710745]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = -10.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Label" type="Label" parent="Box" unique_id=1676801919]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="Box" unique_id=1000372839]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="S1" type="TextureRect" parent="Box/Stars" unique_id=1476598823]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="S2" type="TextureRect" parent="Box/Stars" unique_id=758950521]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="S3" type="TextureRect" parent="Box/Stars" unique_id=2104472994]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lock" type="TextureRect" parent="Box" unique_id=283999112]
+visible = false
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

@@ -1,0 +1,3329 @@
+=== GODOT 4 PROJECT CONTEXT FOR AI ===
+ИНСТРУКЦИЯ ДЛЯ ИИ: Изучи структуру проекта, скрипты (.gd), сцены (.tscn) и образцы данных. При правках выдавай полный код изменяемых файлов или точные инструкции по узлам.
+
+=== PROJECT DIRECTORY TREE ===
+📄 .editorconfig
+📄 .gitattributes
+📄 .gitignore
+📁 assets/
+  📁 art/
+    📄 akane_vn.png
+    📄 akane_vn.png.import
+    📁 boardgames/
+      📄 boardgames_bg.png
+      📄 boardgames_bg.png.import
+    📁 books/
+      📄 books_bg.png
+      📄 books_bg.png.import
+    📁 botanical/
+      📄 botanical_bg.png
+      📄 botanical_bg.png.import
+    📁 cattoys/
+      📄 cattoys_bg.png
+      📄 cattoys_bg.png.import
+    📁 cityparks/
+      📄 cityparks_bg.png
+      📄 cityparks_bg.png.import
+    📁 coffee/
+      📄 barista.png
+      📄 barista.png.import
+      📄 cafe_bg.png
+      📄 cafe_bg.png.import
+    📁 coins/
+      📄 coins_bg.png
+      📄 coins_bg.png.import
+    📁 common/
+      📄 akane.png
+      📄 akane.png.import
+      📄 akane_body_ref.png
+      📄 akane_body_ref.png.import
+      📄 akane_child.png
+      📄 akane_child.png.import
+      📄 akane_child_2.png
+      📄 akane_child_2.png.import
+      📄 akane_full_cheerful.png
+      📄 akane_full_cheerful.png.import
+      📄 akane_full_confident.png
+      📄 akane_full_confident.png.import
+      📄 akane_full_surprised.png
+      📄 akane_full_surprised.png.import
+      📄 akane_full_warm.png
+      📄 akane_full_warm.png.import
+      📄 akane_vn.png
+      📄 akane_vn.png.import
+      📄 akane_vn2.png
+      📄 akane_vn2.png.import
+      📄 akane_vn3.png
+      📄 akane_vn3.png.import
+      📄 akane_vn4.png
+      📄 akane_vn4.png.import
+      📄 akane_vn5.png
+      📄 akane_vn5.png.import
+      📄 bg_title.png
+      📄 bg_title.png.import
+      📄 brother.png
+      📄 brother.png.import
+      📄 dad.png
+      📄 dad.png.import
+      📄 grandma.png
+      📄 grandma.png.import
+      📄 logo_en.png
+      📄 logo_en.png.import
+      📄 logo_ru.png
+      📄 logo_ru.png.import
+      📄 logo_ru_ref.png
+      📄 logo_ru_ref.png.import
+      📄 mikan.png
+      📄 mikan.png.import
+      📄 mikan_vn.png
+      📄 mikan_vn.png.import
+      📄 mom.png
+      📄 mom.png.import
+      📄 teacher.png
+      📄 teacher.png.import
+      📄 История об Аканэ Судоку - Общий.txt
+      📄 Снимок экрана 2026-12-16 194429.png
+      📄 Снимок экрана 2026-12-16 194429.png.import
+      📄 Снимок экрана 2026-12-16 194629.png
+      📄 Снимок экрана 2026-12-16 194629.png.import
+    📁 consoles/
+      📄 consoles_bg.png
+      📄 consoles_bg.png.import
+    📁 construction/
+      📄 construction_bg.png
+      📄 construction_bg.png.import
+    📁 districts/
+      📄 districts_bg.png
+      📄 districts_bg.png.import
+    📁 dorm/
+      📄 dorm_bg.png
+      📄 dorm_bg.png.import
+    📁 dreamhouse/
+      📄 dreamhouse_bg.png
+      📄 dreamhouse_bg.png.import
+    📁 expo/
+      📄 expo_bg.png
+      📄 expo_bg.png.import
+    📁 festival/
+      📄 festival_bg.png
+      📄 festival_bg.png.import
+    📁 garden/
+      📄 garden_bg.png
+      📄 garden_bg.png.import
+    📁 hiking/
+      📄 hiking_bg.png
+      📄 hiking_bg.png.import
+    📁 hospital/
+      📄 hospital_bg.png
+      📄 hospital_bg.png.import
+    📁 instruments/
+      📄 instruments_bg.png
+      📄 instruments_bg.png.import
+    📁 japanese/
+      📄 japanese_bg.png
+      📄 japanese_bg.png.import
+    📁 library/
+      📄 library_bg.png
+      📄 library_bg.png.import
+    📁 locker/
+      📄 locker_bg.png
+      📄 locker_bg.png.import
+    📁 museum/
+      📄 museum_bg.png
+      📄 museum_bg.png.import
+    📁 openspace/
+      📄 openspace_bg.png
+      📄 openspace_bg.png.import
+    📁 photos/
+      📄 photos_bg.png
+      📄 photos_bg.png.import
+    📁 plants/
+      📄 plants_bg.png
+      📄 plants_bg.png.import
+    📁 port/
+      📄 port_bg.png
+      📄 port_bg.png.import
+    📁 school/
+      📄 school_bg.png
+      📄 school_bg.png.import
+    📁 sea/
+      📄 sea_bg.png
+      📄 sea_bg.png.import
+    📁 sketches/
+      📄 sketches_bg.png
+      📄 sketches_bg.png.import
+    📁 souvenirs/
+      📄 home_bg.png
+      📄 home_bg.png.import
+      📄 home_bg2.png
+      📄 home_bg2.png.import
+      📄 souvenirs_bg.png
+      📄 souvenirs_bg.png.import
+    📁 sport/
+      📄 sport_bg.png
+      📄 sport_bg.png.import
+    📁 stationery/
+      📄 stationery_bg.png
+      📄 stationery_bg.png.import
+    📁 study/
+      📄 study_bg.png
+      📄 study_bg.png.import
+    📁 suitcases/
+      📄 suitcases_bg.png
+      📄 suitcases_bg.png.import
+    📁 sweets/
+      📄 sweets_bg.png
+      📄 sweets_bg.png.import
+    📁 tableware/
+      📄 tableware_bg.png
+      📄 tableware_bg.png.import
+    📁 tools/
+      📄 tools_bg.png
+      📄 tools_bg.png.import
+    📁 toys/
+      📄 toys_bg.png
+      📄 toys_bg.png.import
+    📁 wardrobe/
+      📄 wardrobe_bg.png
+      📄 wardrobe_bg.png.import
+    📁 warehouse/
+      📄 warehouse_bg.png
+      📄 warehouse_bg.png.import
+  📁 generated/
+    📄 8e2ad2d7f9e311f194c0fa77cc7ca323.jpg
+    📄 8e2ad2d7f9e311f194c0fa77cc7ca323.jpg.import
+    📄 akane_34.png
+    📄 akane_34.png.import
+    📄 akane_act3_sheet_2x2_fullbody.png
+    📄 akane_act3_sheet_2x2_fullbody.png.import
+    📄 akane_adult_swimsuit_fullbody_ref.png
+    📄 akane_adult_swimsuit_fullbody_ref.png.import
+    📄 akane_adult_swimsuit_ref_v2.png
+    📄 akane_adult_swimsuit_ref_v2.png.import
+    📄 akane_char.png
+    📄 akane_check.png
+    📄 akane_check.png.import
+    📄 akane_full_cheerful_v2.png
+    📄 akane_full_cheerful_v2.png.import
+    📄 akane_full_confident_v2.png
+    📄 akane_full_confident_v2.png.import
+    📄 akane_full_surprised_v2.png
+    📄 akane_full_surprised_v2.png.import
+    📄 akane_full_warm_v2.png
+    📄 akane_full_warm_v2.png.import
+    📄 akane_vn2_warm_thoughtful.png
+    📄 akane_vn2_warm_thoughtful.png.import
+    📄 akane_vn3_cheerful_wave.png
+    📄 akane_vn3_cheerful_wave.png.import
+    📄 akane_vn4_confident_calm.png
+    📄 akane_vn4_confident_calm.png.import
+    📄 akane_vn5_surprised_joy.png
+    📄 akane_vn5_surprised_joy.png.import
+    📄 akane_vn_check.png
+    📄 akane_vn_check.png.import
+    📄 barista_34.png
+    📄 barista_34.png.import
+    📄 barista_char.png
+    📄 barista_char.png.import
+    📄 barista_check.png
+    📄 barista_check.png.import
+    📄 cafe_bg.png
+    📄 cafe_bg.png.import
+    📄 coffee_americano.png
+    📄 coffee_americano.png.import
+    📄 coffee_americano_v2.png
+    📄 coffee_americano_v2.png.import
+    📄 coffee_americano_v3.png
+    📄 coffee_americano_v3.png.import
+    📄 coffee_cappuccino.png
+    📄 coffee_cappuccino.png.import
+    📄 coffee_cappuccino_v2.png
+    📄 coffee_cappuccino_v2.png.import
+    📄 coffee_cappuccino_v3.png
+    📄 coffee_check.png
+    📄 coffee_check.png.import
+    📄 coffee_check2.png
+    📄 coffee_check2.png.import
+    📄 coffee_cocoa.png
+    📄 coffee_cocoa.png.import
+    📄 coffee_cocoa_v2.png
+    📄 coffee_cocoa_v2.png.import
+    📄 coffee_espresso.png
+    📄 coffee_espresso.png.import
+    📄 coffee_espresso_v2.png
+    📄 coffee_espresso_v3.png
+    📄 coffee_espresso_v3.png.import
+    📄 coffee_iced.png
+    📄 coffee_iced.png.import
+    📄 coffee_iced_v2.png
+    📄 coffee_iced_v2.png.import
+    📄 coffee_latte.png
+    📄 coffee_latte.png.import
+    📄 coffee_latte_v2.png
+    📄 coffee_latte_v2.png.import
+    📄 coffee_latte_v3.png
+    📄 coffee_latte_v3.png.import
+    📄 coffee_matcha.png
+    📄 coffee_matcha.png.import
+    📄 coffee_matcha_v2.png
+    📄 coffee_matcha_v2.png.import
+    📄 coffee_matcha_v3.png
+    📄 coffee_matcha_v3.png.import
+    📄 coffee_raf.png
+    📄 coffee_raf.png.import
+    📄 coffee_raf_v2.png
+    📄 coffee_raf_v2.png.import
+    📄 coffee_raf_v3.png
+    📄 coffee_raf_v3.png.import
+    📄 coffee_size_check.png
+    📄 coffee_size_check.png.import
+    📄 coffee_size_check_v2.png
+    📄 coffee_size_check_v2.png.import
+    📄 coffee_size_check_v3.png
+    📄 coffee_size_check_v3.png.import
+    📄 coffee_tea.png
+    📄 coffee_tea.png.import
+    📄 coffee_tea_v2.png
+    📄 coffee_tea_v2.png.import
+    📄 coffee_teapot.png
+    📄 coffee_teapot.png.import
+    📄 home_bg.png
+    📄 home_bg.png.import
+    📄 home_room_bg.png
+    📄 home_room_bg.png.import
+    📄 icon_calendar_clean.png
+    📄 icon_calendar_clean.png.import
+    📄 icon_calendar_dark.png
+    📄 icon_calendar_dark.png.import
+    📄 icon_calendar_new.png
+    📄 icon_calendar_new.png.import
+    📄 icon_calendar_new_2.png
+    📄 icon_calendar_new_2.png.import
+    📄 icon_dice_clean.png
+    📄 icon_dice_clean.png.import
+    📄 icon_dice_dark.png
+    📄 icon_dice_dark.png.import
+    📄 icon_dice_new.png
+    📄 icon_dice_new.png.import
+    📄 icon_map_clean.png
+    📄 icon_map_clean.png.import
+    📄 icon_map_new.png
+    📄 icon_map_new.png.import
+    📄 icon_map_simple.png
+    📄 icon_map_simple.png.import
+    📄 logo_en.png
+    📄 logo_en.png.import
+    📄 logo_zoom.png
+    📄 logo_zoom.png.import
+    📄 mikan_box.png
+    📄 mikan_box.png.import
+    📄 mikan_vn.png
+    📄 mikan_vn.png.import
+    📄 portrait_akane_child.png
+    📄 portrait_akane_child.png.import
+    📄 portrait_akane_child_2.png
+    📄 portrait_akane_child_2.png.import
+    📄 portrait_brother.png
+    📄 portrait_brother.png.import
+    📄 portrait_dad.png
+    📄 portrait_dad.png.import
+    📄 portrait_grandma.png
+    📄 portrait_mom.png
+    📄 portrait_mom.png.import
+    📄 portrait_teacher.png
+    📄 portrait_teacher.png.import
+    📄 souvenir_bear_v1.png
+    📄 souvenir_bear_v1.png.import
+    📄 souvenir_bear_v2.png
+    📄 souvenir_bear_v2.png.import
+    📄 souvenir_bear_v7.png
+    📄 souvenir_eiffel_v1.png
+    📄 souvenir_eiffel_v1.png.import
+    📄 souvenir_eiffel_v2.png
+    📄 souvenir_eiffel_v7.png
+    📄 souvenir_eiffel_v7.png.import
+    📄 souvenir_globe_v1.png
+    📄 souvenir_globe_v1.png.import
+    📄 souvenir_globe_v2.png
+    📄 souvenir_globe_v2.png.import
+    📄 souvenir_globe_v3.png
+    📄 souvenir_globe_v3.png.import
+    📄 souvenir_globe_v4.png
+    📄 souvenir_globe_v4.png.import
+    📄 souvenir_globe_v7.png
+    📄 souvenir_globe_v7.png.import
+    📄 souvenir_keychain_v1.png
+    📄 souvenir_keychain_v1.png.import
+    📄 souvenir_keychain_v2.png
+    📄 souvenir_keychain_v2.png.import
+    📄 souvenir_keychain_v3.png
+    📄 souvenir_keychain_v3.png.import
+    📄 souvenir_keychain_v7.png
+    📄 souvenir_keychain_v7.png.import
+    📄 souvenir_matryoshka_v1.png
+    📄 souvenir_matryoshka_v1.png.import
+    📄 souvenir_matryoshka_v2.png
+    📄 souvenir_matryoshka_v2.png.import
+    📄 souvenir_matryoshka_v7.png
+    📄 souvenir_matryoshka_v7.png.import
+    📄 souvenir_mug_v1.png
+    📄 souvenir_mug_v1.png.import
+    📄 souvenir_mug_v1b.png
+    📄 souvenir_mug_v1b.png.import
+    📄 souvenir_mug_v2.png
+    📄 souvenir_mug_v2.png.import
+    📄 souvenir_mug_v7.png
+    📄 souvenir_mug_v7.png.import
+    📄 souvenir_nutcracker_v1.png
+    📄 souvenir_nutcracker_v2.png
+    📄 souvenir_nutcracker_v3.png
+    📄 souvenir_nutcracker_v3.png.import
+    📄 souvenir_nutcracker_v4.png
+    📄 souvenir_nutcracker_v4.png.import
+    📄 souvenir_nutcracker_v5.png
+    📄 souvenir_nutcracker_v5.png.import
+    📄 souvenir_nutcracker_v7.png
+    📄 souvenir_nutcracker_v7.png.import
+    📄 souvenir_postcard_v1.png
+    📄 souvenir_postcard_v1.png.import
+    📄 souvenir_postcard_v2.png
+    📄 souvenir_postcard_v3.png
+    📄 souvenir_postcard_v3.png.import
+    📄 souvenir_postcard_v4.png
+    📄 souvenir_postcard_v4.png.import
+    📄 souvenir_postcard_v5.png
+    📄 souvenir_postcard_v5.png.import
+    📄 souvenir_postcard_v6.png
+    📄 souvenir_postcard_v6.png.import
+    📄 souvenir_postcard_v7.png
+    📄 souvenir_postcard_v7.png.import
+    📄 souvenir_shell_v1.png
+    📄 souvenir_shell_v1.png.import
+    📄 souvenir_shell_v2.png
+    📄 souvenir_shell_v2.png.import
+    📄 souvenir_shell_v7.png
+    📄 ui_premium_crown.png
+    📄 ui_premium_crown.png.import
+    📄 vn_34_check.png
+    📄 vn_34_check.png.import
+    📄 vn_close_check.png
+    📄 vn_close_check.png.import
+    📄 vn_overlap_check.png
+    📄 vn_overlap_check.png.import
+    📄 vn_rebuild_check.png
+    📄 vn_rebuild_check.png.import
+    📄 vn_touch_check.png
+    📄 vn_touch_check.png.import
+  📁 items/
+    📁 boardgames/
+      📄 cards.png
+      📄 cards.png.import
+      📄 chess_knight.png
+      📄 chess_knight.png.import
+      📄 dice.png
+      📄 dice.png.import
+      📄 hourglass.png
+      📄 hourglass.png.import
+      📄 meeple.png
+      📄 meeple.png.import
+      📄 puzzle_piece.png
+      📄 puzzle_piece.png.import
+    📁 books/
+      📄 book_atlas.png
+      📄 book_atlas.png.import
+      📄 book_comic.png
+      📄 book_comic.png.import
+      📄 book_detective.png
+      📄 book_detective.png.import
+      📄 book_dictionary.png
+      📄 book_dictionary.png.import
+      📄 book_fairy.png
+      📄 book_fairy.png.import
+      📄 book_textbook.png
+      📄 book_textbook.png.import
+    📁 botanical/
+      📄 anthurium.png
+      📄 anthurium.png.import
+      📄 botanical_monstera.png
+      📄 botanical_monstera.png.import
+      📄 botanical_orchid.png
+      📄 botanical_orchid.png.import
+      📄 bougainvillea.png
+      📄 bougainvillea.png.import
+      📄 hanging_fern.png
+      📄 hanging_fern.png.import
+      📄 hydrangea.png
+      📄 hydrangea.png.import
+      📄 marigold.png
+      📄 marigold.png.import
+      📄 sunflower.png
+      📄 sunflower.png.import
+      📄 terrarium.png
+      📄 terrarium.png.import
+    📁 cattoys/
+      📄 catnip_pouch.png
+      📄 catnip_pouch.png.import
+      📄 feather_wand.png
+      📄 feather_wand.png.import
+      📄 fish_toy.png
+      📄 fish_toy.png.import
+      📄 mouse_car.png
+      📄 mouse_car.png.import
+      📄 scratching_post.png
+      📄 scratching_post.png.import
+      📄 yarn_ball.png
+      📄 yarn_ball.png.import
+    📁 cityparks/
+      📄 bush.png
+      📄 bush.png.import
+      📄 carousel.png
+      📄 carousel.png.import
+      📄 fountain.png
+      📄 fountain.png.import
+      📄 gazebo.png
+      📄 gazebo.png.import
+      📄 picnic_table.png
+      📄 picnic_table.png.import
+      📄 seesaw.png
+      📄 seesaw.png.import
+      📄 slide.png
+      📄 slide.png.import
+      📄 spring_rider.png
+      📄 spring_rider.png.import
+      📄 swings.png
+      📄 swings.png.import
+    📁 coffee/
+      📄 coffee_americano.png
+      📄 coffee_americano.png.import
+      📄 coffee_cappuccino.png
+      📄 coffee_cappuccino.png.import
+      📄 coffee_cocoa.png
+      📄 coffee_cocoa.png.import
+      📄 coffee_espresso.png
+      📄 coffee_espresso.png.import
+      📄 coffee_iced.png
+      📄 coffee_iced.png.import
+      📄 coffee_latte.png
+      📄 coffee_latte.png.import
+      📄 coffee_matcha.png
+      📄 coffee_matcha.png.import
+      📄 coffee_raf.png
+      📄 coffee_raf.png.import
+      📄 coffee_tea.png
+      📄 coffee_tea.png.import
+    📁 coins/
+      📄 coin_moon.png
+      📄 coin_moon.png.import
+      📄 coin_sun.png
+      📄 coin_sun.png.import
+      📄 note_oak.png
+      📄 note_oak.png.import
+      📄 note_owl.png
+      📄 note_owl.png.import
+      📄 note_seahorse.png
+      📄 note_seahorse.png.import
+      📄 note_volcano.png
+      📄 note_volcano.png.import
+    📁 consoles/
+      📄 arcade_stick.png
+      📄 arcade_stick.png.import
+      📄 dance_pad.png
+      📄 dance_pad.png.import
+      📄 gamepad.png
+      📄 gamepad.png.import
+      📄 gaming_keyboard.png
+      📄 gaming_keyboard.png.import
+      📄 handheld_console.png
+      📄 handheld_console.png.import
+      📄 light_gun.png
+      📄 light_gun.png.import
+      📄 racing_wheel.png
+      📄 racing_wheel.png.import
+      📄 retro_console.png
+      📄 retro_console.png.import
+      📄 vr_headset.png
+      📄 vr_headset.png.import
+      📄 vr_motion_controller.png
+      📄 vr_motion_controller.png.import
+    📁 construction/
+      📄 bulldozer.png
+      📄 bulldozer.png.import
+      📄 cement_mixer.png
+      📄 cement_mixer.png.import
+      📄 dump_truck.png
+      📄 dump_truck.png.import
+      📄 excavator.png
+      📄 excavator.png.import
+      📄 forklift.png
+      📄 forklift.png.import
+      📄 road_roller.png
+      📄 road_roller.png.import
+      📄 scissor_lift.png
+      📄 scissor_lift.png.import
+      📄 tower_crane.png
+      📄 tower_crane.png.import
+      📄 wheelbarrow.png
+      📄 wheelbarrow.png.import
+    📁 districts/
+      📄 bench_lamp.png
+      📄 bench_lamp.png.import
+      📄 bicycle.png
+      📄 bicycle.png.import
+      📄 brick_building.png
+      📄 brick_building.png.import
+      📄 mailbox.png
+      📄 mailbox.png.import
+      📄 monorail.png
+      📄 monorail.png.import
+      📄 shop_awning.png
+      📄 shop_awning.png.import
+      📄 taxi.png
+      📄 taxi.png.import
+      📄 traffic_light.png
+      📄 traffic_light.png.import
+      📄 tram.png
+      📄 tram.png.import
+    📁 dorm/
+      📄 alarm_clock.png
+      📄 alarm_clock.png.import
+      📄 dorm_book_stack.png
+      📄 dorm_book_stack.png.import
+      📄 electric_kettle.png
+      📄 electric_kettle.png.import
+      📄 fan.png
+      📄 fan.png.import
+      📄 hair_dryer.png
+      📄 hair_dryer.png.import
+      📄 pillow.png
+      📄 pillow.png.import
+      📄 plush_cat.png
+      📄 plush_cat.png.import
+      📄 table_lamp.png
+      📄 table_lamp.png.import
+      📄 tea_mug.png
+      📄 tea_mug.png.import
+    📁 dreamhouse/
+      📄 armchair.png
+      📄 armchair.png.import
+      📄 bathtub.png
+      📄 bathtub.png.import
+      📄 bookshelf.png
+      📄 bookshelf.png.import
+      📄 coffee_table.png
+      📄 coffee_table.png.import
+      📄 fireplace.png
+      📄 fireplace.png.import
+      📄 floor_lamp.png
+      📄 floor_lamp.png.import
+      📄 grand_piano.png
+      📄 grand_piano.png.import
+      📄 palm_tree.png
+      📄 palm_tree.png.import
+      📄 sofa.png
+      📄 sofa.png.import
+    📁 expo/
+      📄 banner_stand.png
+      📄 banner_stand.png.import
+      📄 booth_counter.png
+      📄 booth_counter.png.import
+      📄 display_shelf.png
+      📄 display_shelf.png.import
+      📄 expo_chair.png
+      📄 expo_chair.png.import
+      📄 hanging_sign.png
+      📄 hanging_sign.png.import
+      📄 info_kiosk.png
+      📄 info_kiosk.png.import
+      📄 pedestal_vase.png
+      📄 pedestal_vase.png.import
+      📄 rollup_banner.png
+      📄 rollup_banner.png.import
+      📄 spotlight.png
+      📄 spotlight.png.import
+    📁 festival/
+      📄 bamboo_flute.png
+      📄 bamboo_flute.png.import
+      📄 festival_lantern.png
+      📄 festival_lantern.png.import
+      📄 happi_coat.png
+      📄 happi_coat.png.import
+      📄 koinobori.png
+      📄 koinobori.png.import
+      📄 mikoshi.png
+      📄 mikoshi.png.import
+      📄 oni_mask.png
+      📄 oni_mask.png.import
+      📄 pinwheel.png
+      📄 pinwheel.png.import
+      📄 taiko_drum.png
+      📄 taiko_drum.png.import
+      📄 wagasa_umbrella.png
+      📄 wagasa_umbrella.png.import
+    📁 garden/
+      📄 beet.png
+      📄 beet.png.import
+      📄 cabbage.png
+      📄 cabbage.png.import
+      📄 carrot.png
+      📄 carrot.png.import
+      📄 cucumber.png
+      📄 cucumber.png.import
+      📄 onion.png
+      📄 onion.png.import
+      📄 tomato.png
+      📄 tomato.png.import
+    📁 hiking/
+      📄 backpack.png
+      📄 backpack.png.import
+      📄 backpack2.png
+      📄 backpack2.png.import
+      📄 lantern.png
+      📄 lantern.png.import
+      📄 lantern2.png
+      📄 lantern2.png.import
+      📄 mat.png
+      📄 mat.png.import
+      📄 mat2.png
+      📄 mat2.png.import
+      📄 mug.png
+      📄 mug.png.import
+      📄 mug2.png
+      📄 mug2.png.import
+      📄 poles.png
+      📄 poles.png.import
+      📄 poles2.png
+      📄 poles2.png.import
+      📄 tent.png
+      📄 tent.png.import
+      📄 tent3.png
+      📄 tent3.png.import
+    📁 hospital/
+      📄 first_aid_kit.png
+      📄 first_aid_kit.png.import
+      📄 hospital_bed.png
+      📄 hospital_bed.png.import
+      📄 medicine_bottles.png
+      📄 medicine_bottles.png.import
+      📄 microscope.png
+      📄 microscope.png.import
+      📄 oxygen_tank.png
+      📄 oxygen_tank.png.import
+      📄 siren_lamp.png
+      📄 siren_lamp.png.import
+      📄 stethoscope.png
+      📄 stethoscope.png.import
+      📄 surgical_lamp.png
+      📄 surgical_lamp.png.import
+      📄 wheelchair.png
+      📄 wheelchair.png.import
+    📁 instruments/
+      📄 accordion.png
+      📄 accordion.png.import
+      📄 drum.png
+      📄 drum.png.import
+      📄 flute.png
+      📄 flute.png.import
+      📄 french_horn.png
+      📄 french_horn.png.import
+      📄 grand_piano.png
+      📄 grand_piano.png.import
+      📄 guitar.png
+      📄 guitar.png.import
+      📄 saxophone.png
+      📄 saxophone.png.import
+      📄 trumpet.png
+      📄 trumpet.png.import
+      📄 violin.png
+      📄 violin.png.import
+    📁 japanese/
+      📄 edamame.png
+      📄 edamame.png.import
+      📄 ginger.png
+      📄 ginger.png.import
+      📄 maki.png
+      📄 maki.png.import
+      📄 onigiri.png
+      📄 onigiri.png.import
+      📄 sauce.png
+      📄 sauce.png.import
+      📄 tamago.png
+      📄 tamago.png.import
+    📁 library/
+      📄 bookmark.png
+      📄 bookmark.png.import
+      📄 cat_bookend.png
+      📄 cat_bookend.png.import
+      📄 hardcover_book.png
+      📄 hardcover_book.png.import
+      📄 library_book_stack.png
+      📄 library_book_stack.png.import
+      📄 library_card.png
+      📄 library_card.png.import
+      📄 library_notebook.png
+      📄 library_notebook.png.import
+      📄 open_book.png
+      📄 open_book.png.import
+      📄 reading_glasses.png
+      📄 reading_glasses.png.import
+      📄 scroll.png
+      📄 scroll.png.import
+    📁 locker/
+      📄 gym_bag.png
+      📄 gym_bag.png.import
+      📄 gym_uniform.png
+      📄 gym_uniform.png.import
+      📄 pencil_case.png
+      📄 pencil_case.png.import
+      📄 randoseru.png
+      📄 randoseru.png.import
+      📄 umbrella_case.png
+      📄 umbrella_case.png.import
+      📄 uwabaki.png
+      📄 uwabaki.png.import
+    📁 museum/
+      📄 amphora.png
+      📄 amphora.png.import
+      📄 dinosaur_skull.png
+      📄 dinosaur_skull.png.import
+      📄 globe.png
+      📄 globe.png.import
+      📄 katana.png
+      📄 katana.png.import
+      📄 knight_helmet.png
+      📄 knight_helmet.png.import
+      📄 museum_roman_coin.png
+      📄 museum_roman_coin.png.import
+      📄 pharaoh_mask.png
+      📄 pharaoh_mask.png.import
+      📄 telescope.png
+      📄 telescope.png.import
+      📄 totem_pole.png
+      📄 totem_pole.png.import
+    📁 openspace/
+      📄 desk_lamp_office.png
+      📄 desk_lamp_office.png.import
+      📄 filing_cabinet.png
+      📄 filing_cabinet.png.import
+      📄 keyboard.png
+      📄 keyboard.png.import
+      📄 monitor.png
+      📄 monitor.png.import
+      📄 office_chair.png
+      📄 office_chair.png.import
+      📄 office_desk.png
+      📄 office_desk.png.import
+      📄 office_phone.png
+      📄 office_phone.png.import
+      📄 office_plant.png
+      📄 office_plant.png.import
+      📄 printer.png
+      📄 printer.png.import
+    📁 photos/
+      📄 camera_flash.png
+      📄 camera_flash.png.import
+      📄 camera_lens.png
+      📄 camera_lens.png.import
+      📄 camera_strap.png
+      📄 camera_strap.png.import
+      📄 drone.png
+      📄 drone.png.import
+      📄 film_camera.png
+      📄 film_camera.png.import
+      📄 film_roll.png
+      📄 film_roll.png.import
+      📄 instant_camera.png
+      📄 instant_camera.png.import
+      📄 phone_tripod.png
+      📄 phone_tripod.png.import
+      📄 photo_album.png
+      📄 photo_album.png.import
+    📁 plants/
+      📄 bonsai.png
+      📄 bonsai.png.import
+      📄 cactus.png
+      📄 cactus.png.import
+      📄 fern.png
+      📄 fern.png.import
+      📄 geranium.png
+      📄 geranium.png.import
+      📄 lavender.png
+      📄 lavender.png.import
+      📄 monstera.png
+      📄 monstera.png.import
+      📄 orchid.png
+      📄 orchid.png.import
+      📄 snake_plant.png
+      📄 snake_plant.png.import
+      📄 watering_can.png
+      📄 watering_can.png.import
+    📁 port/
+      📄 anchor.png
+      📄 anchor.png.import
+      📄 cargo_ship.png
+      📄 cargo_ship.png.import
+      📄 containers.png
+      📄 containers.png.import
+      📄 ferry.png
+      📄 ferry.png.import
+      📄 harbor_crane.png
+      📄 harbor_crane.png.import
+      📄 life_buoy.png
+      📄 life_buoy.png.import
+      📄 lighthouse.png
+      📄 lighthouse.png.import
+      📄 sailboat.png
+      📄 sailboat.png.import
+      📄 tugboat.png
+      📄 tugboat.png.import
+    📁 school/
+      📄 school_backpack.png
+      📄 school_backpack.png.import
+      📄 school_markers.png
+      📄 school_markers.png.import
+      📄 school_notebook.png
+      📄 school_notebook.png.import
+      📄 school_pencil.png
+      📄 school_pencil.png.import
+      📄 school_pencil_case.png
+      📄 school_pencil_case.png.import
+      📄 school_sharpener.png
+      📄 school_sharpener.png.import
+    📁 sea/
+      📄 glass.png
+      📄 glass.png.import
+      📄 pebble.png
+      📄 pebble.png.import
+      📄 shell.png
+      📄 shell.png.import
+      📄 star.png
+      📄 star.png.import
+    📁 sketches/
+      📄 colored_pencils.png
+      📄 colored_pencils.png.import
+      📄 heart_eraser.png
+      📄 heart_eraser.png.import
+      📄 ink_bottle.png
+      📄 ink_bottle.png.import
+      📄 pencil_sharpener.png
+      📄 pencil_sharpener.png.import
+      📄 sketchbook.png
+      📄 sketchbook.png.import
+      📄 watercolor_palette.png
+      📄 watercolor_palette.png.import
+    📁 souvenirs/
+      📄 souvenir_bear.png
+      📄 souvenir_bear.png.import
+      📄 souvenir_eiffel.png
+      📄 souvenir_eiffel.png.import
+      📄 souvenir_globe.png
+      📄 souvenir_globe.png.import
+      📄 souvenir_keychain.png
+      📄 souvenir_keychain.png.import
+      📄 souvenir_matryoshka.png
+      📄 souvenir_matryoshka.png.import
+      📄 souvenir_mug.png
+      📄 souvenir_mug.png.import
+      📄 souvenir_nutcracker.png
+      📄 souvenir_nutcracker.png.import
+      📄 souvenir_postcard.png
+      📄 souvenir_postcard.png.import
+      📄 souvenir_shell.png
+      📄 souvenir_shell.png.import
+    📁 sport/
+      📄 basketball.png
+      📄 basketball.png.import
+      📄 bottle.png
+      📄 bottle.png.import
+      📄 dumbbell.png
+      📄 dumbbell.png.import
+      📄 helmet.png
+      📄 helmet.png.import
+      📄 jumprope.png
+      📄 jumprope.png.import
+      📄 soccer.png
+      📄 soccer.png.import
+    📁 stationery/
+      📄 ballpoint_pen.png
+      📄 ballpoint_pen.png.import
+      📄 correction_tape.png
+      📄 correction_tape.png.import
+      📄 eraser.png
+      📄 eraser.png.import
+      📄 highlighters.png
+      📄 highlighters.png.import
+      📄 paper_clips.png
+      📄 paper_clips.png.import
+      📄 scissors.png
+      📄 scissors.png.import
+      📄 stapler.png
+      📄 stapler.png.import
+      📄 sticky_notes.png
+      📄 sticky_notes.png.import
+      📄 tape_dispenser.png
+      📄 tape_dispenser.png.import
+    📁 study/
+      📄 abacus.png
+      📄 abacus.png.import
+      📄 desk_organizer.png
+      📄 desk_organizer.png.import
+      📄 fountain_pen.png
+      📄 fountain_pen.png.import
+      📄 globe.png
+      📄 globe.png.import
+      📄 magnifying_glass.png
+      📄 magnifying_glass.png.import
+      📄 school_bag.png
+      📄 school_bag.png.import
+      📄 set_square.png
+      📄 set_square.png.import
+      📄 sharpener_machine.png
+      📄 sharpener_machine.png.import
+      📄 textbook.png
+      📄 textbook.png.import
+    📁 suitcases/
+      📄 duffel_bag.png
+      📄 duffel_bag.png.import
+      📄 neck_pillow.png
+      📄 neck_pillow.png.import
+      📄 red_suitcase.png
+      📄 red_suitcase.png.import
+      📄 rolling_cabin.png
+      📄 rolling_cabin.png.import
+      📄 toiletry_bag.png
+      📄 toiletry_bag.png.import
+      📄 travel_backpack.png
+      📄 travel_backpack.png.import
+      📄 travel_pillow_blanket.png
+      📄 travel_pillow_blanket.png.import
+      📄 vintage_suitcase.png
+      📄 vintage_suitcase.png.import
+      📄 weekender_bag.png
+      📄 weekender_bag.png.import
+    📁 sweets/
+      📄 caramel.png
+      📄 caramel.png.import
+      📄 chocolate.png
+      📄 chocolate.png.import
+      📄 lollipop.png
+      📄 lollipop.png.import
+      📄 marmalade.png
+      📄 marmalade.png.import
+    📁 tableware/
+      📄 bento_box.png
+      📄 bento_box.png.import
+      📄 chopsticks.png
+      📄 chopsticks.png.import
+      📄 kyusu.png
+      📄 kyusu.png.import
+      📄 lacquer_bowls.png
+      📄 lacquer_bowls.png.import
+      📄 sake_set.png
+      📄 sake_set.png.import
+      📄 steamer.png
+      📄 steamer.png.import
+    📁 tools/
+      📄 adjustable_wrench.png
+      📄 adjustable_wrench.png.import
+      📄 claw_hammer.png
+      📄 claw_hammer.png.import
+      📄 cordless_drill.png
+      📄 cordless_drill.png.import
+      📄 hand_saw.png
+      📄 hand_saw.png.import
+      📄 pliers.png
+      📄 pliers.png.import
+      📄 screwdriver_set.png
+      📄 screwdriver_set.png.import
+      📄 spirit_level.png
+      📄 spirit_level.png.import
+      📄 tape_measure.png
+      📄 tape_measure.png.import
+      📄 toolbox.png
+      📄 toolbox.png.import
+    📁 toys/
+      📄 ball.png
+      📄 ball.png.import
+      📄 bear.png
+      📄 bear.png.import
+      📄 car.png
+      📄 car.png.import
+      📄 cube.png
+      📄 cube.png.import
+    📁 wardrobe/
+      📄 baseball_cap.png
+      📄 baseball_cap.png.import
+      📄 blazer.png
+      📄 blazer.png.import
+      📄 dress.png
+      📄 dress.png.import
+      📄 hoodie.png
+      📄 hoodie.png.import
+      📄 jeans.png
+      📄 jeans.png.import
+      📄 knitted_sweater.png
+      📄 knitted_sweater.png.import
+      📄 raincoat.png
+      📄 raincoat.png.import
+      📄 scarf.png
+      📄 scarf.png.import
+      📄 winter_coat.png
+      📄 winter_coat.png.import
+    📁 warehouse/
+      📄 barrels.png
+      📄 barrels.png.import
+      📄 box_stack.png
+      📄 box_stack.png.import
+      📄 conveyor.png
+      📄 conveyor.png.import
+      📄 crate_stack.png
+      📄 crate_stack.png.import
+      📄 forklift_pallet.png
+      📄 forklift_pallet.png.import
+      📄 hand_truck.png
+      📄 hand_truck.png.import
+      📄 ladder_platform.png
+      📄 ladder_platform.png.import
+      📄 pallet_jack.png
+      📄 pallet_jack.png.import
+      📄 shelving_rack.png
+      📄 shelving_rack.png.import
+  📁 patterns/
+    📄 crosses_large.png
+    📄 crosses_large.png.import
+    📄 crosses_medium.png
+    📄 crosses_medium.png.import
+    📄 crosses_small.png
+    📄 crosses_small.png.import
+    📄 diag_bl_large.png
+    📄 diag_bl_large.png.import
+    📄 diag_bl_medium.png
+    📄 diag_bl_medium.png.import
+    📄 diag_bl_small.png
+    📄 diag_bl_small.png.import
+    📄 diag_br_large.png
+    📄 diag_br_large.png.import
+    📄 diag_br_medium.png
+    📄 diag_br_medium.png.import
+    📄 diag_br_small.png
+    📄 diag_br_small.png.import
+    📄 dots_large.png
+    📄 dots_large.png.import
+    📄 dots_medium.png
+    📄 dots_medium.png.import
+    📄 dots_small.png
+    📄 dots_small.png.import
+    📄 grid_large.png
+    📄 grid_large.png.import
+    📄 grid_medium.png
+    📄 grid_medium.png.import
+    📄 grid_small.png
+    📄 grid_small.png.import
+    📄 stripes_h_large.png
+    📄 stripes_h_large.png.import
+    📄 stripes_h_medium.png
+    📄 stripes_h_medium.png.import
+    📄 stripes_h_small.png
+    📄 stripes_h_small.png.import
+    📄 stripes_v_large.png
+    📄 stripes_v_large.png.import
+    📄 stripes_v_medium.png
+    📄 stripes_v_medium.png.import
+    📄 stripes_v_small.png
+    📄 stripes_v_small.png.import
+    📄 waves_large.png
+    📄 waves_large.png.import
+    📄 waves_medium.png
+    📄 waves_medium.png.import
+    📄 waves_small.png
+    📄 waves_small.png.import
+    📄 zigzag_large.png
+    📄 zigzag_large.png.import
+    📄 zigzag_medium.png
+    📄 zigzag_medium.png.import
+    📄 zigzag_small.png
+    📄 zigzag_small.png.import
+  📁 ui/
+    📄 arrow_back.png
+    📄 arrow_back.png.import
+    📄 arrow_reset.png
+    📄 arrow_reset.png.import
+    📄 coin.png
+    📄 coin.png.import
+    📄 error_ui.png
+    📄 error_ui.png.import
+    📄 gear.png
+    📄 gear.png.import
+    📄 gem.png
+    📄 gem.png.import
+    📄 hint_ad.png
+    📄 hint_ad.png.import
+    📄 hint_pay.png
+    📄 hint_pay.png.import
+    📄 icon_calendar.png
+    📄 icon_calendar.png.import
+    📄 icon_check.png
+    📄 icon_check.png.import
+    📄 icon_close.png
+    📄 icon_close.png.import
+    📄 icon_crown.png
+    📄 icon_crown.png.import
+    📄 icon_dice.png
+    📄 icon_dice.png.import
+    📄 icon_map.png
+    📄 icon_map.png.import
+    📄 icon_play.png
+    📄 icon_play.png.import
+    📄 lock.png
+    📄 lock.png.import
+    📄 notes.png
+    📄 notes.png.import
+    📄 plus.png
+    📄 plus.png.import
+    📄 star_gold.png
+    📄 star_gold.png.import
+    📄 star_gray.png
+    📄 star_gray.png.import
+📁 backup/
+  📄 levels_act1.original.json
+📁 data/
+  📄 catalog.json
+  📄 config.json
+  📄 dialogues.json
+  📁 lang/
+    📄 en.json
+    📄 ru.json
+  📄 levels_act0.json
+  📄 levels_act1.json
+  📄 levels_act2.json
+  📄 levels_act3.json
+  📄 onboarding.json
+📄 export_presets.cfg
+📄 icon.svg
+📄 icon.svg.import
+📄 pictureContext.txt
+📄 project.godot
+📄 ru.json
+📁 scenes/
+  📄 board.tscn
+  📄 map.gd
+  📄 map.gd.uid
+  📄 map.tscn
+  📄 menu.gd
+  📄 menu.gd.uid
+  📄 menu.tscn
+  📁 parts/
+    📄 cell.tscn
+  📁 test/
+    📄 test_levels.tscn
+    📄 test_regions.tscn
+📁 screensForAi/
+  📄 0fb53c34304ed6915860205856018fca.png
+  📄 0fb53c34304ed6915860205856018fca.png.import
+  📄 24d16c63aa63acfc69986160358beaf8.png
+  📄 24d16c63aa63acfc69986160358beaf8.png.import
+  📄 30bffaef43a19ae4258ff772e2f677f0.png
+  📄 30bffaef43a19ae4258ff772e2f677f0.png.import
+  📄 3ba20f95b98a8f9e925021de379bd722.png
+  📄 3ba20f95b98a8f9e925021de379bd722.png.import
+  📄 3ec4dbc33379e9367126ac34ec219b88.png
+  📄 3ec4dbc33379e9367126ac34ec219b88.png.import
+  📄 48d64c5b302ec191476011f05cbcd052.png
+  📄 48d64c5b302ec191476011f05cbcd052.png.import
+  📄 4ee34a26171218f343c6ed31a5369b72.png
+  📄 4ee34a26171218f343c6ed31a5369b72.png.import
+  📄 5b4da9a1cc64e4af9d9ecb8b686f5e6a.png
+  📄 5b4da9a1cc64e4af9d9ecb8b686f5e6a.png.import
+  📄 5bc7db0389d3b5f98b422cafa1d08bf1.png
+  📄 5bc7db0389d3b5f98b422cafa1d08bf1.png.import
+  📄 5c2df2a93b18cf4d3d013ea0d23d80d1.png
+  📄 5c2df2a93b18cf4d3d013ea0d23d80d1.png.import
+  📄 624eec0288e5ada4c78caf7a722c10fc.png
+  📄 624eec0288e5ada4c78caf7a722c10fc.png.import
+  📄 6cc07ada3f8cb3656753e94e845f18d9.png
+  📄 6cc07ada3f8cb3656753e94e845f18d9.png.import
+  📄 6d18e997937649f341cec7288ae9394d.png
+  📄 6d18e997937649f341cec7288ae9394d.png.import
+  📄 768d7389ba4466d9d580c9f0271a6680.png
+  📄 768d7389ba4466d9d580c9f0271a6680.png.import
+  📄 7e97db86348d5d9d40f4acc2123560c4.png
+  📄 7e97db86348d5d9d40f4acc2123560c4.png.import
+  📄 86813c944bbe1f2f2dbe8f4009373fa4.png
+  📄 86813c944bbe1f2f2dbe8f4009373fa4.png.import
+  📄 87a15b85fddf1d7aece222f38d5d4d2f.png
+  📄 87a15b85fddf1d7aece222f38d5d4d2f.png.import
+  📄 8f37729a5d49010639401d2a30f42f46.png
+  📄 8f37729a5d49010639401d2a30f42f46.png.import
+  📄 93eee16f95f53a5b7cfca64b921a732f.png
+  📄 93eee16f95f53a5b7cfca64b921a732f.png.import
+  📄 9648f6514ebc69585c24db7a7b7eb706.png
+  📄 9648f6514ebc69585c24db7a7b7eb706.png.import
+  📄 97b8ae266b9e1fc7b8e261ac475ca6fb.png
+  📄 97b8ae266b9e1fc7b8e261ac475ca6fb.png.import
+  📄 9bbda5b9e8d2e66e0cf75bcdba031b78.png
+  📄 9bbda5b9e8d2e66e0cf75bcdba031b78.png.import
+  📄 9ed10ed983a0be4e8bb4a33790ef48c0.png
+  📄 9ed10ed983a0be4e8bb4a33790ef48c0.png.import
+  📄 a145c887d4ad15f8e47356be86086762.png
+  📄 a145c887d4ad15f8e47356be86086762.png.import
+  📄 a2b7942fe74a57b7930f56d3f0d6f4d2.png
+  📄 a2b7942fe74a57b7930f56d3f0d6f4d2.png.import
+  📄 a9f61907ab6cf869d97742eb6da045a0.png
+  📄 a9f61907ab6cf869d97742eb6da045a0.png.import
+  📄 ad01b90adf9156e35f2b4483fc7f6a23.png
+  📄 ad01b90adf9156e35f2b4483fc7f6a23.png.import
+  📄 b33bdea3efb51eaea9b5a9542e7a331e.png
+  📄 b33bdea3efb51eaea9b5a9542e7a331e.png.import
+  📄 bb8383215bb47784cf70f8c60956bb61-visible-fallback.png
+  📄 bb8383215bb47784cf70f8c60956bb61-visible-fallback.png.import
+  📄 c580e2dda063d097909f5940b6699683.png
+  📄 c580e2dda063d097909f5940b6699683.png.import
+  📄 c72bfcf521e7d16fd945693778a4d014.png
+  📄 c72bfcf521e7d16fd945693778a4d014.png.import
+  📄 c8bc05e3a8ad2f808261594cbb7d67b9.png
+  📄 c8bc05e3a8ad2f808261594cbb7d67b9.png.import
+  📄 cffc4057a339bc8118b67e89d5a9eb9f (1).png
+  📄 cffc4057a339bc8118b67e89d5a9eb9f (1).png.import
+  📄 d8ad34c926fbfbd8bc0c9761e5b67de6.png
+  📄 d8ad34c926fbfbd8bc0c9761e5b67de6.png.import
+  📄 e220374a1be3c016accc776c554b548b.png
+  📄 e220374a1be3c016accc776c554b548b.png.import
+  📄 ea3e67d2b95f0717093b2749dff80f53.png
+  📄 ea3e67d2b95f0717093b2749dff80f53.png.import
+  📄 ec8c356b5beeb307a202fe68031d73f8.png
+  📄 ec8c356b5beeb307a202fe68031d73f8.png.import
+  📄 ed21c35346aa1164f5306a461b8ad831.png
+  📄 ed21c35346aa1164f5306a461b8ad831.png.import
+  📄 f00d2908f70870f2e8365169b8c46287.png
+  📄 f00d2908f70870f2e8365169b8c46287.png.import
+  📄 museum_fix_preview.png
+  📄 museum_fix_preview.png.import
+  📄 sheet_br_corner.png
+  📄 sheet_br_corner.png.import
+  📄 taxi_current.png.import
+  📄 taxi_fixed.png.import
+  📄 taxi_frontarch.png.import
+  📄 taxi_full_src.png.import
+  📄 taxi_rearch.png.import
+  📄 taxi_source.png.import
+  📄 totem_bench_gap.png
+  📄 totem_bench_gap.png.import
+  📄 totem_br.png
+  📄 totem_br.png.import
+  📄 totem_check2.png
+  📄 totem_check2.png.import
+  📄 totem_check3.png
+  📄 totem_check3.png.import
+  📄 totem_check4.png
+  📄 totem_check4.png.import
+  📄 totem_check5.png
+  📄 totem_check5.png.import
+  📄 totem_check6.png
+  📄 totem_check6.png.import
+  📄 totem_now.png
+  📄 totem_now.png.import
+📁 scripts/
+  📄 board.gd
+  📄 board.gd.uid
+  📁 board/
+    📄 board_audio.gd
+    📄 board_audio.gd.uid
+    📄 board_badges.gd
+    📄 board_badges.gd.uid
+    📄 board_grid.gd
+    📄 board_grid.gd.uid
+    📄 board_hud.gd
+    📄 board_hud.gd.uid
+    📄 board_input.gd
+    📄 board_input.gd.uid
+    📄 board_layout.gd
+    📄 board_layout.gd.uid
+    📄 board_test.gd
+    📄 board_test.gd.uid
+    📄 board_tray.gd
+    📄 board_tray.gd.uid
+    📄 board_win.gd
+    📄 board_win.gd.uid
+    📄 sfx.gd
+    📄 sfx.gd.uid
+  📁 logic/
+    📄 ad_service.gd
+    📄 ad_service.gd.uid
+    📄 campaign.gd
+    📄 campaign.gd.uid
+    📄 game_config.gd
+    📄 game_config.gd.uid
+    📄 game_state.gd
+    📄 game_state.gd.uid
+    📄 generator.gd
+    📄 generator.gd.uid
+    📄 generator_test.gd
+    📄 generator_test.gd.uid
+    📄 level_data.gd
+    📄 level_data.gd.uid
+    📄 loc.gd
+    📄 loc.gd.uid
+    📄 logic_test.gd
+    📄 logic_test.gd.uid
+    📄 regions_gen.gd
+    📄 regions_gen.gd.uid
+    📄 regions_test.gd
+    📄 regions_test.gd.uid
+    📄 rules.gd
+    📄 rules.gd.uid
+    📄 save_system.gd
+    📄 save_system.gd.uid
+    📄 solver.gd
+    📄 solver.gd.uid
+  📁 test/
+    📄 test_levels.gd
+    📄 test_levels.gd.uid
+  📁 tools/
+    📄 make_cleanup.gd
+    📄 make_cleanup.gd.uid
+    📄 make_data.gd
+    📄 make_data.gd.uid
+    📄 make_souvenir_icons.gd
+    📄 make_souvenir_icons.gd.uid
+    📄 make_souvenir_icons.tscn
+    📄 make_souvenir_levels.gd
+    📄 make_souvenir_levels.gd.uid
+    📄 make_souvenir_levels.tscn
+    📄 make_ui_kit.gd
+    📄 make_ui_kit.gd.uid
+    📄 make_ui_kit2.gd
+    📄 make_ui_kit2.gd.uid
+    📄 make_variants.gd
+    📄 make_variants.gd.uid
+    📄 reimport_dense248.tscn
+    📄 reimport_home.tscn
+    📄 reimport_home2.tscn
+    📄 reimport_openspace_once.tscn
+    📄 reimport_portraits_tmp.tscn
+    📄 reimport_scratch.tscn
+    📄 temp.tscn
+  📁 ui/
+    📄 onboarding.gd
+    📄 onboarding.gd.uid
+    📄 safe_area.gd
+    📄 safe_area.gd.uid
+    📄 safe_area_container.gd
+    📄 safe_area_container.gd.uid
+    📄 settings_ui.gd
+    📄 settings_ui.gd.uid
+    📄 shop_ui.gd
+    📄 shop_ui.gd.uid
+    📄 sky.gd
+    📄 sky.gd.uid
+📁 ui/
+  📄 btn_icon.gd
+  📄 btn_icon.gd.uid
+  📄 btn_icon.tscn
+  📄 btn_level.gd
+  📄 btn_level.gd.uid
+  📄 btn_level.tscn
+  📄 btn_primary.gd
+  📄 btn_primary.gd.uid
+  📄 btn_primary.tscn
+  📄 theme.tres
+  📁 variants/ [1200+ pregenerated sudoku variants skipped]
+
+=== FILE MANIFEST (path | bytes | type | resolution) ===
+.editorconfig | 33 | BIN
+.gitattributes | 80 | BIN
+.gitignore | 46 | BIN
+assets/art/akane_vn.png | 574417 | BIN | 475x1024
+assets/art/akane_vn.png.import | 939 | BIN
+assets/art/boardgames/boardgames_bg.png | 1234071 | BIN | 720x1280
+assets/art/boardgames/boardgames_bg.png.import | 965 | BIN
+assets/art/books/books_bg.png | 1415485 | BIN | 720x1280
+assets/art/books/books_bg.png.import | 944 | BIN
+assets/art/botanical/botanical_bg.png | 1755653 | BIN | 720x1280
+assets/art/botanical/botanical_bg.png.import | 961 | BIN
+assets/art/cattoys/cattoys_bg.png | 1434124 | BIN | 720x1280
+assets/art/cattoys/cattoys_bg.png.import | 953 | BIN
+assets/art/cityparks/cityparks_bg.png | 1506968 | BIN | 720x1280
+assets/art/cityparks/cityparks_bg.png.import | 961 | BIN
+assets/art/coffee/barista.png | 399801 | BIN | 423x1024
+assets/art/coffee/barista.png.import | 942 | BIN
+assets/art/coffee/cafe_bg.png | 1653740 | BIN | 720x1280
+assets/art/coffee/cafe_bg.png.import | 943 | BIN
+assets/art/coins/coins_bg.png | 1798133 | BIN | 720x1280
+assets/art/coins/coins_bg.png.import | 945 | BIN
+assets/art/common/akane.png | 864170 | BIN | 800x1200
+assets/art/common/akane.png.import | 937 | BIN
+assets/art/common/akane_body_ref.png | 307311 | BIN | 280x1024
+assets/art/common/akane_body_ref.png.import | 964 | BIN
+assets/art/common/akane_child.png | 283230 | BIN | 512x512
+assets/art/common/akane_child.png.import | 954 | BIN
+assets/art/common/akane_child_2.png | 314482 | BIN | 512x512
+assets/art/common/akane_child_2.png.import | 961 | BIN
+assets/art/common/akane_full_cheerful.png | 359411 | BIN | 297x960
+assets/art/common/akane_full_cheerful.png.import | 978 | BIN
+assets/art/common/akane_full_confident.png | 258451 | BIN | 232x960
+assets/art/common/akane_full_confident.png.import | 981 | BIN
+assets/art/common/akane_full_surprised.png | 357758 | BIN | 421x960
+assets/art/common/akane_full_surprised.png.import | 982 | BIN
+assets/art/common/akane_full_warm.png | 331493 | BIN | 246x960
+assets/art/common/akane_full_warm.png.import | 967 | BIN
+assets/art/common/akane_vn.png | 574417 | BIN | 475x1024
+assets/art/common/akane_vn.png.import | 946 | BIN
+assets/art/common/akane_vn2.png | 533217 | BIN | 397x960
+assets/art/common/akane_vn2.png.import | 949 | BIN
+assets/art/common/akane_vn3.png | 572529 | BIN | 480x960
+assets/art/common/akane_vn3.png.import | 948 | BIN
+assets/art/common/akane_vn4.png | 406591 | BIN | 366x960
+assets/art/common/akane_vn4.png.import | 949 | BIN
+assets/art/common/akane_vn5.png | 609805 | BIN | 680x960
+assets/art/common/akane_vn5.png.import | 948 | BIN
+assets/art/common/bg_title.png | 1693249 | BIN | 1536x2752
+assets/art/common/bg_title.png.import | 945 | BIN
+assets/art/common/brother.png | 249228 | BIN | 512x512
+assets/art/common/brother.png.import | 943 | BIN
+assets/art/common/dad.png | 279887 | BIN | 512x512
+assets/art/common/dad.png.import | 931 | BIN
+assets/art/common/grandma.png | 299694 | BIN | 512x512
+assets/art/common/grandma.png.import | 943 | BIN
+assets/art/common/logo_en.png | 1100626 | BIN | 1600x800
+assets/art/common/logo_en.png.import | 942 | BIN
+assets/art/common/logo_ru.png | 1972936 | BIN | 2752x1200
+assets/art/common/logo_ru.png.import | 942 | BIN
+assets/art/common/logo_ru_ref.png | 938642 | BIN | 1600x800
+assets/art/common/logo_ru_ref.png.import | 955 | BIN
+assets/art/common/mikan.png | 2614078 | BIN | 1792x2400
+assets/art/common/mikan.png.import | 937 | BIN
+assets/art/common/mikan_vn.png | 1199737 | BIN | 1157x1024
+assets/art/common/mikan_vn.png.import | 945 | BIN
+assets/art/common/mom.png | 247106 | BIN | 512x512
+assets/art/common/mom.png.import | 930 | BIN
+assets/art/common/teacher.png | 259893 | BIN | 512x512
+assets/art/common/teacher.png.import | 943 | BIN
+assets/art/common/История об Аканэ Судоку - Общий.txt | 21170 | TEXT
+assets/art/common/Снимок экрана 2026-12-16 194429.png | 373798 | BIN | 581x747
+assets/art/common/Снимок экрана 2026-12-16 194429.png.import | 1051 | BIN
+assets/art/common/Снимок экрана 2026-12-16 194629.png | 599012 | BIN | 557x897
+assets/art/common/Снимок экрана 2026-12-16 194629.png.import | 1051 | BIN
+assets/art/consoles/consoles_bg.png | 1274320 | BIN | 720x1280
+assets/art/consoles/consoles_bg.png.import | 956 | BIN
+assets/art/construction/construction_bg.png | 1333507 | BIN | 720x1280
+assets/art/construction/construction_bg.png.import | 973 | BIN
+assets/art/districts/districts_bg.png | 1678634 | BIN | 720x1280
+assets/art/districts/districts_bg.png.import | 961 | BIN
+assets/art/dorm/dorm_bg.png | 1227417 | BIN | 720x1280
+assets/art/dorm/dorm_bg.png.import | 941 | BIN
+assets/art/dreamhouse/dreamhouse_bg.png | 1178841 | BIN | 720x1280
+assets/art/dreamhouse/dreamhouse_bg.png.import | 965 | BIN
+assets/art/expo/expo_bg.png | 1373655 | BIN | 720x1280
+assets/art/expo/expo_bg.png.import | 941 | BIN
+assets/art/festival/festival_bg.png | 1753531 | BIN | 720x1280
+assets/art/festival/festival_bg.png.import | 957 | BIN
+assets/art/garden/garden_bg.png | 1746564 | BIN | 720x1280
+assets/art/garden/garden_bg.png.import | 949 | BIN
+assets/art/hiking/hiking_bg.png | 1385913 | BIN | 720x1280
+assets/art/hiking/hiking_bg.png.import | 948 | BIN
+assets/art/hospital/hospital_bg.png | 1154030 | BIN | 720x1280
+assets/art/hospital/hospital_bg.png.import | 957 | BIN
+assets/art/instruments/instruments_bg.png | 1276788 | BIN | 720x1280
+assets/art/instruments/instruments_bg.png.import | 969 | BIN
+assets/art/japanese/japanese_bg.png | 1203544 | BIN | 720x1280
+assets/art/japanese/japanese_bg.png.import | 957 | BIN
+assets/art/library/library_bg.png | 1211840 | BIN | 720x1280
+assets/art/library/library_bg.png.import | 953 | BIN
+assets/art/locker/locker_bg.png | 1141695 | BIN | 720x1280
+assets/art/locker/locker_bg.png.import | 949 | BIN
+assets/art/museum/museum_bg.png | 1466986 | BIN | 720x1280
+assets/art/museum/museum_bg.png.import | 949 | BIN
+assets/art/openspace/openspace_bg.png | 1176127 | BIN | 720x1280
+assets/art/openspace/openspace_bg.png.import | 961 | BIN
+assets/art/photos/photos_bg.png | 1541495 | BIN | 720x1280
+assets/art/photos/photos_bg.png.import | 949 | BIN
+assets/art/plants/plants_bg.png | 1588907 | BIN | 720x1280
+assets/art/plants/plants_bg.png.import | 949 | BIN
+assets/art/port/port_bg.png | 1340581 | BIN | 720x1280
+assets/art/port/port_bg.png.import | 941 | BIN
+assets/art/school/school_bg.png | 1050036 | BIN | 720x1280
+assets/art/school/school_bg.png.import | 949 | BIN
+assets/art/sea/sea_bg.png | 1637516 | BIN | 720x1280
+assets/art/sea/sea_bg.png.import | 937 | BIN
+assets/art/sketches/sketches_bg.png | 1334459 | BIN | 720x1280
+assets/art/sketches/sketches_bg.png.import | 957 | BIN
+assets/art/souvenirs/home_bg.png | 1634481 | BIN | 720x1280
+assets/art/souvenirs/home_bg.png.import | 945 | BIN
+assets/art/souvenirs/home_bg2.png | 1713286 | BIN | 720x1280
+assets/art/souvenirs/home_bg2.png.import | 949 | BIN
+assets/art/souvenirs/souvenirs_bg.png | 1654994 | BIN | 720x1280
+assets/art/souvenirs/souvenirs_bg.png.import | 961 | BIN
+assets/art/sport/sport_bg.png | 1438783 | BIN | 720x1280
+assets/art/sport/sport_bg.png.import | 944 | BIN
+assets/art/stationery/stationery_bg.png | 1403998 | BIN | 720x1280
+assets/art/stationery/stationery_bg.png.import | 965 | BIN
+assets/art/study/study_bg.png | 1378293 | BIN | 720x1280
+assets/art/study/study_bg.png.import | 945 | BIN
+assets/art/suitcases/suitcases_bg.png | 1296839 | BIN | 720x1280
+assets/art/suitcases/suitcases_bg.png.import | 961 | BIN
+assets/art/sweets/sweets_bg.png | 1429569 | BIN | 720x1280
+assets/art/sweets/sweets_bg.png.import | 949 | BIN
+assets/art/tableware/tableware_bg.png | 1033185 | BIN | 720x1280
+assets/art/tableware/tableware_bg.png.import | 961 | BIN
+assets/art/tools/tools_bg.png | 1327966 | BIN | 720x1280
+assets/art/tools/tools_bg.png.import | 944 | BIN
+assets/art/toys/toys_bg.png | 1742854 | BIN | 720x1280
+assets/art/toys/toys_bg.png.import | 940 | BIN
+assets/art/wardrobe/wardrobe_bg.png | 1495815 | BIN | 720x1280
+assets/art/wardrobe/wardrobe_bg.png.import | 956 | BIN
+assets/art/warehouse/warehouse_bg.png | 1375459 | BIN | 720x1280
+assets/art/warehouse/warehouse_bg.png.import | 961 | BIN
+assets/generated/8e2ad2d7f9e311f194c0fa77cc7ca323.jpg | 186178 | BIN
+assets/generated/8e2ad2d7f9e311f194c0fa77cc7ca323.jpg.import | 1017 | BIN
+assets/generated/akane_34.png | 588065 | BIN | 512x1024
+assets/generated/akane_34.png.import | 944 | BIN
+assets/generated/akane_act3_sheet_2x2_fullbody.png | 462737 | BIN | 1024x1024
+assets/generated/akane_act3_sheet_2x2_fullbody.png.import | 1008 | BIN
+assets/generated/akane_adult_swimsuit_fullbody_ref.png | 333136 | BIN | 640x1024
+assets/generated/akane_adult_swimsuit_fullbody_ref.png.import | 1020 | BIN
+assets/generated/akane_adult_swimsuit_ref_v2.png | 324672 | BIN | 640x1024
+assets/generated/akane_adult_swimsuit_ref_v2.png.import | 1002 | BIN
+assets/generated/akane_char.png | 317175 | BIN | 512x512
+assets/generated/akane_check.png | 549638 | BIN | 910x512
+assets/generated/akane_check.png.import | 954 | BIN
+assets/generated/akane_full_cheerful_v2.png | 413518 | BIN | 640x1024
+assets/generated/akane_full_cheerful_v2.png.import | 986 | BIN
+assets/generated/akane_full_confident_v2.png | 293145 | BIN | 640x1024
+assets/generated/akane_full_confident_v2.png.import | 989 | BIN
+assets/generated/akane_full_surprised_v2.png | 398496 | BIN | 640x1024
+assets/generated/akane_full_surprised_v2.png.import | 990 | BIN
+assets/generated/akane_full_warm_v2.png | 382939 | BIN | 640x1024
+assets/generated/akane_full_warm_v2.png.import | 975 | BIN
+assets/generated/akane_vn2_warm_thoughtful.png | 796022 | BIN | 640x960
+assets/generated/akane_vn2_warm_thoughtful.png.import | 996 | BIN
+assets/generated/akane_vn3_cheerful_wave.png | 847794 | BIN | 640x960
+assets/generated/akane_vn3_cheerful_wave.png.import | 990 | BIN
+assets/generated/akane_vn4_confident_calm.png | 636791 | BIN | 640x960
+assets/generated/akane_vn4_confident_calm.png.import | 993 | BIN
+assets/generated/akane_vn5_surprised_joy.png | 810584 | BIN | 640x960
+assets/generated/akane_vn5_surprised_joy.png.import | 990 | BIN
+assets/generated/akane_vn_check.png | 213852 | BIN | 464x400
+assets/generated/akane_vn_check.png.import | 963 | BIN
+assets/generated/barista_34.png | 415079 | BIN | 512x1024
+assets/generated/barista_34.png.import | 950 | BIN
+assets/generated/barista_char.png | 285221 | BIN | 512x512
+assets/generated/barista_char.png.import | 957 | BIN
+assets/generated/barista_check.png | 205696 | BIN | 464x400
+assets/generated/barista_check.png.import | 960 | BIN
+assets/generated/cafe_bg.png | 1653740 | BIN | 720x1280
+assets/generated/cafe_bg.png.import | 941 | BIN
+assets/generated/coffee_americano.png | 261946 | BIN | 512x512
+assets/generated/coffee_americano.png.import | 968 | BIN
+assets/generated/coffee_americano_v2.png | 210121 | BIN | 512x512
+assets/generated/coffee_americano_v2.png.import | 978 | BIN
+assets/generated/coffee_americano_v3.png | 272481 | BIN | 512x512
+assets/generated/coffee_americano_v3.png.import | 976 | BIN
+assets/generated/coffee_cappuccino.png | 338770 | BIN | 512x512
+assets/generated/coffee_cappuccino.png.import | 972 | BIN
+assets/generated/coffee_cappuccino_v2.png | 254490 | BIN | 512x512
+assets/generated/coffee_cappuccino_v2.png.import | 980 | BIN
+assets/generated/coffee_cappuccino_v3.png | 267680 | BIN | 512x512
+assets/generated/coffee_check.png | 345490 | BIN | 576x576
+assets/generated/coffee_check.png.import | 956 | BIN
+assets/generated/coffee_check2.png | 232355 | BIN | 600x400
+assets/generated/coffee_check2.png.import | 960 | BIN
+assets/generated/coffee_cocoa.png | 320527 | BIN | 512x512
+assets/generated/coffee_cocoa.png.import | 957 | BIN
+assets/generated/coffee_cocoa_v2.png | 218841 | BIN | 512x512
+assets/generated/coffee_cocoa_v2.png.import | 966 | BIN
+assets/generated/coffee_espresso.png | 251991 | BIN | 512x512
+assets/generated/coffee_espresso.png.import | 966 | BIN
+assets/generated/coffee_espresso_v2.png | 206190 | BIN | 512x512
+assets/generated/coffee_espresso_v3.png | 232499 | BIN | 512x512
+assets/generated/coffee_espresso_v3.png.import | 975 | BIN
+assets/generated/coffee_iced.png | 238367 | BIN | 512x512
+assets/generated/coffee_iced.png.import | 954 | BIN
+assets/generated/coffee_iced_v2.png | 148509 | BIN | 512x512
+assets/generated/coffee_iced_v2.png.import | 963 | BIN
+assets/generated/coffee_latte.png | 203095 | BIN | 512x512
+assets/generated/coffee_latte.png.import | 957 | BIN
+assets/generated/coffee_latte_v2.png | 192177 | BIN | 512x512
+assets/generated/coffee_latte_v2.png.import | 965 | BIN
+assets/generated/coffee_latte_v3.png | 210601 | BIN | 512x512
+assets/generated/coffee_latte_v3.png.import | 966 | BIN
+assets/generated/coffee_matcha.png | 421036 | BIN | 512x512
+assets/generated/coffee_matcha.png.import | 960 | BIN
+assets/generated/coffee_matcha_v2.png | 233120 | BIN | 512x512
+assets/generated/coffee_matcha_v2.png.import | 969 | BIN
+assets/generated/coffee_matcha_v3.png | 223792 | BIN | 512x512
+assets/generated/coffee_matcha_v3.png.import | 969 | BIN
+assets/generated/coffee_raf.png | 251061 | BIN | 512x512
+assets/generated/coffee_raf.png.import | 951 | BIN
+assets/generated/coffee_raf_v2.png | 237249 | BIN | 512x512
+assets/generated/coffee_raf_v2.png.import | 959 | BIN
+assets/generated/coffee_raf_v3.png | 233641 | BIN | 512x512
+assets/generated/coffee_raf_v3.png.import | 959 | BIN
+assets/generated/coffee_size_check.png | 955468 | BIN | 2816x328
+assets/generated/coffee_size_check.png.import | 972 | BIN
+assets/generated/coffee_size_check_v2.png | 831247 | BIN | 2816x328
+assets/generated/coffee_size_check_v2.png.import | 981 | BIN
+assets/generated/coffee_size_check_v3.png | 852419 | BIN | 2816x328
+assets/generated/coffee_size_check_v3.png.import | 980 | BIN
+assets/generated/coffee_tea.png | 322802 | BIN | 512x512
+assets/generated/coffee_tea.png.import | 950 | BIN
+assets/generated/coffee_tea_v2.png | 223060 | BIN | 512x512
+assets/generated/coffee_tea_v2.png.import | 960 | BIN
+assets/generated/coffee_teapot.png | 225502 | BIN | 512x512
+assets/generated/coffee_teapot.png.import | 960 | BIN
+assets/generated/home_bg.png | 1748237 | BIN | 720x1280
+assets/generated/home_bg.png.import | 942 | BIN
+assets/generated/home_room_bg.png | 1713286 | BIN | 720x1280
+assets/generated/home_room_bg.png.import | 957 | BIN
+assets/generated/icon_calendar_clean.png | 76380 | BIN | 256x256
+assets/generated/icon_calendar_clean.png.import | 978 | BIN
+assets/generated/icon_calendar_dark.png | 277245 | BIN | 512x512
+assets/generated/icon_calendar_dark.png.import | 975 | BIN
+assets/generated/icon_calendar_new.png | 252557 | BIN | 512x512
+assets/generated/icon_calendar_new.png.import | 972 | BIN
+assets/generated/icon_calendar_new_2.png | 253262 | BIN | 512x512
+assets/generated/icon_calendar_new_2.png.import | 977 | BIN
+assets/generated/icon_dice_clean.png | 89557 | BIN | 256x256
+assets/generated/icon_dice_clean.png.import | 966 | BIN
+assets/generated/icon_dice_dark.png | 273415 | BIN | 512x512
+assets/generated/icon_dice_dark.png.import | 963 | BIN
+assets/generated/icon_dice_new.png | 273030 | BIN | 512x512
+assets/generated/icon_dice_new.png.import | 960 | BIN
+assets/generated/icon_map_clean.png | 90016 | BIN | 256x256
+assets/generated/icon_map_clean.png.import | 963 | BIN
+assets/generated/icon_map_new.png | 294739 | BIN | 512x512
+assets/generated/icon_map_new.png.import | 957 | BIN
+assets/generated/icon_map_simple.png | 251257 | BIN | 512x512
+assets/generated/icon_map_simple.png.import | 966 | BIN
+assets/generated/logo_en.png | 492457 | BIN | 1024x512
+assets/generated/logo_en.png.import | 942 | BIN
+assets/generated/logo_zoom.png | 230913 | BIN | 1000x640
+assets/generated/logo_zoom.png.import | 948 | BIN
+assets/generated/mikan_box.png | 353317 | BIN | 512x512
+assets/generated/mikan_box.png.import | 947 | BIN
+assets/generated/mikan_vn.png | 221750 | BIN | 512x512
+assets/generated/mikan_vn.png.import | 945 | BIN
+assets/generated/portrait_akane_child.png | 283230 | BIN | 512x512
+assets/generated/portrait_akane_child.png.import | 980 | BIN
+assets/generated/portrait_akane_child_2.png | 314482 | BIN | 512x512
+assets/generated/portrait_akane_child_2.png.import | 986 | BIN
+assets/generated/portrait_brother.png | 249228 | BIN | 512x512
+assets/generated/portrait_brother.png.import | 969 | BIN
+assets/generated/portrait_dad.png | 279887 | BIN | 512x512
+assets/generated/portrait_dad.png.import | 957 | BIN
+assets/generated/portrait_grandma.png | 299694 | BIN | 512x512
+assets/generated/portrait_mom.png | 247106 | BIN | 512x512
+assets/generated/portrait_mom.png.import | 957 | BIN
+assets/generated/portrait_teacher.png | 259893 | BIN | 512x512
+assets/generated/portrait_teacher.png.import | 968 | BIN
+assets/generated/souvenir_bear_v1.png | 253776 | BIN | 512x512
+assets/generated/souvenir_bear_v1.png.import | 969 | BIN
+assets/generated/souvenir_bear_v2.png | 178121 | BIN | 512x512
+assets/generated/souvenir_bear_v2.png.import | 969 | BIN
+assets/generated/souvenir_bear_v7.png | 281702 | BIN | 512x512
+assets/generated/souvenir_eiffel_v1.png | 147020 | BIN | 512x512
+assets/generated/souvenir_eiffel_v1.png.import | 975 | BIN
+assets/generated/souvenir_eiffel_v2.png | 76930 | BIN | 512x512
+assets/generated/souvenir_eiffel_v7.png | 175106 | BIN | 512x512
+assets/generated/souvenir_eiffel_v7.png.import | 975 | BIN
+assets/generated/souvenir_globe_v1.png | 309231 | BIN | 512x512
+assets/generated/souvenir_globe_v1.png.import | 972 | BIN
+assets/generated/souvenir_globe_v2.png | 138251 | BIN | 512x512
+assets/generated/souvenir_globe_v2.png.import | 972 | BIN
+assets/generated/souvenir_globe_v3.png | 149152 | BIN | 512x512
+assets/generated/souvenir_globe_v3.png.import | 971 | BIN
+assets/generated/souvenir_globe_v4.png | 123467 | BIN | 512x512
+assets/generated/souvenir_globe_v4.png.import | 971 | BIN
+assets/generated/souvenir_globe_v7.png | 298504 | BIN | 512x512
+assets/generated/souvenir_globe_v7.png.import | 972 | BIN
+assets/generated/souvenir_keychain_v1.png | 221771 | BIN | 512x512
+assets/generated/souvenir_keychain_v1.png.import | 981 | BIN
+assets/generated/souvenir_keychain_v2.png | 181207 | BIN | 512x512
+assets/generated/souvenir_keychain_v2.png.import | 981 | BIN
+assets/generated/souvenir_keychain_v3.png | 146717 | BIN | 512x512
+assets/generated/souvenir_keychain_v3.png.import | 981 | BIN
+assets/generated/souvenir_keychain_v7.png | 224592 | BIN | 512x512
+assets/generated/souvenir_keychain_v7.png.import | 981 | BIN
+assets/generated/souvenir_matryoshka_v1.png | 241996 | BIN | 512x512
+assets/generated/souvenir_matryoshka_v1.png.import | 987 | BIN
+assets/generated/souvenir_matryoshka_v2.png | 158085 | BIN | 512x512
+assets/generated/souvenir_matryoshka_v2.png.import | 987 | BIN
+assets/generated/souvenir_matryoshka_v7.png | 240240 | BIN | 512x512
+assets/generated/souvenir_matryoshka_v7.png.import | 987 | BIN
+assets/generated/souvenir_mug_v1.png | 230506 | BIN | 512x512
+assets/generated/souvenir_mug_v1.png.import | 966 | BIN
+assets/generated/souvenir_mug_v1b.png | 246249 | BIN | 512x512
+assets/generated/souvenir_mug_v1b.png.import | 968 | BIN
+assets/generated/souvenir_mug_v2.png | 170479 | BIN | 512x512
+assets/generated/souvenir_mug_v2.png.import | 965 | BIN
+assets/generated/souvenir_mug_v7.png | 346271 | BIN | 512x512
+assets/generated/souvenir_mug_v7.png.import | 966 | BIN
+assets/generated/souvenir_nutcracker_v1.png | 147139 | BIN | 512x512
+assets/generated/souvenir_nutcracker_v2.png | 120745 | BIN | 512x512
+assets/generated/souvenir_nutcracker_v3.png | 73071 | BIN | 512x512
+assets/generated/souvenir_nutcracker_v3.png.import | 987 | BIN
+assets/generated/souvenir_nutcracker_v4.png | 198991 | BIN | 512x512
+assets/generated/souvenir_nutcracker_v4.png.import | 987 | BIN
+assets/generated/souvenir_nutcracker_v5.png | 70460 | BIN | 512x512
+assets/generated/souvenir_nutcracker_v5.png.import | 987 | BIN
+assets/generated/souvenir_nutcracker_v7.png | 244505 | BIN | 512x512
+assets/generated/souvenir_nutcracker_v7.png.import | 987 | BIN
+assets/generated/souvenir_postcard_v1.png | 280599 | BIN | 512x512
+assets/generated/souvenir_postcard_v1.png.import | 981 | BIN
+assets/generated/souvenir_postcard_v2.png | 156285 | BIN | 512x512
+assets/generated/souvenir_postcard_v3.png | 168702 | BIN | 512x512
+assets/generated/souvenir_postcard_v3.png.import | 981 | BIN
+assets/generated/souvenir_postcard_v4.png | 242865 | BIN | 512x512
+assets/generated/souvenir_postcard_v4.png.import | 981 | BIN
+assets/generated/souvenir_postcard_v5.png | 123211 | BIN | 512x512
+assets/generated/souvenir_postcard_v5.png.import | 981 | BIN
+assets/generated/souvenir_postcard_v6.png | 180811 | BIN | 512x512
+assets/generated/souvenir_postcard_v6.png.import | 980 | BIN
+assets/generated/souvenir_postcard_v7.png | 333664 | BIN | 512x512
+assets/generated/souvenir_postcard_v7.png.import | 981 | BIN
+assets/generated/souvenir_shell_v1.png | 288836 | BIN | 512x512
+assets/generated/souvenir_shell_v1.png.import | 971 | BIN
+assets/generated/souvenir_shell_v2.png | 155045 | BIN | 512x512
+assets/generated/souvenir_shell_v2.png.import | 971 | BIN
+assets/generated/souvenir_shell_v7.png | 360102 | BIN | 512x512
+assets/generated/ui_premium_crown.png | 59920 | BIN | 256x256
+assets/generated/ui_premium_crown.png.import | 969 | BIN
+assets/generated/vn_34_check.png | 2675215 | BIN | 1080x1920
+assets/generated/vn_34_check.png.import | 954 | BIN
+assets/generated/vn_close_check.png | 2675612 | BIN | 1080x1920
+assets/generated/vn_close_check.png.import | 963 | BIN
+assets/generated/vn_overlap_check.png | 2750612 | BIN | 1080x1920
+assets/generated/vn_overlap_check.png.import | 969 | BIN
+assets/generated/vn_rebuild_check.png | 2655484 | BIN | 1080x1920
+assets/generated/vn_rebuild_check.png.import | 969 | BIN
+assets/generated/vn_touch_check.png | 2722299 | BIN | 1080x1920
+assets/generated/vn_touch_check.png.import | 963 | BIN
+assets/items/boardgames/cards.png | 115131 | BIN | 256x256
+assets/items/boardgames/cards.png.import | 943 | BIN
+assets/items/boardgames/chess_knight.png | 60117 | BIN | 256x256
+assets/items/boardgames/chess_knight.png.import | 964 | BIN
+assets/items/boardgames/dice.png | 73781 | BIN | 256x256
+assets/items/boardgames/dice.png.import | 940 | BIN
+assets/items/boardgames/hourglass.png | 76377 | BIN | 256x256
+assets/items/boardgames/hourglass.png.import | 955 | BIN
+assets/items/boardgames/meeple.png | 69691 | BIN | 256x256
+assets/items/boardgames/meeple.png.import | 946 | BIN
+assets/items/boardgames/puzzle_piece.png | 75108 | BIN | 256x256
+assets/items/boardgames/puzzle_piece.png.import | 961 | BIN
+assets/items/books/book_atlas.png | 75054 | BIN | 256x256
+assets/items/books/book_atlas.png.import | 952 | BIN
+assets/items/books/book_comic.png | 79596 | BIN | 256x256
+assets/items/books/book_comic.png.import | 952 | BIN
+assets/items/books/book_detective.png | 79384 | BIN | 256x256
+assets/items/books/book_detective.png.import | 964 | BIN
+assets/items/books/book_dictionary.png | 90718 | BIN | 256x256
+assets/items/books/book_dictionary.png.import | 967 | BIN
+assets/items/books/book_fairy.png | 80423 | BIN | 256x256
+assets/items/books/book_fairy.png.import | 951 | BIN
+assets/items/books/book_textbook.png | 87743 | BIN | 256x256
+assets/items/books/book_textbook.png.import | 961 | BIN
+assets/items/botanical/anthurium.png | 71911 | BIN | 256x256
+assets/items/botanical/anthurium.png.import | 954 | BIN
+assets/items/botanical/botanical_monstera.png | 86803 | BIN | 256x256
+assets/items/botanical/botanical_monstera.png.import | 981 | BIN
+assets/items/botanical/botanical_orchid.png | 73004 | BIN | 256x256
+assets/items/botanical/botanical_orchid.png.import | 975 | BIN
+assets/items/botanical/bougainvillea.png | 129091 | BIN | 256x256
+assets/items/botanical/bougainvillea.png.import | 966 | BIN
+assets/items/botanical/hanging_fern.png | 82501 | BIN | 256x256
+assets/items/botanical/hanging_fern.png.import | 963 | BIN
+assets/items/botanical/hydrangea.png | 99447 | BIN | 256x256
+assets/items/botanical/hydrangea.png.import | 953 | BIN
+assets/items/botanical/marigold.png | 92840 | BIN | 256x256
+assets/items/botanical/marigold.png.import | 950 | BIN
+assets/items/botanical/sunflower.png | 69375 | BIN | 256x256
+assets/items/botanical/sunflower.png.import | 954 | BIN
+assets/items/botanical/terrarium.png | 110868 | BIN | 256x256
+assets/items/botanical/terrarium.png.import | 954 | BIN
+assets/items/cattoys/catnip_pouch.png | 102805 | BIN | 256x256
+assets/items/cattoys/catnip_pouch.png.import | 961 | BIN
+assets/items/cattoys/feather_wand.png | 59560 | BIN | 256x256
+assets/items/cattoys/feather_wand.png.import | 961 | BIN
+assets/items/cattoys/fish_toy.png | 71412 | BIN | 256x256
+assets/items/cattoys/fish_toy.png.import | 949 | BIN
+assets/items/cattoys/mouse_car.png | 41595 | BIN | 256x256
+assets/items/cattoys/mouse_car.png.import | 952 | BIN
+assets/items/cattoys/scratching_post.png | 82858 | BIN | 256x256
+assets/items/cattoys/scratching_post.png.import | 970 | BIN
+assets/items/cattoys/yarn_ball.png | 123594 | BIN | 256x256
+assets/items/cattoys/yarn_ball.png.import | 952 | BIN
+assets/items/cityparks/bush.png | 86960 | BIN | 256x256
+assets/items/cityparks/bush.png.import | 939 | BIN
+assets/items/cityparks/carousel.png | 90499 | BIN | 256x256
+assets/items/cityparks/carousel.png.import | 951 | BIN
+assets/items/cityparks/fountain.png | 76635 | BIN | 256x256
+assets/items/cityparks/fountain.png.import | 951 | BIN
+assets/items/cityparks/gazebo.png | 75468 | BIN | 256x256
+assets/items/cityparks/gazebo.png.import | 945 | BIN
+assets/items/cityparks/picnic_table.png | 49697 | BIN | 256x256
+assets/items/cityparks/picnic_table.png.import | 963 | BIN
+assets/items/cityparks/seesaw.png | 33008 | BIN | 256x256
+assets/items/cityparks/seesaw.png.import | 945 | BIN
+assets/items/cityparks/slide.png | 65153 | BIN | 256x256
+assets/items/cityparks/slide.png.import | 941 | BIN
+assets/items/cityparks/spring_rider.png | 77940 | BIN | 256x256
+assets/items/cityparks/spring_rider.png.import | 963 | BIN
+assets/items/cityparks/swings.png | 43385 | BIN | 256x256
+assets/items/cityparks/swings.png.import | 944 | BIN
+assets/items/coffee/coffee_americano.png | 87680 | BIN | 256x256
+assets/items/coffee/coffee_americano.png.import | 972 | BIN
+assets/items/coffee/coffee_cappuccino.png | 89052 | BIN | 256x256
+assets/items/coffee/coffee_cappuccino.png.import | 975 | BIN
+assets/items/coffee/coffee_cocoa.png | 72283 | BIN | 256x256
+assets/items/coffee/coffee_cocoa.png.import | 960 | BIN
+assets/items/coffee/coffee_espresso.png | 79255 | BIN | 256x256
+assets/items/coffee/coffee_espresso.png.import | 969 | BIN
+assets/items/coffee/coffee_iced.png | 54518 | BIN | 256x256
+assets/items/coffee/coffee_iced.png.import | 956 | BIN
+assets/items/coffee/coffee_latte.png | 71718 | BIN | 256x256
+assets/items/coffee/coffee_latte.png.import | 959 | BIN
+assets/items/coffee/coffee_matcha.png | 77953 | BIN | 256x256
+assets/items/coffee/coffee_matcha.png.import | 963 | BIN
+assets/items/coffee/coffee_raf.png | 74664 | BIN | 256x256
+assets/items/coffee/coffee_raf.png.import | 954 | BIN
+assets/items/coffee/coffee_tea.png | 74737 | BIN | 256x256
+assets/items/coffee/coffee_tea.png.import | 954 | BIN
+assets/items/coins/coin_moon.png | 88961 | BIN | 256x256
+assets/items/coins/coin_moon.png.import | 950 | BIN
+assets/items/coins/coin_sun.png | 90722 | BIN | 256x256
+assets/items/coins/coin_sun.png.import | 947 | BIN
+assets/items/coins/note_oak.png | 89949 | BIN | 256x256
+assets/items/coins/note_oak.png.import | 947 | BIN
+assets/items/coins/note_owl.png | 80601 | BIN | 256x256
+assets/items/coins/note_owl.png.import | 945 | BIN
+assets/items/coins/note_seahorse.png | 89350 | BIN | 256x256
+assets/items/coins/note_seahorse.png.import | 962 | BIN
+assets/items/coins/note_volcano.png | 82357 | BIN | 256x256
+assets/items/coins/note_volcano.png.import | 959 | BIN
+assets/items/consoles/arcade_stick.png | 68465 | BIN | 256x256
+assets/items/consoles/arcade_stick.png.import | 962 | BIN
+assets/items/consoles/dance_pad.png | 63758 | BIN | 256x256
+assets/items/consoles/dance_pad.png.import | 953 | BIN
+assets/items/consoles/gamepad.png | 64999 | BIN | 256x256
+assets/items/consoles/gamepad.png.import | 946 | BIN
+assets/items/consoles/gaming_keyboard.png | 89729 | BIN | 256x256
+assets/items/consoles/gaming_keyboard.png.import | 971 | BIN
+assets/items/consoles/handheld_console.png | 70466 | BIN | 256x256
+assets/items/consoles/handheld_console.png.import | 973 | BIN
+assets/items/consoles/light_gun.png | 54304 | BIN | 256x256
+assets/items/consoles/light_gun.png.import | 952 | BIN
+assets/items/consoles/racing_wheel.png | 93528 | BIN | 256x256
+assets/items/consoles/racing_wheel.png.import | 962 | BIN
+assets/items/consoles/retro_console.png | 60719 | BIN | 256x256
+assets/items/consoles/retro_console.png.import | 965 | BIN
+assets/items/consoles/vr_headset.png | 55705 | BIN | 256x256
+assets/items/consoles/vr_headset.png.import | 955 | BIN
+assets/items/consoles/vr_motion_controller.png | 47286 | BIN | 256x256
+assets/items/consoles/vr_motion_controller.png.import | 986 | BIN
+assets/items/construction/bulldozer.png | 51537 | BIN | 256x256
+assets/items/construction/bulldozer.png.import | 956 | BIN
+assets/items/construction/cement_mixer.png | 64608 | BIN | 256x256
+assets/items/construction/cement_mixer.png.import | 966 | BIN
+assets/items/construction/dump_truck.png | 71126 | BIN | 256x256
+assets/items/construction/dump_truck.png.import | 960 | BIN
+assets/items/construction/excavator.png | 58628 | BIN | 256x256
+assets/items/construction/excavator.png.import | 957 | BIN
+assets/items/construction/forklift.png | 56268 | BIN | 256x256
+assets/items/construction/forklift.png.import | 954 | BIN
+assets/items/construction/road_roller.png | 58993 | BIN | 256x256
+assets/items/construction/road_roller.png.import | 963 | BIN
+assets/items/construction/scissor_lift.png | 93362 | BIN | 256x256
+assets/items/construction/scissor_lift.png.import | 966 | BIN
+assets/items/construction/tower_crane.png | 39773 | BIN | 256x256
+assets/items/construction/tower_crane.png.import | 963 | BIN
+assets/items/construction/wheelbarrow.png | 51353 | BIN | 256x256
+assets/items/construction/wheelbarrow.png.import | 962 | BIN
+assets/items/districts/bench_lamp.png | 70607 | BIN | 256x256
+assets/items/districts/bench_lamp.png.import | 956 | BIN
+assets/items/districts/bicycle.png | 95119 | BIN | 256x256
+assets/items/districts/bicycle.png.import | 947 | BIN
+assets/items/districts/brick_building.png | 122182 | BIN | 256x256
+assets/items/districts/brick_building.png.import | 969 | BIN
+assets/items/districts/mailbox.png | 49811 | BIN | 256x256
+assets/items/districts/mailbox.png.import | 948 | BIN
+assets/items/districts/monorail.png | 52045 | BIN | 256x256
+assets/items/districts/monorail.png.import | 951 | BIN
+assets/items/districts/shop_awning.png | 97308 | BIN | 256x256
+assets/items/districts/shop_awning.png.import | 959 | BIN
+assets/items/districts/taxi.png | 51966 | BIN | 256x256
+assets/items/districts/taxi.png.import | 939 | BIN
+assets/items/districts/traffic_light.png | 51020 | BIN | 256x256
+assets/items/districts/traffic_light.png.import | 965 | BIN
+assets/items/districts/tram.png | 68504 | BIN | 256x256
+assets/items/districts/tram.png.import | 939 | BIN
+assets/items/dorm/alarm_clock.png | 91170 | BIN | 256x256
+assets/items/dorm/alarm_clock.png.import | 955 | BIN
+assets/items/dorm/dorm_book_stack.png | 92372 | BIN | 256x256
+assets/items/dorm/dorm_book_stack.png.import | 967 | BIN
+assets/items/dorm/electric_kettle.png | 79825 | BIN | 256x256
+assets/items/dorm/electric_kettle.png.import | 966 | BIN
+assets/items/dorm/fan.png | 87015 | BIN | 256x256
+assets/items/dorm/fan.png.import | 931 | BIN
+assets/items/dorm/hair_dryer.png | 57920 | BIN | 256x256
+assets/items/dorm/hair_dryer.png.import | 952 | BIN
+assets/items/dorm/pillow.png | 88130 | BIN | 256x256
+assets/items/dorm/pillow.png.import | 940 | BIN
+assets/items/dorm/plush_cat.png | 89041 | BIN | 256x256
+assets/items/dorm/plush_cat.png.import | 948 | BIN
+assets/items/dorm/table_lamp.png | 53295 | BIN | 256x256
+assets/items/dorm/table_lamp.png.import | 952 | BIN
+assets/items/dorm/tea_mug.png | 75494 | BIN | 256x256
+assets/items/dorm/tea_mug.png.import | 943 | BIN
+assets/items/dreamhouse/armchair.png | 68807 | BIN | 256x256
+assets/items/dreamhouse/armchair.png.import | 952 | BIN
+assets/items/dreamhouse/bathtub.png | 38767 | BIN | 256x256
+assets/items/dreamhouse/bathtub.png.import | 949 | BIN
+assets/items/dreamhouse/bookshelf.png | 71604 | BIN | 256x256
+assets/items/dreamhouse/bookshelf.png.import | 955 | BIN
+assets/items/dreamhouse/coffee_table.png | 41271 | BIN | 256x256
+assets/items/dreamhouse/coffee_table.png.import | 964 | BIN
+assets/items/dreamhouse/fireplace.png | 73639 | BIN | 256x256
+assets/items/dreamhouse/fireplace.png.import | 954 | BIN
+assets/items/dreamhouse/floor_lamp.png | 29168 | BIN | 256x256
+assets/items/dreamhouse/floor_lamp.png.import | 957 | BIN
+assets/items/dreamhouse/grand_piano.png | 65220 | BIN | 256x256
+assets/items/dreamhouse/grand_piano.png.import | 961 | BIN
+assets/items/dreamhouse/palm_tree.png | 67810 | BIN | 256x256
+assets/items/dreamhouse/palm_tree.png.import | 955 | BIN
+assets/items/dreamhouse/sofa.png | 40318 | BIN | 256x256
+assets/items/dreamhouse/sofa.png.import | 940 | BIN
+assets/items/expo/banner_stand.png | 42254 | BIN | 256x256
+assets/items/expo/banner_stand.png.import | 958 | BIN
+assets/items/expo/booth_counter.png | 46205 | BIN | 256x256
+assets/items/expo/booth_counter.png.import | 961 | BIN
+assets/items/expo/display_shelf.png | 77418 | BIN | 256x256
+assets/items/expo/display_shelf.png.import | 960 | BIN
+assets/items/expo/expo_chair.png | 65830 | BIN | 256x256
+assets/items/expo/expo_chair.png.import | 952 | BIN
+assets/items/expo/hanging_sign.png | 58655 | BIN | 256x256
+assets/items/expo/hanging_sign.png.import | 958 | BIN
+assets/items/expo/info_kiosk.png | 67644 | BIN | 256x256
+assets/items/expo/info_kiosk.png.import | 952 | BIN
+assets/items/expo/pedestal_vase.png | 44157 | BIN | 256x256
+assets/items/expo/pedestal_vase.png.import | 960 | BIN
+assets/items/expo/rollup_banner.png | 37914 | BIN | 256x256
+assets/items/expo/rollup_banner.png.import | 960 | BIN
+assets/items/expo/spotlight.png | 46292 | BIN | 256x256
+assets/items/expo/spotlight.png.import | 949 | BIN
+assets/items/festival/bamboo_flute.png | 32310 | BIN | 256x256
+assets/items/festival/bamboo_flute.png.import | 962 | BIN
+assets/items/festival/festival_lantern.png | 39661 | BIN | 256x256
+assets/items/festival/festival_lantern.png.import | 974 | BIN
+assets/items/festival/happi_coat.png | 96735 | BIN | 256x256
+assets/items/festival/happi_coat.png.import | 955 | BIN
+assets/items/festival/koinobori.png | 64134 | BIN | 256x256
+assets/items/festival/koinobori.png.import | 953 | BIN
+assets/items/festival/mikoshi.png | 56669 | BIN | 256x256
+assets/items/festival/mikoshi.png.import | 946 | BIN
+assets/items/festival/oni_mask.png | 67022 | BIN | 256x256
+assets/items/festival/oni_mask.png.import | 950 | BIN
+assets/items/festival/pinwheel.png | 44138 | BIN | 256x256
+assets/items/festival/pinwheel.png.import | 950 | BIN
+assets/items/festival/taiko_drum.png | 76021 | BIN | 256x256
+assets/items/festival/taiko_drum.png.import | 956 | BIN
+assets/items/festival/wagasa_umbrella.png | 80453 | BIN | 256x256
+assets/items/festival/wagasa_umbrella.png.import | 971 | BIN
+assets/items/garden/beet.png | 59332 | BIN | 256x256
+assets/items/garden/beet.png.import | 935 | BIN
+assets/items/garden/cabbage.png | 127975 | BIN | 256x256
+assets/items/garden/cabbage.png.import | 944 | BIN
+assets/items/garden/carrot.png | 49427 | BIN | 256x256
+assets/items/garden/carrot.png.import | 941 | BIN
+assets/items/garden/cucumber.png | 61759 | BIN | 256x256
+assets/items/garden/cucumber.png.import | 947 | BIN
+assets/items/garden/onion.png | 57658 | BIN | 256x256
+assets/items/garden/onion.png.import | 937 | BIN
+assets/items/garden/tomato.png | 98223 | BIN | 256x256
+assets/items/garden/tomato.png.import | 941 | BIN
+assets/items/hiking/backpack.png | 95876 | BIN | 256x256
+assets/items/hiking/backpack.png.import | 947 | BIN
+assets/items/hiking/backpack2.png | 92469 | BIN | 256x256
+assets/items/hiking/backpack2.png.import | 951 | BIN
+assets/items/hiking/lantern.png | 50403 | BIN | 256x256
+assets/items/hiking/lantern.png.import | 944 | BIN
+assets/items/hiking/lantern2.png | 57353 | BIN | 256x256
+assets/items/hiking/lantern2.png.import | 948 | BIN
+assets/items/hiking/mat.png | 54766 | BIN | 256x256
+assets/items/hiking/mat.png.import | 932 | BIN
+assets/items/hiking/mat2.png | 67727 | BIN | 256x256
+assets/items/hiking/mat2.png.import | 935 | BIN
+assets/items/hiking/mug.png | 67759 | BIN | 256x256
+assets/items/hiking/mug.png.import | 933 | BIN
+assets/items/hiking/mug2.png | 63579 | BIN | 256x256
+assets/items/hiking/mug2.png.import | 936 | BIN
+assets/items/hiking/poles.png | 87674 | BIN | 256x256
+assets/items/hiking/poles.png.import | 939 | BIN
+assets/items/hiking/poles2.png | 43910 | BIN | 256x256
+assets/items/hiking/poles2.png.import | 942 | BIN
+assets/items/hiking/tent.png | 66117 | BIN | 256x256
+assets/items/hiking/tent.png.import | 935 | BIN
+assets/items/hiking/tent3.png | 60588 | BIN | 256x256
+assets/items/hiking/tent3.png.import | 939 | BIN
+assets/items/hospital/first_aid_kit.png | 84670 | BIN | 256x256
+assets/items/hospital/first_aid_kit.png.import | 965 | BIN
+assets/items/hospital/hospital_bed.png | 70462 | BIN | 256x256
+assets/items/hospital/hospital_bed.png.import | 962 | BIN
+assets/items/hospital/medicine_bottles.png | 102705 | BIN | 256x256
+assets/items/hospital/medicine_bottles.png.import | 974 | BIN
+assets/items/hospital/microscope.png | 62432 | BIN | 256x256
+assets/items/hospital/microscope.png.import | 956 | BIN
+assets/items/hospital/oxygen_tank.png | 38782 | BIN | 256x256
+assets/items/hospital/oxygen_tank.png.import | 959 | BIN
+assets/items/hospital/siren_lamp.png | 89045 | BIN | 256x256
+assets/items/hospital/siren_lamp.png.import | 956 | BIN
+assets/items/hospital/stethoscope.png | 54670 | BIN | 256x256
+assets/items/hospital/stethoscope.png.import | 959 | BIN
+assets/items/hospital/surgical_lamp.png | 69321 | BIN | 256x256
+assets/items/hospital/surgical_lamp.png.import | 965 | BIN
+assets/items/hospital/wheelchair.png | 90690 | BIN | 256x256
+assets/items/hospital/wheelchair.png.import | 956 | BIN
+assets/items/instruments/accordion.png | 111560 | BIN | 256x256
+assets/items/instruments/accordion.png.import | 956 | BIN
+assets/items/instruments/drum.png | 98225 | BIN | 256x256
+assets/items/instruments/drum.png.import | 941 | BIN
+assets/items/instruments/flute.png | 34875 | BIN | 256x256
+assets/items/instruments/flute.png.import | 943 | BIN
+assets/items/instruments/french_horn.png | 79616 | BIN | 256x256
+assets/items/instruments/french_horn.png.import | 962 | BIN
+assets/items/instruments/grand_piano.png | 77674 | BIN | 256x256
+assets/items/instruments/grand_piano.png.import | 961 | BIN
+assets/items/instruments/guitar.png | 57258 | BIN | 256x256
+assets/items/instruments/guitar.png.import | 946 | BIN
+assets/items/instruments/saxophone.png | 47894 | BIN | 256x256
+assets/items/instruments/saxophone.png.import | 956 | BIN
+assets/items/instruments/trumpet.png | 55971 | BIN | 256x256
+assets/items/instruments/trumpet.png.import | 950 | BIN
+assets/items/instruments/violin.png | 67966 | BIN | 256x256
+assets/items/instruments/violin.png.import | 947 | BIN
+assets/items/japanese/edamame.png | 67341 | BIN | 256x256
+assets/items/japanese/edamame.png.import | 945 | BIN
+assets/items/japanese/ginger.png | 77693 | BIN | 256x256
+assets/items/japanese/ginger.png.import | 942 | BIN
+assets/items/japanese/maki.png | 98676 | BIN | 256x256
+assets/items/japanese/maki.png.import | 937 | BIN
+assets/items/japanese/onigiri.png | 82750 | BIN | 256x256
+assets/items/japanese/onigiri.png.import | 945 | BIN
+assets/items/japanese/sauce.png | 72486 | BIN | 256x256
+assets/items/japanese/sauce.png.import | 940 | BIN
+assets/items/japanese/tamago.png | 74916 | BIN | 256x256
+assets/items/japanese/tamago.png.import | 943 | BIN
+assets/items/library/bookmark.png | 43735 | BIN | 256x256
+assets/items/library/bookmark.png.import | 948 | BIN
+assets/items/library/cat_bookend.png | 56835 | BIN | 256x256
+assets/items/library/cat_bookend.png.import | 957 | BIN
+assets/items/library/hardcover_book.png | 70837 | BIN | 256x256
+assets/items/library/hardcover_book.png.import | 966 | BIN
+assets/items/library/library_book_stack.png | 87491 | BIN | 256x256
+assets/items/library/library_book_stack.png.import | 979 | BIN
+assets/items/library/library_card.png | 72620 | BIN | 256x256
+assets/items/library/library_card.png.import | 961 | BIN
+assets/items/library/library_notebook.png | 78228 | BIN | 256x256
+assets/items/library/library_notebook.png.import | 973 | BIN
+assets/items/library/open_book.png | 62211 | BIN | 256x256
+assets/items/library/open_book.png.import | 951 | BIN
+assets/items/library/reading_glasses.png | 40016 | BIN | 256x256
+assets/items/library/reading_glasses.png.import | 968 | BIN
+assets/items/library/scroll.png | 54026 | BIN | 256x256
+assets/items/library/scroll.png.import | 943 | BIN
+assets/items/locker/gym_bag.png | 81747 | BIN | 256x256
+assets/items/locker/gym_bag.png.import | 945 | BIN
+assets/items/locker/gym_uniform.png | 91220 | BIN | 256x256
+assets/items/locker/gym_uniform.png.import | 956 | BIN
+assets/items/locker/pencil_case.png | 49953 | BIN | 256x256
+assets/items/locker/pencil_case.png.import | 957 | BIN
+assets/items/locker/randoseru.png | 91851 | BIN | 256x256
+assets/items/locker/randoseru.png.import | 951 | BIN
+assets/items/locker/umbrella_case.png | 18029 | BIN | 256x256
+assets/items/locker/umbrella_case.png.import | 962 | BIN
+assets/items/locker/uwabaki.png | 66424 | BIN | 256x256
+assets/items/locker/uwabaki.png.import | 945 | BIN
+assets/items/museum/amphora.png | 68968 | BIN | 256x256
+assets/items/museum/amphora.png.import | 944 | BIN
+assets/items/museum/dinosaur_skull.png | 79166 | BIN | 256x256
+assets/items/museum/dinosaur_skull.png.import | 966 | BIN
+assets/items/museum/globe.png | 84645 | BIN | 256x256
+assets/items/museum/globe.png.import | 938 | BIN
+assets/items/museum/katana.png | 25741 | BIN | 256x256
+assets/items/museum/katana.png.import | 942 | BIN
+assets/items/museum/knight_helmet.png | 77351 | BIN | 256x256
+assets/items/museum/knight_helmet.png.import | 963 | BIN
+assets/items/museum/museum_roman_coin.png | 119481 | BIN | 256x256
+assets/items/museum/museum_roman_coin.png.import | 975 | BIN
+assets/items/museum/pharaoh_mask.png | 89766 | BIN | 256x256
+assets/items/museum/pharaoh_mask.png.import | 960 | BIN
+assets/items/museum/telescope.png | 63938 | BIN | 256x256
+assets/items/museum/telescope.png.import | 950 | BIN
+assets/items/museum/totem_pole.png | 69425 | BIN | 256x256
+assets/items/museum/totem_pole.png.import | 953 | BIN
+assets/items/openspace/desk_lamp_office.png | 54561 | BIN | 256x256
+assets/items/openspace/desk_lamp_office.png.import | 975 | BIN
+assets/items/openspace/filing_cabinet.png | 71783 | BIN | 256x256
+assets/items/openspace/filing_cabinet.png.import | 969 | BIN
+assets/items/openspace/keyboard.png | 43078 | BIN | 256x256
+assets/items/openspace/keyboard.png.import | 951 | BIN
+assets/items/openspace/monitor.png | 54797 | BIN | 256x256
+assets/items/openspace/monitor.png.import | 947 | BIN
+assets/items/openspace/office_chair.png | 57191 | BIN | 256x256
+assets/items/openspace/office_chair.png.import | 963 | BIN
+assets/items/openspace/office_desk.png | 45342 | BIN | 256x256
+assets/items/openspace/office_desk.png.import | 959 | BIN
+assets/items/openspace/office_phone.png | 71890 | BIN | 256x256
+assets/items/openspace/office_phone.png.import | 962 | BIN
+assets/items/openspace/office_plant.png | 65628 | BIN | 256x256
+assets/items/openspace/office_plant.png.import | 962 | BIN
+assets/items/openspace/printer.png | 75965 | BIN | 256x256
+assets/items/openspace/printer.png.import | 948 | BIN
+assets/items/photos/camera_flash.png | 66169 | BIN | 256x256
+assets/items/photos/camera_flash.png.import | 960 | BIN
+assets/items/photos/camera_lens.png | 117353 | BIN | 256x256
+assets/items/photos/camera_lens.png.import | 957 | BIN
+assets/items/photos/camera_strap.png | 79299 | BIN | 256x256
+assets/items/photos/camera_strap.png.import | 959 | BIN
+assets/items/photos/drone.png | 55293 | BIN | 256x256
+assets/items/photos/drone.png.import | 938 | BIN
+assets/items/photos/film_camera.png | 100509 | BIN | 256x256
+assets/items/photos/film_camera.png.import | 957 | BIN
+assets/items/photos/film_roll.png | 66175 | BIN | 256x256
+assets/items/photos/film_roll.png.import | 951 | BIN
+assets/items/photos/instant_camera.png | 96996 | BIN | 256x256
+assets/items/photos/instant_camera.png.import | 966 | BIN
+assets/items/photos/phone_tripod.png | 62249 | BIN | 256x256
+assets/items/photos/phone_tripod.png.import | 959 | BIN
+assets/items/photos/photo_album.png | 82577 | BIN | 256x256
+assets/items/photos/photo_album.png.import | 957 | BIN
+assets/items/plants/bonsai.png | 77930 | BIN | 256x256
+assets/items/plants/bonsai.png.import | 941 | BIN
+assets/items/plants/cactus.png | 77383 | BIN | 256x256
+assets/items/plants/cactus.png.import | 942 | BIN
+assets/items/plants/fern.png | 82148 | BIN | 256x256
+assets/items/plants/fern.png.import | 935 | BIN
+assets/items/plants/geranium.png | 103675 | BIN | 256x256
+assets/items/plants/geranium.png.import | 947 | BIN
+assets/items/plants/lavender.png | 106271 | BIN | 256x256
+assets/items/plants/lavender.png.import | 948 | BIN
+assets/items/plants/monstera.png | 87433 | BIN | 256x256
+assets/items/plants/monstera.png.import | 948 | BIN
+assets/items/plants/orchid.png | 78405 | BIN | 256x256
+assets/items/plants/orchid.png.import | 942 | BIN
+assets/items/plants/snake_plant.png | 82775 | BIN | 256x256
+assets/items/plants/snake_plant.png.import | 956 | BIN
+assets/items/plants/watering_can.png | 77807 | BIN | 256x256
+assets/items/plants/watering_can.png.import | 960 | BIN
+assets/items/port/anchor.png | 58575 | BIN | 256x256
+assets/items/port/anchor.png.import | 940 | BIN
+assets/items/port/cargo_ship.png | 63084 | BIN | 256x256
+assets/items/port/cargo_ship.png.import | 952 | BIN
+assets/items/port/containers.png | 53325 | BIN | 256x256
+assets/items/port/containers.png.import | 952 | BIN
+assets/items/port/ferry.png | 56880 | BIN | 256x256
+assets/items/port/ferry.png.import | 937 | BIN
+assets/items/port/harbor_crane.png | 53681 | BIN | 256x256
+assets/items/port/harbor_crane.png.import | 958 | BIN
+assets/items/port/life_buoy.png | 96163 | BIN | 256x256
+assets/items/port/life_buoy.png.import | 948 | BIN
+assets/items/port/lighthouse.png | 42938 | BIN | 256x256
+assets/items/port/lighthouse.png.import | 952 | BIN
+assets/items/port/sailboat.png | 56802 | BIN | 256x256
+assets/items/port/sailboat.png.import | 946 | BIN
+assets/items/port/tugboat.png | 56268 | BIN | 256x256
+assets/items/port/tugboat.png.import | 942 | BIN
+assets/items/school/school_backpack.png | 82358 | BIN | 256x256
+assets/items/school/school_backpack.png.import | 969 | BIN
+assets/items/school/school_markers.png | 59774 | BIN | 256x256
+assets/items/school/school_markers.png.import | 966 | BIN
+assets/items/school/school_notebook.png | 69796 | BIN | 256x256
+assets/items/school/school_notebook.png.import | 969 | BIN
+assets/items/school/school_pencil.png | 41936 | BIN | 256x256
+assets/items/school/school_pencil.png.import | 963 | BIN
+assets/items/school/school_pencil_case.png | 63160 | BIN | 256x256
+assets/items/school/school_pencil_case.png.import | 978 | BIN
+assets/items/school/school_sharpener.png | 82695 | BIN | 256x256
+assets/items/school/school_sharpener.png.import | 972 | BIN
+assets/items/sea/glass.png | 74767 | BIN | 256x256
+assets/items/sea/glass.png.import | 934 | BIN
+assets/items/sea/pebble.png | 87780 | BIN | 256x256
+assets/items/sea/pebble.png.import | 938 | BIN
+assets/items/sea/shell.png | 292282 | BIN | 256x256
+assets/items/sea/shell.png.import | 934 | BIN
+assets/items/sea/star.png | 193025 | BIN | 256x256
+assets/items/sea/star.png.import | 931 | BIN
+assets/items/sketches/colored_pencils.png | 88091 | BIN | 256x256
+assets/items/sketches/colored_pencils.png.import | 971 | BIN
+assets/items/sketches/heart_eraser.png | 66848 | BIN | 256x256
+assets/items/sketches/heart_eraser.png.import | 961 | BIN
+assets/items/sketches/ink_bottle.png | 84227 | BIN | 256x256
+assets/items/sketches/ink_bottle.png.import | 956 | BIN
+assets/items/sketches/pencil_sharpener.png | 53055 | BIN | 256x256
+assets/items/sketches/pencil_sharpener.png.import | 974 | BIN
+assets/items/sketches/sketchbook.png | 89304 | BIN | 256x256
+assets/items/sketches/sketchbook.png.import | 955 | BIN
+assets/items/sketches/watercolor_palette.png | 104231 | BIN | 256x256
+assets/items/sketches/watercolor_palette.png.import | 980 | BIN
+assets/items/souvenirs/souvenir_bear.png | 82074 | BIN | 256x256
+assets/items/souvenirs/souvenir_bear.png.import | 965 | BIN
+assets/items/souvenirs/souvenir_eiffel.png | 53378 | BIN | 256x256
+assets/items/souvenirs/souvenir_eiffel.png.import | 972 | BIN
+assets/items/souvenirs/souvenir_globe.png | 86780 | BIN | 256x256
+assets/items/souvenirs/souvenir_globe.png.import | 968 | BIN
+assets/items/souvenirs/souvenir_keychain.png | 67234 | BIN | 256x256
+assets/items/souvenirs/souvenir_keychain.png.import | 978 | BIN
+assets/items/souvenirs/souvenir_matryoshka.png | 71582 | BIN | 256x256
+assets/items/souvenirs/souvenir_matryoshka.png.import | 984 | BIN
+assets/items/souvenirs/souvenir_mug.png | 346271 | BIN | 512x512
+assets/items/souvenirs/souvenir_mug.png.import | 962 | BIN
+assets/items/souvenirs/souvenir_nutcracker.png | 69525 | BIN | 256x256
+assets/items/souvenirs/souvenir_nutcracker.png.import | 983 | BIN
+assets/items/souvenirs/souvenir_postcard.png | 91293 | BIN | 256x256
+assets/items/souvenirs/souvenir_postcard.png.import | 978 | BIN
+assets/items/souvenirs/souvenir_shell.png | 360102 | BIN | 512x512
+assets/items/souvenirs/souvenir_shell.png.import | 969 | BIN
+assets/items/sport/basketball.png | 99991 | BIN | 256x256
+assets/items/sport/basketball.png.import | 952 | BIN
+assets/items/sport/bottle.png | 56595 | BIN | 256x256
+assets/items/sport/bottle.png.import | 941 | BIN
+assets/items/sport/dumbbell.png | 63850 | BIN | 256x256
+assets/items/sport/dumbbell.png.import | 946 | BIN
+assets/items/sport/helmet.png | 88112 | BIN | 256x256
+assets/items/sport/helmet.png.import | 941 | BIN
+assets/items/sport/jumprope.png | 96278 | BIN | 256x256
+assets/items/sport/jumprope.png.import | 947 | BIN
+assets/items/sport/soccer.png | 94239 | BIN | 256x256
+assets/items/sport/soccer.png.import | 940 | BIN
+assets/items/stationery/ballpoint_pen.png | 30369 | BIN | 256x256
+assets/items/stationery/ballpoint_pen.png.import | 967 | BIN
+assets/items/stationery/correction_tape.png | 66429 | BIN | 256x256
+assets/items/stationery/correction_tape.png.import | 973 | BIN
+assets/items/stationery/eraser.png | 53127 | BIN | 256x256
+assets/items/stationery/eraser.png.import | 946 | BIN
+assets/items/stationery/highlighters.png | 62776 | BIN | 256x256
+assets/items/stationery/highlighters.png.import | 964 | BIN
+assets/items/stationery/paper_clips.png | 63202 | BIN | 256x256
+assets/items/stationery/paper_clips.png.import | 961 | BIN
+assets/items/stationery/scissors.png | 39713 | BIN | 256x256
+assets/items/stationery/scissors.png.import | 951 | BIN
+assets/items/stationery/stapler.png | 69788 | BIN | 256x256
+assets/items/stationery/stapler.png.import | 949 | BIN
+assets/items/stationery/sticky_notes.png | 54328 | BIN | 256x256
+assets/items/stationery/sticky_notes.png.import | 963 | BIN
+assets/items/stationery/tape_dispenser.png | 71312 | BIN | 256x256
+assets/items/stationery/tape_dispenser.png.import | 970 | BIN
+assets/items/study/abacus.png | 106485 | BIN | 256x256
+assets/items/study/abacus.png.import | 941 | BIN
+assets/items/study/desk_organizer.png | 74199 | BIN | 256x256
+assets/items/study/desk_organizer.png.import | 965 | BIN
+assets/items/study/fountain_pen.png | 39364 | BIN | 256x256
+assets/items/study/fountain_pen.png.import | 959 | BIN
+assets/items/study/globe.png | 84161 | BIN | 256x256
+assets/items/study/globe.png.import | 937 | BIN
+assets/items/study/magnifying_glass.png | 60666 | BIN | 256x256
+assets/items/study/magnifying_glass.png.import | 971 | BIN
+assets/items/study/school_bag.png | 92745 | BIN | 256x256
+assets/items/study/school_bag.png.import | 953 | BIN
+assets/items/study/set_square.png | 65900 | BIN | 256x256
+assets/items/study/set_square.png.import | 952 | BIN
+assets/items/study/sharpener_machine.png | 85762 | BIN | 256x256
+assets/items/study/sharpener_machine.png.import | 974 | BIN
+assets/items/study/textbook.png | 72970 | BIN | 256x256
+assets/items/study/textbook.png.import | 947 | BIN
+assets/items/suitcases/duffel_bag.png | 93312 | BIN | 256x256
+assets/items/suitcases/duffel_bag.png.import | 957 | BIN
+assets/items/suitcases/neck_pillow.png | 72177 | BIN | 256x256
+assets/items/suitcases/neck_pillow.png.import | 959 | BIN
+assets/items/suitcases/red_suitcase.png | 49598 | BIN | 256x256
+assets/items/suitcases/red_suitcase.png.import | 963 | BIN
+assets/items/suitcases/rolling_cabin.png | 51067 | BIN | 256x256
+assets/items/suitcases/rolling_cabin.png.import | 966 | BIN
+assets/items/suitcases/toiletry_bag.png | 70027 | BIN | 256x256
+assets/items/suitcases/toiletry_bag.png.import | 963 | BIN
+assets/items/suitcases/travel_backpack.png | 92765 | BIN | 256x256
+assets/items/suitcases/travel_backpack.png.import | 972 | BIN
+assets/items/suitcases/travel_pillow_blanket.png | 82970 | BIN | 256x256
+assets/items/suitcases/travel_pillow_blanket.png.import | 990 | BIN
+assets/items/suitcases/vintage_suitcase.png | 102636 | BIN | 256x256
+assets/items/suitcases/vintage_suitcase.png.import | 975 | BIN
+assets/items/suitcases/weekender_bag.png | 85520 | BIN | 256x256
+assets/items/suitcases/weekender_bag.png.import | 966 | BIN
+assets/items/sweets/caramel.png | 57755 | BIN | 256x256
+assets/items/sweets/caramel.png.import | 944 | BIN
+assets/items/sweets/chocolate.png | 86070 | BIN | 256x256
+assets/items/sweets/chocolate.png.import | 949 | BIN
+assets/items/sweets/lollipop.png | 61090 | BIN | 256x256
+assets/items/sweets/lollipop.png.import | 947 | BIN
+assets/items/sweets/marmalade.png | 80019 | BIN | 256x256
+assets/items/sweets/marmalade.png.import | 950 | BIN
+assets/items/tableware/bento_box.png | 66372 | BIN | 256x256
+assets/items/tableware/bento_box.png.import | 954 | BIN
+assets/items/tableware/chopsticks.png | 42281 | BIN | 256x256
+assets/items/tableware/chopsticks.png.import | 956 | BIN
+assets/items/tableware/kyusu.png | 67087 | BIN | 256x256
+assets/items/tableware/kyusu.png.import | 942 | BIN
+assets/items/tableware/lacquer_bowls.png | 69208 | BIN | 256x256
+assets/items/tableware/lacquer_bowls.png.import | 965 | BIN
+assets/items/tableware/sake_set.png | 52958 | BIN | 256x256
+assets/items/tableware/sake_set.png.import | 951 | BIN
+assets/items/tableware/steamer.png | 120953 | BIN | 256x256
+assets/items/tableware/steamer.png.import | 948 | BIN
+assets/items/tools/adjustable_wrench.png | 37478 | BIN | 256x256
+assets/items/tools/adjustable_wrench.png.import | 973 | BIN
+assets/items/tools/claw_hammer.png | 44388 | BIN | 256x256
+assets/items/tools/claw_hammer.png.import | 955 | BIN
+assets/items/tools/cordless_drill.png | 67124 | BIN | 256x256
+assets/items/tools/cordless_drill.png.import | 964 | BIN
+assets/items/tools/hand_saw.png | 36216 | BIN | 256x256
+assets/items/tools/hand_saw.png.import | 947 | BIN
+assets/items/tools/pliers.png | 38750 | BIN | 256x256
+assets/items/tools/pliers.png.import | 941 | BIN
+assets/items/tools/screwdriver_set.png | 61489 | BIN | 256x256
+assets/items/tools/screwdriver_set.png.import | 967 | BIN
+assets/items/tools/spirit_level.png | 39222 | BIN | 256x256
+assets/items/tools/spirit_level.png.import | 959 | BIN
+assets/items/tools/tape_measure.png | 49586 | BIN | 256x256
+assets/items/tools/tape_measure.png.import | 959 | BIN
+assets/items/tools/toolbox.png | 67149 | BIN | 256x256
+assets/items/tools/toolbox.png.import | 942 | BIN
+assets/items/toys/ball.png | 88024 | BIN | 256x256
+assets/items/toys/ball.png.import | 933 | BIN
+assets/items/toys/bear.png | 91247 | BIN | 256x256
+assets/items/toys/bear.png.import | 932 | BIN
+assets/items/toys/car.png | 69376 | BIN | 256x256
+assets/items/toys/car.png.import | 930 | BIN
+assets/items/toys/cube.png | 100356 | BIN | 256x256
+assets/items/toys/cube.png.import | 933 | BIN
+assets/items/wardrobe/baseball_cap.png | 74682 | BIN | 256x256
+assets/items/wardrobe/baseball_cap.png.import | 962 | BIN
+assets/items/wardrobe/blazer.png | 99719 | BIN | 256x256
+assets/items/wardrobe/blazer.png.import | 944 | BIN
+assets/items/wardrobe/dress.png | 52183 | BIN | 256x256
+assets/items/wardrobe/dress.png.import | 941 | BIN
+assets/items/wardrobe/hoodie.png | 99408 | BIN | 256x256
+assets/items/wardrobe/hoodie.png.import | 944 | BIN
+assets/items/wardrobe/jeans.png | 93094 | BIN | 256x256
+assets/items/wardrobe/jeans.png.import | 941 | BIN
+assets/items/wardrobe/knitted_sweater.png | 103505 | BIN | 256x256
+assets/items/wardrobe/knitted_sweater.png.import | 971 | BIN
+assets/items/wardrobe/raincoat.png | 105934 | BIN | 256x256
+assets/items/wardrobe/raincoat.png.import | 950 | BIN
+assets/items/wardrobe/scarf.png | 95028 | BIN | 256x256
+assets/items/wardrobe/scarf.png.import | 941 | BIN
+assets/items/wardrobe/winter_coat.png | 98826 | BIN | 256x256
+assets/items/wardrobe/winter_coat.png.import | 958 | BIN
+assets/items/warehouse/barrels.png | 80623 | BIN | 256x256
+assets/items/warehouse/barrels.png.import | 948 | BIN
+assets/items/warehouse/box_stack.png | 70296 | BIN | 256x256
+assets/items/warehouse/box_stack.png.import | 954 | BIN
+assets/items/warehouse/conveyor.png | 56023 | BIN | 256x256
+assets/items/warehouse/conveyor.png.import | 951 | BIN
+assets/items/warehouse/crate_stack.png | 100976 | BIN | 256x256
+assets/items/warehouse/crate_stack.png.import | 960 | BIN
+assets/items/warehouse/forklift_pallet.png | 73164 | BIN | 256x256
+assets/items/warehouse/forklift_pallet.png.import | 972 | BIN
+assets/items/warehouse/hand_truck.png | 66446 | BIN | 256x256
+assets/items/warehouse/hand_truck.png.import | 956 | BIN
+assets/items/warehouse/ladder_platform.png | 78042 | BIN | 256x256
+assets/items/warehouse/ladder_platform.png.import | 972 | BIN
+assets/items/warehouse/pallet_jack.png | 54728 | BIN | 256x256
+assets/items/warehouse/pallet_jack.png.import | 960 | BIN
+assets/items/warehouse/shelving_rack.png | 106627 | BIN | 256x256
+assets/items/warehouse/shelving_rack.png.import | 966 | BIN
+assets/patterns/crosses_large.png | 3130 | BIN | 190x190
+assets/patterns/crosses_large.png.import | 959 | BIN
+assets/patterns/crosses_medium.png | 1516 | BIN | 120x120
+assets/patterns/crosses_medium.png.import | 961 | BIN
+assets/patterns/crosses_small.png | 873 | BIN | 80x80
+assets/patterns/crosses_small.png.import | 959 | BIN
+assets/patterns/diag_bl_large.png | 2854 | BIN | 190x190
+assets/patterns/diag_bl_large.png.import | 959 | BIN
+assets/patterns/diag_bl_medium.png | 1607 | BIN | 120x120
+assets/patterns/diag_bl_medium.png.import | 961 | BIN
+assets/patterns/diag_bl_small.png | 903 | BIN | 80x80
+assets/patterns/diag_bl_small.png.import | 958 | BIN
+assets/patterns/diag_br_large.png | 3003 | BIN | 190x190
+assets/patterns/diag_br_large.png.import | 959 | BIN
+assets/patterns/diag_br_medium.png | 1718 | BIN | 120x120
+assets/patterns/diag_br_medium.png.import | 962 | BIN
+assets/patterns/diag_br_small.png | 918 | BIN | 80x80
+assets/patterns/diag_br_small.png.import | 959 | BIN
+assets/patterns/dots_large.png | 5328 | BIN | 190x190
+assets/patterns/dots_large.png.import | 950 | BIN
+assets/patterns/dots_medium.png | 2569 | BIN | 120x120
+assets/patterns/dots_medium.png.import | 953 | BIN
+assets/patterns/dots_small.png | 667 | BIN | 80x80
+assets/patterns/dots_small.png.import | 949 | BIN
+assets/patterns/grid_large.png | 1814 | BIN | 190x190
+assets/patterns/grid_large.png.import | 950 | BIN
+assets/patterns/grid_medium.png | 930 | BIN | 120x120
+assets/patterns/grid_medium.png.import | 953 | BIN
+assets/patterns/grid_small.png | 564 | BIN | 80x80
+assets/patterns/grid_small.png.import | 950 | BIN
+assets/patterns/stripes_h_large.png | 1573 | BIN | 190x190
+assets/patterns/stripes_h_large.png.import | 965 | BIN
+assets/patterns/stripes_h_medium.png | 772 | BIN | 120x120
+assets/patterns/stripes_h_medium.png.import | 967 | BIN
+assets/patterns/stripes_h_small.png | 419 | BIN | 80x80
+assets/patterns/stripes_h_small.png.import | 965 | BIN
+assets/patterns/stripes_v_large.png | 1592 | BIN | 190x190
+assets/patterns/stripes_v_large.png.import | 965 | BIN
+assets/patterns/stripes_v_medium.png | 732 | BIN | 120x120
+assets/patterns/stripes_v_medium.png.import | 968 | BIN
+assets/patterns/stripes_v_small.png | 375 | BIN | 80x80
+assets/patterns/stripes_v_small.png.import | 965 | BIN
+assets/patterns/waves_large.png | 5754 | BIN | 190x190
+assets/patterns/waves_large.png.import | 953 | BIN
+assets/patterns/waves_medium.png | 2425 | BIN | 120x120
+assets/patterns/waves_medium.png.import | 955 | BIN
+assets/patterns/waves_small.png | 862 | BIN | 80x80
+assets/patterns/waves_small.png.import | 953 | BIN
+assets/patterns/zigzag_large.png | 4783 | BIN | 190x190
+assets/patterns/zigzag_large.png.import | 956 | BIN
+assets/patterns/zigzag_medium.png | 1794 | BIN | 120x120
+assets/patterns/zigzag_medium.png.import | 959 | BIN
+assets/patterns/zigzag_small.png | 741 | BIN | 80x80
+assets/patterns/zigzag_small.png.import | 956 | BIN
+assets/ui/arrow_back.png | 47908 | BIN | 256x256
+assets/ui/arrow_back.png.import | 943 | BIN
+assets/ui/arrow_reset.png | 57841 | BIN | 128x128
+assets/ui/arrow_reset.png.import | 947 | BIN
+assets/ui/coin.png | 69247 | BIN | 128x128
+assets/ui/coin.png.import | 925 | BIN
+assets/ui/error_ui.png | 72896 | BIN | 128x128
+assets/ui/error_ui.png.import | 938 | BIN
+assets/ui/gear.png | 47531 | BIN | 192x192
+assets/ui/gear.png.import | 925 | BIN
+assets/ui/gem.png | 71498 | BIN | 256x256
+assets/ui/gem.png.import | 922 | BIN
+assets/ui/hint_ad.png | 66143 | BIN | 128x128
+assets/ui/hint_ad.png.import | 934 | BIN
+assets/ui/hint_pay.png | 44268 | BIN | 128x128
+assets/ui/hint_pay.png.import | 936 | BIN
+assets/ui/icon_calendar.png | 83249 | BIN | 256x256
+assets/ui/icon_calendar.png.import | 952 | BIN
+assets/ui/icon_check.png | 63212 | BIN | 256x256
+assets/ui/icon_check.png.import | 943 | BIN
+assets/ui/icon_close.png | 75182 | BIN | 256x256
+assets/ui/icon_close.png.import | 943 | BIN
+assets/ui/icon_crown.png | 60017 | BIN | 256x224
+assets/ui/icon_crown.png.import | 944 | BIN
+assets/ui/icon_dice.png | 76762 | BIN | 256x256
+assets/ui/icon_dice.png.import | 940 | BIN
+assets/ui/icon_map.png | 72047 | BIN | 256x256
+assets/ui/icon_map.png.import | 937 | BIN
+assets/ui/icon_play.png | 59067 | BIN | 256x256
+assets/ui/icon_play.png.import | 940 | BIN
+assets/ui/lock.png | 59678 | BIN | 256x256
+assets/ui/lock.png.import | 925 | BIN
+assets/ui/notes.png | 42063 | BIN | 128x128
+assets/ui/notes.png.import | 928 | BIN
+assets/ui/plus.png | 36939 | BIN | 256x256
+assets/ui/plus.png.import | 925 | BIN
+assets/ui/star_gold.png | 60277 | BIN | 256x256
+assets/ui/star_gold.png.import | 939 | BIN
+assets/ui/star_gray.png | 49222 | BIN | 256x256
+assets/ui/star_gray.png.import | 940 | BIN
+backup/levels_act1.original.json | 25382 | TEXT
+data/catalog.json | 26166 | TEXT
+data/config.json | 245 | TEXT
+data/dialogues.json | 3178 | TEXT
+data/lang/en.json | 21539 | TEXT
+data/lang/ru.json | 31625 | TEXT
+data/levels_act0.json | 12227 | TEXT
+data/levels_act1.json | 25367 | TEXT
+data/levels_act2.json | 118853 | TEXT
+data/levels_act3.json | 61255 | TEXT
+data/onboarding.json | 17837 | TEXT
+export_presets.cfg | 7506 | TEXT
+icon.svg | 995 | BIN
+icon.svg.import | 1013 | BIN
+pictureContext.txt | 24385 | TEXT
+project.godot | 1166 | TEXT
+ru.json | 34987 | TEXT
+scenes/board.tscn | 14867 | TEXT
+scenes/map.gd | 10903 | TEXT
+scenes/map.gd.uid | 19 | BIN
+scenes/map.tscn | 343 | TEXT
+scenes/menu.gd | 15127 | TEXT
+scenes/menu.gd.uid | 20 | BIN
+scenes/menu.tscn | 4195 | TEXT
+scenes/parts/cell.tscn | 1823 | TEXT
+scenes/test/test_levels.tscn | 322 | TEXT
+scenes/test/test_regions.tscn | 242 | TEXT
+screensForAi/0fb53c34304ed6915860205856018fca.png | 4446905 | BIN | 2528x1696
+screensForAi/0fb53c34304ed6915860205856018fca.png.import | 1013 | BIN
+screensForAi/24d16c63aa63acfc69986160358beaf8.png | 3107153 | BIN | 2048x2048
+screensForAi/24d16c63aa63acfc69986160358beaf8.png.import | 1013 | BIN
+screensForAi/30bffaef43a19ae4258ff772e2f677f0.png | 3498249 | BIN | 2400x1792
+screensForAi/30bffaef43a19ae4258ff772e2f677f0.png.import | 1013 | BIN
+screensForAi/3ba20f95b98a8f9e925021de379bd722.png | 2465810 | BIN | 2400x1792
+screensForAi/3ba20f95b98a8f9e925021de379bd722.png.import | 1012 | BIN
+screensForAi/3ec4dbc33379e9367126ac34ec219b88.png | 2947926 | BIN | 2400x1792
+screensForAi/3ec4dbc33379e9367126ac34ec219b88.png.import | 1012 | BIN
+screensForAi/48d64c5b302ec191476011f05cbcd052.png | 4136067 | BIN | 2048x2048
+screensForAi/48d64c5b302ec191476011f05cbcd052.png.import | 1013 | BIN
+screensForAi/4ee34a26171218f343c6ed31a5369b72.png | 3464657 | BIN | 2400x1792
+screensForAi/4ee34a26171218f343c6ed31a5369b72.png.import | 1013 | BIN
+screensForAi/5b4da9a1cc64e4af9d9ecb8b686f5e6a.png | 4443909 | BIN | 2528x1696
+screensForAi/5b4da9a1cc64e4af9d9ecb8b686f5e6a.png.import | 1013 | BIN
+screensForAi/5bc7db0389d3b5f98b422cafa1d08bf1.png | 2617407 | BIN | 2400x1792
+screensForAi/5bc7db0389d3b5f98b422cafa1d08bf1.png.import | 1013 | BIN
+screensForAi/5c2df2a93b18cf4d3d013ea0d23d80d1.png | 3023878 | BIN | 2400x1792
+screensForAi/5c2df2a93b18cf4d3d013ea0d23d80d1.png.import | 1013 | BIN
+screensForAi/624eec0288e5ada4c78caf7a722c10fc.png | 4165177 | BIN | 2528x1696
+screensForAi/624eec0288e5ada4c78caf7a722c10fc.png.import | 1013 | BIN
+screensForAi/6cc07ada3f8cb3656753e94e845f18d9.png | 3087512 | BIN | 2400x1792
+screensForAi/6cc07ada3f8cb3656753e94e845f18d9.png.import | 1012 | BIN
+screensForAi/6d18e997937649f341cec7288ae9394d.png | 4646956 | BIN | 2400x1792
+screensForAi/6d18e997937649f341cec7288ae9394d.png.import | 1013 | BIN
+screensForAi/768d7389ba4466d9d580c9f0271a6680.png | 3227929 | BIN | 2400x1792
+screensForAi/768d7389ba4466d9d580c9f0271a6680.png.import | 1013 | BIN
+screensForAi/7e97db86348d5d9d40f4acc2123560c4.png | 3661321 | BIN | 2400x1792
+screensForAi/7e97db86348d5d9d40f4acc2123560c4.png.import | 1012 | BIN
+screensForAi/86813c944bbe1f2f2dbe8f4009373fa4.png | 3538823 | BIN | 2400x1792
+screensForAi/86813c944bbe1f2f2dbe8f4009373fa4.png.import | 1013 | BIN
+screensForAi/87a15b85fddf1d7aece222f38d5d4d2f.png | 3417730 | BIN | 2400x1792
+screensForAi/87a15b85fddf1d7aece222f38d5d4d2f.png.import | 1012 | BIN
+screensForAi/8f37729a5d49010639401d2a30f42f46.png | 3623681 | BIN | 2400x1792
+screensForAi/8f37729a5d49010639401d2a30f42f46.png.import | 1013 | BIN
+screensForAi/93eee16f95f53a5b7cfca64b921a732f.png | 2698781 | BIN | 2400x1792
+screensForAi/93eee16f95f53a5b7cfca64b921a732f.png.import | 1013 | BIN
+screensForAi/9648f6514ebc69585c24db7a7b7eb706.png | 4169520 | BIN | 2048x2048
+screensForAi/9648f6514ebc69585c24db7a7b7eb706.png.import | 1013 | BIN
+screensForAi/97b8ae266b9e1fc7b8e261ac475ca6fb.png | 3461080 | BIN | 2048x2048
+screensForAi/97b8ae266b9e1fc7b8e261ac475ca6fb.png.import | 1013 | BIN
+screensForAi/9bbda5b9e8d2e66e0cf75bcdba031b78.png | 4366098 | BIN | 2400x1792
+screensForAi/9bbda5b9e8d2e66e0cf75bcdba031b78.png.import | 1013 | BIN
+screensForAi/9ed10ed983a0be4e8bb4a33790ef48c0.png | 3219330 | BIN | 2528x1696
+screensForAi/9ed10ed983a0be4e8bb4a33790ef48c0.png.import | 1013 | BIN
+screensForAi/a145c887d4ad15f8e47356be86086762.png | 3130711 | BIN | 2400x1792
+screensForAi/a145c887d4ad15f8e47356be86086762.png.import | 1013 | BIN
+screensForAi/a2b7942fe74a57b7930f56d3f0d6f4d2.png | 3704182 | BIN | 2400x1792
+screensForAi/a2b7942fe74a57b7930f56d3f0d6f4d2.png.import | 1012 | BIN
+screensForAi/a9f61907ab6cf869d97742eb6da045a0.png | 2649932 | BIN | 2400x1792
+screensForAi/a9f61907ab6cf869d97742eb6da045a0.png.import | 1012 | BIN
+screensForAi/ad01b90adf9156e35f2b4483fc7f6a23.png | 3345027 | BIN | 2528x1696
+screensForAi/ad01b90adf9156e35f2b4483fc7f6a23.png.import | 1013 | BIN
+screensForAi/b33bdea3efb51eaea9b5a9542e7a331e.png | 5836975 | BIN | 2400x1792
+screensForAi/b33bdea3efb51eaea9b5a9542e7a331e.png.import | 1013 | BIN
+screensForAi/bb8383215bb47784cf70f8c60956bb61-visible-fallback.png | 3796012 | BIN | 2528x1696
+screensForAi/bb8383215bb47784cf70f8c60956bb61-visible-fallback.png.import | 1063 | BIN
+screensForAi/c580e2dda063d097909f5940b6699683.png | 2587775 | BIN | 2528x1696
+screensForAi/c580e2dda063d097909f5940b6699683.png.import | 1013 | BIN
+screensForAi/c72bfcf521e7d16fd945693778a4d014.png | 3952800 | BIN | 2528x1696
+screensForAi/c72bfcf521e7d16fd945693778a4d014.png.import | 1013 | BIN
+screensForAi/c8bc05e3a8ad2f808261594cbb7d67b9.png | 2474107 | BIN | 2048x2048
+screensForAi/c8bc05e3a8ad2f808261594cbb7d67b9.png.import | 1013 | BIN
+screensForAi/cffc4057a339bc8118b67e89d5a9eb9f (1).png | 4001832 | BIN | 2400x1792
+screensForAi/cffc4057a339bc8118b67e89d5a9eb9f (1).png.import | 1025 | BIN
+screensForAi/d8ad34c926fbfbd8bc0c9761e5b67de6.png | 3949078 | BIN | 2400x1792
+screensForAi/d8ad34c926fbfbd8bc0c9761e5b67de6.png.import | 1013 | BIN
+screensForAi/e220374a1be3c016accc776c554b548b.png | 4629626 | BIN | 2528x1696
+screensForAi/e220374a1be3c016accc776c554b548b.png.import | 1013 | BIN
+screensForAi/ea3e67d2b95f0717093b2749dff80f53.png | 3985090 | BIN | 2528x1696
+screensForAi/ea3e67d2b95f0717093b2749dff80f53.png.import | 1013 | BIN
+screensForAi/ec8c356b5beeb307a202fe68031d73f8.png | 3939847 | BIN | 2048x2048
+screensForAi/ec8c356b5beeb307a202fe68031d73f8.png.import | 1013 | BIN
+screensForAi/ed21c35346aa1164f5306a461b8ad831.png | 4041804 | BIN | 2400x1792
+screensForAi/ed21c35346aa1164f5306a461b8ad831.png.import | 1012 | BIN
+screensForAi/f00d2908f70870f2e8365169b8c46287.png | 4298275 | BIN | 2400x1792
+screensForAi/f00d2908f70870f2e8365169b8c46287.png.import | 1013 | BIN
+screensForAi/museum_fix_preview.png | 377419 | BIN | 790x525
+screensForAi/museum_fix_preview.png.import | 970 | BIN
+screensForAi/sheet_br_corner.png | 315486 | BIN | 628x396
+screensForAi/sheet_br_corner.png.import | 962 | BIN
+screensForAi/taxi_current.png.import | 953 | BIN
+screensForAi/taxi_fixed.png.import | 947 | BIN
+screensForAi/taxi_frontarch.png.import | 959 | BIN
+screensForAi/taxi_full_src.png.import | 956 | BIN
+screensForAi/taxi_rearch.png.import | 950 | BIN
+screensForAi/taxi_source.png.import | 950 | BIN
+screensForAi/totem_bench_gap.png | 364522 | BIN | 778x496
+screensForAi/totem_bench_gap.png.import | 962 | BIN
+screensForAi/totem_br.png | 144527 | BIN | 428x396
+screensForAi/totem_br.png.import | 940 | BIN
+screensForAi/totem_check2.png | 32174 | BIN | 256x256
+screensForAi/totem_check2.png.import | 953 | BIN
+screensForAi/totem_check3.png | 39009 | BIN | 256x256
+screensForAi/totem_check3.png.import | 953 | BIN
+screensForAi/totem_check4.png | 30405 | BIN | 256x256
+screensForAi/totem_check4.png.import | 953 | BIN
+screensForAi/totem_check5.png | 31290 | BIN | 256x256
+screensForAi/totem_check5.png.import | 953 | BIN
+screensForAi/totem_check6.png | 30861 | BIN | 256x256
+screensForAi/totem_check6.png.import | 953 | BIN
+screensForAi/totem_now.png | 56862 | BIN | 512x512
+screensForAi/totem_now.png.import | 944 | BIN
+scripts/board.gd | 53279 | TEXT
+scripts/board.gd.uid | 19 | BIN
+scripts/board/board_audio.gd | 1468 | TEXT
+scripts/board/board_audio.gd.uid | 20 | BIN
+scripts/board/board_badges.gd | 1605 | TEXT
+scripts/board/board_badges.gd.uid | 20 | BIN
+scripts/board/board_grid.gd | 15970 | TEXT
+scripts/board/board_grid.gd.uid | 20 | BIN
+scripts/board/board_hud.gd | 2199 | TEXT
+scripts/board/board_hud.gd.uid | 19 | BIN
+scripts/board/board_input.gd | 2644 | TEXT
+scripts/board/board_input.gd.uid | 19 | BIN
+scripts/board/board_layout.gd | 5395 | TEXT
+scripts/board/board_layout.gd.uid | 20 | BIN
+scripts/board/board_test.gd | 1677 | TEXT
+scripts/board/board_test.gd.uid | 20 | BIN
+scripts/board/board_tray.gd | 7487 | TEXT
+scripts/board/board_tray.gd.uid | 20 | BIN
+scripts/board/board_win.gd | 9242 | TEXT
+scripts/board/board_win.gd.uid | 19 | BIN
+scripts/board/sfx.gd | 2163 | TEXT
+scripts/board/sfx.gd.uid | 19 | BIN
+scripts/logic/ad_service.gd | 3737 | TEXT
+scripts/logic/ad_service.gd.uid | 20 | BIN
+scripts/logic/campaign.gd | 1096 | TEXT
+scripts/logic/campaign.gd.uid | 20 | BIN
+scripts/logic/game_config.gd | 1683 | TEXT
+scripts/logic/game_config.gd.uid | 19 | BIN
+scripts/logic/game_state.gd | 1495 | TEXT
+scripts/logic/game_state.gd.uid | 20 | BIN
+scripts/logic/generator.gd | 6793 | TEXT
+scripts/logic/generator.gd.uid | 20 | BIN
+scripts/logic/generator_test.gd | 308 | TEXT
+scripts/logic/generator_test.gd.uid | 20 | BIN
+scripts/logic/level_data.gd | 13996 | TEXT
+scripts/logic/level_data.gd.uid | 20 | BIN
+scripts/logic/loc.gd | 2164 | TEXT
+scripts/logic/loc.gd.uid | 19 | BIN
+scripts/logic/logic_test.gd | 1080 | TEXT
+scripts/logic/logic_test.gd.uid | 20 | BIN
+scripts/logic/regions_gen.gd | 6797 | TEXT
+scripts/logic/regions_gen.gd.uid | 20 | BIN
+scripts/logic/regions_test.gd | 2148 | TEXT
+scripts/logic/regions_test.gd.uid | 20 | BIN
+scripts/logic/rules.gd | 1214 | TEXT
+scripts/logic/rules.gd.uid | 20 | BIN
+scripts/logic/save_system.gd | 10420 | TEXT
+scripts/logic/save_system.gd.uid | 20 | BIN
+scripts/logic/solver.gd | 13246 | TEXT
+scripts/logic/solver.gd.uid | 20 | BIN
+scripts/test/test_levels.gd | 3399 | TEXT
+scripts/test/test_levels.gd.uid | 20 | BIN
+scripts/tools/make_cleanup.gd | 1239 | TEXT
+scripts/tools/make_cleanup.gd.uid | 20 | BIN
+scripts/tools/make_data.gd | 2044 | TEXT
+scripts/tools/make_data.gd.uid | 20 | BIN
+scripts/tools/make_souvenir_icons.gd | 4770 | TEXT
+scripts/tools/make_souvenir_icons.gd.uid | 19 | BIN
+scripts/tools/make_souvenir_icons.tscn | 201 | TEXT
+scripts/tools/make_souvenir_levels.gd | 3757 | TEXT
+scripts/tools/make_souvenir_levels.gd.uid | 19 | BIN
+scripts/tools/make_souvenir_levels.tscn | 201 | TEXT
+scripts/tools/make_ui_kit.gd | 4651 | TEXT
+scripts/tools/make_ui_kit.gd.uid | 20 | BIN
+scripts/tools/make_ui_kit2.gd | 7635 | TEXT
+scripts/tools/make_ui_kit2.gd.uid | 19 | BIN
+scripts/tools/make_variants.gd | 7728 | TEXT
+scripts/tools/make_variants.gd.uid | 20 | BIN
+scripts/tools/reimport_dense248.tscn | 110 | TEXT
+scripts/tools/reimport_home.tscn | 614 | TEXT
+scripts/tools/reimport_home2.tscn | 588 | TEXT
+scripts/tools/reimport_openspace_once.tscn | 115 | TEXT
+scripts/tools/reimport_portraits_tmp.tscn | 111 | TEXT
+scripts/tools/reimport_scratch.tscn | 109 | TEXT
+scripts/tools/temp.tscn | 242 | TEXT
+scripts/ui/onboarding.gd | 37010 | TEXT
+scripts/ui/onboarding.gd.uid | 20 | BIN
+scripts/ui/safe_area.gd | 4440 | TEXT
+scripts/ui/safe_area.gd.uid | 19 | BIN
+scripts/ui/safe_area_container.gd | 2069 | TEXT
+scripts/ui/safe_area_container.gd.uid | 20 | BIN
+scripts/ui/settings_ui.gd | 14507 | TEXT
+scripts/ui/settings_ui.gd.uid | 20 | BIN
+scripts/ui/shop_ui.gd | 7501 | TEXT
+scripts/ui/shop_ui.gd.uid | 19 | BIN
+scripts/ui/sky.gd | 2004 | TEXT
+scripts/ui/sky.gd.uid | 19 | BIN
+ui/btn_icon.gd | 966 | TEXT
+ui/btn_icon.gd.uid | 20 | BIN
+ui/btn_icon.tscn | 573 | TEXT
+ui/btn_level.gd | 2001 | TEXT
+ui/btn_level.gd.uid | 19 | BIN
+ui/btn_level.tscn | 1625 | TEXT
+ui/btn_primary.gd | 3821 | TEXT
+ui/btn_primary.gd.uid | 19 | BIN
+ui/btn_primary.tscn | 12804 | TEXT
+ui/theme.tres | 18628 | TEXT
+
+
+==================================================
+FILE: project.godot
+==================================================
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Sudoku_Beta"
+run/main_scene="uid://3chdvn8b6jkl"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Levels="*uid://clhujvbp85g21"
+GameState="*uid://cea8xymfjvi4a"
+SaveSystem="*uid://bp7r4x38pogf7"
+SettingsUi="*uid://b1siceihgugjm"
+AdService="*uid://dx50u5j5h7ay6"
+Onboarding="*uid://bpeyuf72lo4ta"
+ShopUi="*uid://gjyasa8nwysj"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=360
+window/size/window_height_override=640
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=5
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/orca/plugin.cfg")
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+
+
+==================================================
+FILE: export_presets.cfg
+==================================================
+[runnable_presets]
+
+Android="Andru"
+
+[preset.0]
+
+name="Andru"
+platform="Android"
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter=""
+exclude_filter=""
+export_path="./sudoku-debug25a.apk"
+patches=PackedStringArray()
+patch_delta_encoding=false
+patch_delta_compression_level_zstd=19
+patch_delta_min_reduction=0.1
+patch_delta_include_filters="*"
+patch_delta_exclude_filters=""
+encryption_include_filters=""
+encryption_exclude_filters=""
+seed=0
+encrypt_pck=false
+encrypt_directory=false
+script_export_mode=2
+
+[preset.0.options]
+
+custom_template/debug=""
+custom_template/release=""
+gradle_build/use_gradle_build=false
+gradle_build/gradle_build_directory=""
+gradle_build/android_source_template=""
+gradle_build/compress_native_libraries=false
+gradle_build/export_format=0
+gradle_build/min_sdk=""
+gradle_build/target_sdk=""
+gradle_build/custom_theme_attributes={}
+architectures/armeabi-v7a=false
+architectures/arm64-v8a=true
+architectures/x86=false
+architectures/x86_64=false
+version/code=1
+version/name=""
+package/unique_name="com.madarchitect.sudoku"
+package/name=""
+package/signed=true
+package/app_category=2
+package/retain_data_on_uninstall=false
+package/exclude_from_recents=false
+package/show_in_android_tv=false
+package/show_in_app_library=true
+package/show_as_launcher_app=false
+launcher_icons/main_192x192=""
+launcher_icons/adaptive_foreground_432x432=""
+launcher_icons/adaptive_background_432x432=""
+launcher_icons/adaptive_monochrome_432x432=""
+graphics/opengl_debug=false
+shader_baker/enabled=false
+xr_features/xr_mode=0
+gesture/swipe_to_dismiss=false
+screen/immersive_mode=true
+screen/edge_to_edge=false
+screen/support_small=true
+screen/support_normal=true
+screen/support_large=true
+screen/support_xlarge=true
+screen/background_color=Color(0, 0, 0, 1)
+splash_screen/disable_godot_boot_splash=false
+splash_screen/icon=""
+splash_screen/branding_image=""
+splash_screen/background_color=Color(0, 0, 0, 1)
+user_data_backup/allow=false
+command_line/extra_args=""
+permissions/custom_permissions=PackedStringArray()
+permissions/access_checkin_properties=false
+permissions/access_coarse_location=false
+permissions/access_fine_location=false
+permissions/access_location_extra_commands=false
+permissions/access_media_location=false
+permissions/access_mock_location=false
+permissions/access_network_state=false
+permissions/access_surface_flinger=false
+permissions/access_wifi_state=false
+permissions/account_manager=false
+permissions/add_voicemail=false
+permissions/authenticate_accounts=false
+permissions/battery_stats=false
+permissions/bind_accessibility_service=false
+permissions/bind_appwidget=false
+permissions/bind_device_admin=false
+permissions/bind_input_method=false
+permissions/bind_nfc_service=false
+permissions/bind_notification_listener_service=false
+permissions/bind_print_service=false
+permissions/bind_remoteviews=false
+permissions/bind_text_service=false
+permissions/bind_vpn_service=false
+permissions/bind_wallpaper=false
+permissions/bluetooth=false
+permissions/bluetooth_admin=false
+permissions/bluetooth_privileged=false
+permissions/brick=false
+permissions/broadcast_package_removed=false
+permissions/broadcast_sms=false
+permissions/broadcast_sticky=false
+permissions/broadcast_wap_push=false
+permissions/call_phone=false
+permissions/call_privileged=false
+permissions/camera=false
+permissions/capture_audio_output=false
+permissions/capture_secure_video_output=false
+permissions/capture_video_output=false
+permissions/change_component_enabled_state=false
+permissions/change_configuration=false
+permissions/change_network_state=false
+permissions/change_wifi_multicast_state=false
+permissions/change_wifi_state=false
+permissions/clear_app_cache=false
+permissions/clear_app_user_data=false
+permissions/control_location_updates=false
+permissions/delete_cache_files=false
+permissions/delete_packages=false
+permissions/device_power=false
+permissions/diagnostic=false
+permissions/disable_keyguard=false
+permissions/dump=false
+permissions/expand_status_bar=false
+permissions/factory_test=false
+permissions/flashlight=false
+permissions/force_back=false
+permissions/get_accounts=false
+permissions/get_package_size=false
+permissions/get_tasks=false
+permissions/get_top_activity_info=false
+permissions/global_search=false
+permissions/hardware_test=false
+permissions/inject_events=false
+permissions/install_location_provider=false
+permissions/install_packages=false
+permissions/install_shortcut=false
+permissions/internal_system_window=false
+permissions/internet=false
+permissions/kill_background_processes=false
+permissions/location_hardware=false
+permissions/manage_accounts=false
+permissions/manage_app_tokens=false
+permissions/manage_documents=false
+permissions/manage_external_storage=false
+permissions/manage_media=false
+permissions/master_clear=false
+permissions/media_content_control=false
+permissions/modify_audio_settings=false
+permissions/modify_phone_state=false
+permissions/mount_format_filesystems=false
+permissions/mount_unmount_filesystems=false
+permissions/nfc=false
+permissions/persistent_activity=false
+permissions/post_notifications=false
+permissions/process_outgoing_calls=false
+permissions/read_calendar=false
+permissions/read_call_log=false
+permissions/read_contacts=false
+permissions/read_external_storage=false
+permissions/read_frame_buffer=false
+permissions/read_history_bookmarks=false
+permissions/read_input_state=false
+permissions/read_logs=false
+permissions/read_media_audio=false
+permissions/read_media_images=false
+permissions/read_media_video=false
+permissions/read_media_visual_user_selected=false
+permissions/read_phone_state=false
+permissions/read_profile=false
+permissions/read_sms=false
+permissions/read_social_stream=false
+permissions/read_sync_settings=false
+permissions/read_sync_stats=false
+permissions/read_user_dictionary=false
+permissions/reboot=false
+permissions/receive_boot_completed=false
+permissions/receive_mms=false
+permissions/receive_sms=false
+permissions/receive_wap_push=false
+permissions/record_audio=false
+permissions/reorder_tasks=false
+permissions/restart_packages=false
+permissions/send_respond_via_message=false
+permissions/send_sms=false
+permissions/set_activity_watcher=false
+permissions/set_alarm=false
+permissions/set_always_finish=false
+permissions/set_animation_scale=false
+permissions/set_debug_app=false
+permissions/set_orientation=false
+permissions/set_pointer_speed=false
+permissions/set_preferred_applications=false
+permissions/set_process_limit=false
+permissions/set_time=false
+permissions/set_time_zone=false
+permissions/set_wallpaper=false
+permissions/set_wallpaper_hints=false
+permissions/signal_persistent_processes=false
+permissions/status_bar=false
+permissions/subscribed_feeds_read=false
+permissions/subscribed_feeds_write=false
+permissions/system_alert_window=false
+permissions/transmit_ir=false
+permissions/uninstall_shortcut=false
+permissions/update_device_stats=false
+permissions/use_credentials=false
+permissions/use_sip=false
+permissions/vibrate=false
+permissions/wake_lock=false
+permissions/write_apn_settings=false
+permissions/write_calendar=false
+permissions/write_call_log=false
+permissions/write_contacts=false
+permissions/write_external_storage=false
+permissions/write_gservices=false
+permissions/write_history_bookmarks=false
+permissions/write_profile=false
+permissions/write_secure_settings=false
+permissions/write_settings=false
+permissions/write_sms=false
+permissions/write_social_stream=false
+permissions/write_sync_settings=false
+permissions/write_user_dictionary=false
+
+
+==================================================
+FILE: scenes/map.gd
+==================================================
+extends Control
+## Карта жизни: вкладки актов, карточки тем, кнопки сложностей со звёздами
+## и замками. Все кнопки — из кита ui/; иконки — картинки из assets/ui/.
+
+## DEV-ВРЕМЕННО: все акты и уровни открыты (не нужно проходить всё подряд).
+## Поставить false перед релизом — вернутся гейты: акт по звёздам Пролога, тема/уровень по цепочке.
+const DEV_UNLOCK_ALL := true
+var STAR_GATE := 36
+const DIFF_KEYS := ["map.diff_easy", "map.diff_medium", "map.diff_hard"]
+const BTN_SCENE := preload("res://ui/btn_primary.tscn")
+const BTN_ICON_SCENE := preload("res://ui/btn_icon.tscn")
+const BTN_LEVEL_SCENE := preload("res://ui/btn_level.tscn")
+const PLANNED_ACTS := 4  # Пролог + Акт 1..3; будущие акты — серые вкладки с замком
+
+var _badges: RefCounted
+var _box: VBoxContainer
+var _stars_label: Label
+var _gate_label: Label
+var _act := 0
+var _tab_btns := {}
+
+func _ready() -> void:
+	STAR_GATE = Cfg.star_gate()
+	SaveSystem.setting_changed.connect(_on_setting_changed)
+	# Вкладка карты запоминается в GameState.map_tab (обновляется в _switch_tab):
+	# после выхода из уровня карта открывается там, где был пользователь,
+	# а не на последнем запущенном уровне (GameState.act).
+	_act = clampi(GameState.map_tab, 0, Levels.act_count() - 1)
+	_build()
+
+func _on_setting_changed(key: String, _value: Variant) -> void:
+	if key != "lang" or _box == null:
+		return
+	var t := get_node_or_null("MapTitle") as Label
+	if t != null:
+		t.text = Loc.t("map.title")
+	_rebuild()
+
+func _build() -> void:
+	_badges = load("res://scripts/board/board_badges.gd").new()
+	var bg := TextureRect.new()
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.texture = SkyBg.make(1080, 1920)
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_SCALE
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	# Интерактивный UI кладём внутрь SafeAreaContainer. ВАЖНО: MarginContainer
+	# раскладывает детей сам и игнорирует их ручные offset'ы, поэтому внешние
+	# поля (бывшие offset_* = 30) передаём через extra_* — они суммируются с
+	# safe-area (на телефоне с вырезом отступ станет 30 + notch).
+	var safe := SafeAreaContainer.new()
+	safe.set_anchors_preset(Control.PRESET_FULL_RECT)
+	safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	safe.extra_left = 30
+	safe.extra_top = 30
+	safe.extra_right = 30
+	safe.extra_bottom = 30
+	add_child(safe)
+	var root := VBoxContainer.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_theme_constant_override("separation", 18)
+	safe.add_child(root)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 16)
+	root.add_child(header)
+	var back: BtnIcon = BTN_ICON_SCENE.instantiate()
+	back.set_icon_file("res://assets/ui/arrow_back.png")
+	back.set_variant("round")
+	back.set_min_size(112, 112)
+	back.pressed.connect(_on_back)
+	header.add_child(back)
+	var title := Label.new()
+	title.text = Loc.t("map.title")
+	title.name = "MapTitle"
+	title.add_theme_font_size_override("font_size", 52)
+	title.add_theme_color_override("font_color", Color("#5B4632"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title)
+	var stars_box := HBoxContainer.new()
+	stars_box.add_theme_constant_override("separation", 8)
+	header.add_child(stars_box)
+	var star_ic := TextureRect.new()
+	star_ic.texture = load("res://assets/ui/star_gold.png")
+	star_ic.custom_minimum_size = Vector2(44, 44)
+	star_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	star_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	star_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stars_box.add_child(star_ic)
+	_stars_label = Label.new()
+	_stars_label.add_theme_font_size_override("font_size", 40)
+	_stars_label.add_theme_color_override("font_color", Color("#5B4632"))
+	stars_box.add_child(_stars_label)
+	header.add_child(SettingsUi.make_gear())
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 12)
+	root.add_child(tabs)
+	for a in maxi(Levels.act_count(), PLANNED_ACTS):
+		var tb := _kit_btn("", _switch_tab.bind(a), 34, 0, 80)
+		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tabs.add_child(tb)
+		_tab_btns[a] = tb
+	_gate_label = Label.new()
+	_gate_label.add_theme_font_size_override("font_size", 30)
+	_gate_label.add_theme_color_override("font_color", Color("#7A6A55"))
+	root.add_child(_gate_label)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(scroll)
+	_box = VBoxContainer.new()
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_box.add_theme_constant_override("separation", 22)
+	scroll.add_child(_box)
+	_rebuild()
+
+func _theme_base(ti: int) -> int:
+	var b := 0
+	for p in ti:
+		b += Levels.theme_level_count(_act, p)
+	return b
+
+func _rebuild() -> void:
+	_refresh_tabs()
+	for ch in _box.get_children():
+		ch.queue_free()
+	var total: int = Levels.level_count(_act)
+	var stars: int = SaveSystem.get_total_stars(_act)
+	_stars_label.text = "%d/%d" % [stars, total * 3]
+	var stars0: int = SaveSystem.get_total_stars(0)
+	if DEV_UNLOCK_ALL:
+		_gate_label.text = Levels.act_name(_act)
+	elif _act == 0:
+		if Levels.act_count() > 1 and stars0 >= STAR_GATE:
+			_gate_label.text = Loc.t("map.act_open")
+		elif Levels.act_count() > 1:
+			_gate_label.text = Loc.tf("map.act_gate", [STAR_GATE - stars0, STAR_GATE])
+		else:
+			_gate_label.text = Loc.t("map.act_soon")
+	else:
+		_gate_label.text = Levels.act_name(_act)
+	for ti in Levels.theme_count(_act):
+		_box.add_child(_make_theme_card(ti))
+
+func _act_tab_label(a: int) -> String:
+	if a == 0:
+		return Loc.t("act.0.short")
+	return Loc.tf("act.name", [a])
+
+func _refresh_tabs() -> void:
+	for a in _tab_btns:
+		var b: BtnPrimary = _tab_btns[a]
+		var locked: bool = not DEV_UNLOCK_ALL and int(a) > 0 and (Levels.act_count() <= int(a) or SaveSystem.get_total_stars(0) < STAR_GATE)
+		var active: bool = int(a) == _act
+		b.set_enabled(not locked)
+		b.set_label(_act_tab_label(int(a)))
+		# Активный акт — широкая оранжевая вкладка; пройденные и будущие — узкие.
+		b.size_flags_stretch_ratio = 2.2 if active else 1.0
+		b.set_variant("orange" if (active and not locked) else "neutral")
+		if locked:
+			b.set_icon_file("res://assets/ui/lock.png")
+		else:
+			b.set_icon(null)
+
+func _switch_tab(a: int) -> void:
+	if not DEV_UNLOCK_ALL and a > 0 and (Levels.act_count() <= a or SaveSystem.get_total_stars(0) < STAR_GATE):
+		return
+	if DEV_UNLOCK_ALL and Levels.act_count() <= a:
+		return
+	_act = a
+	GameState.map_tab = a
+	_rebuild()
+
+func _make_theme_card(ti: int) -> PanelContainer:
+	var card := PanelContainer.new()
+	var cs := StyleBoxFlat.new()
+	cs.bg_color = Color("#FFF9EC")
+	cs.border_color = Color("#8B5A2B")
+	cs.set_border_width_all(4)
+	cs.set_corner_radius_all(20)
+	cs.set_content_margin_all(20)
+	card.add_theme_stylebox_override("panel", cs)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 14)
+	card.add_child(vbox)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 16)
+	vbox.add_child(head)
+	var emblem := TextureRect.new()
+	emblem.custom_minimum_size = Vector2(88, 88)
+	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblem.texture = _emblem_tex(ti)
+	head.add_child(emblem)
+	var names := VBoxContainer.new()
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(names)
+	var name_l := Label.new()
+	name_l.text = Levels.get_theme_name(_act, ti)
+	name_l.add_theme_font_size_override("font_size", 40)
+	name_l.add_theme_color_override("font_color", Color("#5B4632"))
+	names.add_child(name_l)
+	var base: Dictionary = Levels.get_level(_act, ti, 0)
+	var sub_l := Label.new()
+	sub_l.text = "%d×%d · %s" % [int(base.get("size", 4)), int(base.get("size", 4)),
+		Loc.t("map.term.jigsaw") if str(base.get("region_type", "classic")) == "jigsaw" else Loc.t("map.term.classic")]
+	sub_l.add_theme_font_size_override("font_size", 26)
+	sub_l.add_theme_color_override("font_color", Color("#9AA0A6"))
+	names.add_child(sub_l)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	vbox.add_child(row)
+	var theme_unlocked := _theme_unlocked(ti)
+	var cnt := Levels.theme_level_count(_act, ti)
+	var bidx := _theme_base(ti)
+	for d in cnt:
+		var idx: int = bidx + d
+		var unlocked: bool = DEV_UNLOCK_ALL or (theme_unlocked and (d == 0 or SaveSystem.is_level_completed(_act, idx - 1)))
+		var bl: BtnLevel = BTN_LEVEL_SCENE.instantiate()
+		bl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bl.pressed.connect(_on_level.bind(idx))
+		if not unlocked:
+			bl.set_locked(true)
+		else:
+			bl.set_label(Loc.t(DIFF_KEYS[d]) if d < DIFF_KEYS.size() else str(d))
+			bl.set_stars(SaveSystem.get_stars(_act, idx))
+		row.add_child(bl)
+	return card
+
+func _theme_unlocked(ti: int) -> bool:
+	if ti == 0:
+		return true
+	var prev_cnt := Levels.theme_level_count(_act, ti - 1)
+	var prev_base := _theme_base(ti - 1)
+	for d in prev_cnt:
+		if not SaveSystem.is_level_completed(_act, prev_base + d):
+			return false
+	return true
+
+func _emblem_tex(ti: int) -> Texture2D:
+	var items: Array = Levels.get_theme_items(_act, ti)
+	if items.is_empty():
+		return _badges.badge(ti + 1)
+	var tex: Texture2D = Levels.item_texture(str(items[0]))
+	if tex != null:
+		return tex
+	return _badges.badge(ti + 1)
+
+func _on_level(idx: int) -> void:
+	var ti := _theme_of_flat(idx)
+	var theme_base: int = _theme_base(ti)
+	var is_easy: bool = idx == theme_base
+	if is_easy and Onboarding.theme_intro_needed(_act, ti):
+		Onboarding.show_theme_intro(_act, ti, func(): _go_level(idx))
+	else:
+		_go_level(idx)
+
+func _go_level(idx: int) -> void:
+	GameState.came_from_map = true
+	GameState.start_story(_act, idx)
+	get_tree().change_scene_to_file("res://scenes/board.tscn")
+
+func _theme_of_flat(idx: int) -> int:
+	var acc := 0
+	for ti in Levels.theme_count(_act):
+		acc += Levels.theme_level_count(_act, ti)
+		if idx < acc:
+			return ti
+	return 0
+
+func _on_back() -> void:
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+
+func _kit_btn(label: String, cb: Callable, font_size: int, w: float, h: float) -> BtnPrimary:
+	var b: BtnPrimary = BTN_SCENE.instantiate()
+	if b.get_script() == null:
+		b.set_script(preload("res://ui/btn_primary.gd"))
+	b.set_variant("neutral")
+	b.set_label(label)
+	b.set_label_size(font_size)
+	b.set_min_size(w, h)
+	b.pressed.connect(cb)
+	return b
+

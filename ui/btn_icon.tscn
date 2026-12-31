@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/theme.tres" id="1_k4lr2"]
+[ext_resource type="Script" path="res://ui/btn_icon.gd" id="2_t6ofw"]
+
+[node name="BtnIcon" type="Button" unique_id=2004088389]
+custom_minimum_size = Vector2(90, 90)
+theme = ExtResource("1_k4lr2")
+script = ExtResource("2_t6ofw")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=563628926]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = -18.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

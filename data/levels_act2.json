@@ -1,0 +1,293 @@
+{
+  "name": "Акт 2 · Студенчество",
+  "themes": [
+	{
+	  "id": "coffee",
+	  "name": "Подработка в кофейне",
+	  "items": [
+		"coffee_espresso",
+		"coffee_latte",
+		"coffee_cappuccino",
+		"coffee_raf",
+		"coffee_matcha",
+		"coffee_americano",
+		"coffee_cocoa",
+		"coffee_tea",
+        "coffee_iced"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "study",
+	  "name": "Учебные материалы и чертежи",
+	  "items": [
+		"study_textbook",
+		"study_compass",
+		"study_notebook",
+		"study_rulers",
+		"study_blueprint",
+		"study_calculator",
+		"study_pencils",
+		"study_backpack",
+        "study_scissors"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "suitcases",
+	  "name": "Чемоданы на ленте в аэропорту",
+	  "items": [
+		"suitcases_red_suitcase",
+		"suitcases_backpack",
+		"suitcases_duffel",
+		"suitcases_vintage",
+		"suitcases_neck_pillow",
+		"suitcases_laptop_bag",
+		"suitcases_toiletry",
+		"suitcases_cat_carrier",
+        "suitcases_passport"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "souvenirs",
+	  "name": "Сувениры из путешествий",
+	  "items": [
+		"souvenirs_globe",
+		"souvenirs_eiffel",
+		"souvenirs_postcard",
+		"souvenirs_shell",
+		"souvenirs_bear",
+		"souvenirs_mug",
+		"souvenirs_nutcracker",
+		"souvenirs_keychain",
+        "souvenirs_matryoshka"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "consoles",
+	  "name": "Игровые приставки в антикафе",
+	  "items": [
+		"consoles_handheld",
+		"consoles_gamepad",
+		"consoles_arcade_stick",
+		"consoles_retro",
+		"consoles_wheel",
+		"consoles_lightgun",
+		"consoles_dancepad",
+		"consoles_vr",
+        "consoles_keyboard"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "photos",
+	  "name": "Фотографии в семейном альбоме",
+	  "items": [
+		"photos_compact",
+		"photos_frame",
+		"photos_film",
+		"photos_polaroid",
+		"photos_album",
+		"photos_postcard",
+		"photos_lens",
+		"photos_dslr",
+        "photos_flash"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "wardrobe",
+	  "name": "Вещи в гардеробе",
+	  "items": [
+		"wardrobe_coat",
+		"wardrobe_dress",
+		"wardrobe_hat",
+		"wardrobe_sweater",
+		"wardrobe_hoodie",
+		"wardrobe_tshirt",
+		"wardrobe_jeans",
+		"wardrobe_socks",
+        "wardrobe_blazer"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "plants",
+	  "name": "Оранжерея",
+	  "items": [
+		"plants_geranium",
+		"plants_sansevieria",
+		"plants_cactus",
+		"plants_monstera",
+		"plants_bonsai",
+		"plants_lavender",
+		"plants_orchid",
+		"plants_fern",
+        "plants_watering_can"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "stationery",
+	  "name": "Канцелярия на рабочем столе",
+	  "items": [
+		"stationery_stapler",
+		"stationery_clips",
+		"stationery_correction",
+		"stationery_folder",
+		"stationery_sticky_notes",
+		"stationery_tape",
+		"stationery_eraser",
+		"stationery_pen",
+        "stationery_markers"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "instruments",
+	  "name": "Музыкальные инструменты в студии",
+	  "items": [
+		"instruments_violin",
+		"instruments_harmonica",
+		"instruments_triangle",
+		"instruments_guitar",
+		"instruments_piano",
+		"instruments_drum",
+		"instruments_flute",
+		"instruments_accordion",
+        "instruments_horn"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "library",
+	  "name": "Университетская библиотека",
+	  "items": [
+		"library_encyclopedia",
+		"library_scroll",
+		"library_bookmark",
+		"library_cat_bookend",
+		"library_card",
+		"library_old_book",
+		"library_globe",
+		"library_poetry",
+        "library_glasses"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "tools",
+	  "name": "Инструменты архитектора",
+	  "items": [
+		"tools_electric_eraser",
+		"tools_tracing_paper",
+		"tools_rapidograph",
+		"tools_bow_compass",
+		"tools_metal_ruler",
+		"tools_tape_measure",
+		"tools_tube",
+		"tools_craft_knife",
+        "tools_cutting_mat"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	}
+  ]
+}

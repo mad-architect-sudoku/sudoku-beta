@@ -1,0 +1,293 @@
+{
+  "name": "Акт 3 · Архитектор",
+  "themes": [
+	{
+	  "id": "districts",
+	  "name": "Городская среда",
+	  "items": [
+		"districts_building",
+		"districts_tram",
+		"districts_traffic_light",
+		"districts_trash_bin",
+		"districts_kiosk",
+		"districts_pigeon_statue",
+		"districts_pharmacy",
+		"districts_bike_rack",
+        "districts_hydrant"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "cityparks",
+	  "name": "Парки и зоны отдыха",
+	  "items": [
+		"cityparks_fountain",
+		"cityparks_swing",
+		"cityparks_carousel",
+		"cityparks_slide",
+		"cityparks_gazebo",
+		"cityparks_bench",
+		"cityparks_spring_horse",
+		"cityparks_picnic_table",
+        "cityparks_bush"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "port",
+	  "name": "Морской порт",
+	  "items": [
+		"port_ferry",
+		"port_crane",
+		"port_lighthouse",
+		"port_sailboat",
+		"port_binoculars",
+		"port_containers",
+		"port_lifebuoy",
+		"port_anchor",
+        "port_buoy"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "hospital",
+	  "name": "План больницы",
+	  "items": [
+		"hospital_firstaid",
+		"hospital_stethoscope",
+		"hospital_oxygen",
+		"hospital_bed",
+		"hospital_wheelchair",
+		"hospital_medicine",
+		"hospital_lamp",
+		"hospital_xray",
+        "hospital_syringe"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "botanical",
+	  "name": "Ботанический сад",
+	  "items": [
+		"botanical_mushrooms",
+		"botanical_sign",
+		"botanical_terrarium",
+		"botanical_palm",
+		"botanical_butterfly",
+		"botanical_snail",
+		"botanical_flytrap",
+		"botanical_waterlily",
+        "botanical_sunflower"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "construction",
+	  "name": "Строительная площадка",
+	  "items": [
+		"construction_crane",
+		"construction_excavator",
+		"construction_dump_truck",
+		"construction_bulldozer",
+		"construction_mixer",
+		"construction_roller",
+		"construction_forklift",
+		"construction_helmet",
+        "construction_bricks"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "museum",
+	  "name": "Музей",
+	  "items": [
+		"museum_katana",
+		"museum_dino_skull",
+		"museum_amphora",
+		"museum_armor",
+		"museum_pharaoh_mask",
+		"museum_painting",
+		"museum_coin",
+		"museum_maya_calendar",
+        "museum_crown"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "warehouse",
+	  "name": "Склад логистической компании",
+	  "items": [
+		"warehouse_scale",
+		"warehouse_scanner",
+		"warehouse_pallet",
+		"warehouse_reachtruck",
+		"warehouse_pallet_jack",
+		"warehouse_barrel",
+		"warehouse_hand_truck",
+		"warehouse_wooden_crate",
+        "warehouse_cardboard_xl"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "festival",
+	  "name": "Фестиваль под открытым небом",
+	  "items": [
+		"festival_dango",
+		"festival_maneki_neko",
+		"festival_goldfish",
+		"festival_lantern",
+		"festival_taiko",
+		"festival_oni_mask",
+		"festival_pinwheel",
+		"festival_koinobori",
+        "festival_happi"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "openspace",
+	  "name": "Офисное пространство",
+	  "items": [
+		"openspace_chair",
+		"openspace_flipchart",
+		"openspace_coffeemaker",
+		"openspace_monitor",
+		"openspace_printer",
+		"openspace_cooler",
+		"openspace_lamp",
+		"openspace_cabinet",
+        "openspace_plant"
+	  ],
+	  "size": 9,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "expo",
+	  "name": "Выставочный центр",
+	  "items": [
+		"expo_spotlight",
+		"expo_kiosk",
+		"expo_mannequin",
+		"expo_booth_stand",
+		"expo_sportscar",
+		"expo_robodog",
+		"expo_vr_headset",
+		"expo_drone",
+        "expo_arch_model"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "dreamhouse",
+	  "name": "Финальный проект: Дом мечты",
+	  "items": [
+		"dreamhouse_armchair",
+		"dreamhouse_fireplace",
+		"dreamhouse_floor_lamp",
+		"dreamhouse_bookshelf",
+		"dreamhouse_tv",
+		"dreamhouse_coffee_table",
+		"dreamhouse_grand_piano",
+		"dreamhouse_aquarium",
+        "dreamhouse_cat_bed"
+	  ],
+	  "size": 9,
+	  "region_type": "jigsaw",
+	  "bw": 3,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	}
+  ]
+}

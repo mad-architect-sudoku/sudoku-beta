@@ -1,0 +1,779 @@
+extends RefCounted
+
+const GdhRead = preload("reading.gd")
+const GdhSays = preload("runtime_says.gd")
+const SETTLE_MS: int = 8000
+const EMPTY_MS: int = 4000
+const START_MS: int = 45000
+const WALK_SLACK_MS: int = 7000
+const LOOK_MS: int = 250
+const MOST_LEVELS: int = 40
+const NODE_ID: String = "_node_instance"
+const WALK: String = r"""
+$ErrorActionPreference = 'Stop'
+function Answer($value) {
+  Mark 'answering'
+  [System.IO.File]::WriteAllText($Out, (ConvertTo-Json -InputObject $value -Depth 100 -Compress))
+  Mark 'answered'
+}
+function Mark($stage) {
+  [System.IO.File]::AppendAllText($Progress, "$stage $([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())`n")
+}
+try {
+  Mark 'began'
+  Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+  Mark 'assemblies'
+  $walker = [System.Windows.Automation.TreeWalker]::RawViewWalker
+  function Patterned($element, $name) {
+    $pattern = ("System.Windows.Automation.$($name)Pattern" -as [type])::Pattern
+    $found = $null
+    if ($element.TryGetCurrentPattern($pattern, [ref]$found)) { return $found }
+    return $null
+  }
+  # FullDescription is where the description is put, and the managed client refuses every property
+  # newer than itself, so it is asked through the core call the client makes for the rest.
+  $script:unread = $null
+  try {
+    $client = [System.Windows.Automation.AutomationElement]
+    $core = $client.Assembly.GetType('MS.Internal.Automation.UiaCoreApi')
+    $ask = $core.GetMethod('UiaGetPropertyValue', [System.Reflection.BindingFlags]'NonPublic,Public,Static')
+    $nodeField = $client.GetField('_hnode', [System.Reflection.BindingFlags]'NonPublic,Instance')
+    if ($null -eq $ask -or $null -eq $nodeField) {
+      $script:unread = 'this Windows has no UiaGetPropertyValue to ask it through'
+    }
+  } catch {
+    $script:unread = "$_"
+  }
+  $null = ConvertTo-Json -InputObject @{ warm = @(1) } -Depth 100 -Compress
+  Mark 'loaded'
+  function FullDescription($element) {
+    if ($null -ne $script:unread) { return '' }
+    try {
+      $asked = @($nodeField.GetValue($element), [int]30159, $null)
+      $null = $ask.Invoke($null, $asked)
+      if ($asked[2] -is [string]) { return $asked[2] }
+    } catch {
+      $script:unread = "$_"
+    }
+    return ''
+  }
+  function Describe($element, $ox, $oy, $depth) {
+    $c = $element.Current
+    $role = $c.ControlType.ProgrammaticName -replace '^ControlType[.]', ''
+    $role = ($role -creplace '(?<=[a-z])(?=[A-Z])', '_').ToLowerInvariant()
+    $node = [ordered]@{ role = $role; name = $c.Name }
+    $description = FullDescription $element
+    if ($description) { $node.description = $description }
+    if ($c.HelpText) { $node.placeholder = $c.HelpText }
+    $runtime = $element.GetRuntimeId()
+    if ($null -ne $runtime -and $runtime.Length -ge 4) {
+      $node.element_id = @($runtime[-4], $runtime[-3], $runtime[-2], $runtime[-1])
+    }
+    $r = $c.BoundingRectangle
+    if (-not $r.IsEmpty) {
+      $node.bounds = [ordered]@{ x = [int]($r.X - $ox); y = [int]($r.Y - $oy) }
+      $node.bounds.width = [int]$r.Width
+      $node.bounds.height = [int]$r.Height
+    }
+    $actions = @()
+    if (Patterned $element 'Invoke') { $actions += 'click' }
+    $p = Patterned $element 'Toggle'
+    if ($p) { $actions += 'toggle'; $node.toggled = "$($p.Current.ToggleState)".ToLowerInvariant() }
+    $p = Patterned $element 'ExpandCollapse'
+    if ($p) {
+      $actions += 'expand_collapse'
+      $node.expanded = "$($p.Current.ExpandCollapseState)".ToLowerInvariant()
+    }
+    $p = Patterned $element 'SelectionItem'
+    if ($p) { $actions += 'select'; $node.selected = $p.Current.IsSelected }
+    $p = Patterned $element 'Value'
+    if ($p) {
+      $node.value = $p.Current.Value
+      if (-not $p.Current.IsReadOnly) { $actions += 'set_value' }
+    }
+    $p = Patterned $element 'RangeValue'
+    if ($p) {
+      # A reader speaks the Value pattern's words, such as "75%" for a slider whose game sets them,
+      # and the number would otherwise replace them.
+      if ($node.Contains('value') -and "$($node.value)") { $node.value_text = $node.value }
+      $node.value = $p.Current.Value
+      $node.range = @($p.Current.Minimum, $p.Current.Maximum)
+      if (-not $p.Current.IsReadOnly) { $actions += 'set_value' }
+    }
+    if (Patterned $element 'ScrollItem') { $actions += 'scroll_into_view' }
+    if ($c.IsKeyboardFocusable) { $actions += 'focus' }
+    $node.actions = $actions
+    if ($c.HasKeyboardFocus) { $node.focused = $true }
+    if (-not $c.IsEnabled) { $node.disabled = $true }
+    if ($c.IsOffscreen) { $node.offscreen = $true }
+    $children = @()
+    if ($depth -lt $MostLevels) {
+      $child = $walker.GetFirstChild($element)
+      while ($null -ne $child) {
+        $children += , (Describe $child $ox $oy ($depth + 1))
+        $child = $walker.GetNextSibling($child)
+      }
+    }
+    $node.children = $children
+    return $node
+  }
+  function Count($node) {
+    $n = 1
+    foreach ($child in $node.children) { $n += Count $child }
+    return $n
+  }
+  $windows = @()
+  foreach ($handle in $Handles) {
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr][long]$handle)
+    $deadline = [DateTime]::UtcNow.AddMilliseconds($SettleMs)
+    $empty = [DateTime]::UtcNow.AddMilliseconds($EmptyMs)
+    # The window's corner is read on every walk: before the engine builds its tree the window is
+    # its frame, and after it the client area inside it, so a corner read once placed everything
+    # by the frame's.
+    $r = $root.Current.BoundingRectangle
+    $tree = Describe $root $r.X $r.Y 0
+    $last = Count $tree
+    Mark "walked $last"
+    # Walked again until two walks in a row agree, since the first question is what makes the
+    # engine build the tree, which arrives over the frames after it.
+    while ([DateTime]::UtcNow -lt $deadline) {
+      Start-Sleep -Milliseconds 150
+      $r = $root.Current.BoundingRectangle
+      $tree = Describe $root $r.X $r.Y 0
+      $count = Count $tree
+      Mark "walked $count"
+      if ($count -gt 1 -and $count -eq $last) { break }
+      if ($count -eq 1 -and [DateTime]::UtcNow -gt $empty) { break }
+      $last = $count
+    }
+    $windows += , $tree
+  }
+  $answer = @{ windows = $windows }
+  if ($null -ne $script:unread) { $answer.description_unread = $script:unread }
+  Answer $answer
+} catch {
+  Answer @{ error = "$_" }
+}
+"""
+
+var _host: Node
+
+
+func _init(host: Node) -> void:
+	_host = host
+
+
+static func _unreadable_here() -> String:
+	if DisplayServer.get_name() == "headless":
+		var also: String = ""
+		if _setting() != "always":
+			also = (
+				(
+					' and engineArgs ["--accessibility", "always"], since this project\'s '
+					+ "accessibility/general/accessibility_support is %s and the engine builds the "
+					+ "tree only when asked"
+				)
+				% _setting()
+			)
+		return (
+			(
+				"A headless run has no window, so a screen reader is told nothing: start the "
+				+ "run with headless: false%s."
+			)
+			% also
+		)
+	if OS.get_name() != "Windows":
+		return (
+			(
+				"The tree is read through UI Automation, the interface a Windows screen reader "
+				+ "uses, and this game runs on %s, whose screen readers ask it through another"
+			)
+			% OS.get_name()
+		)
+	return ""
+
+
+func _walk_waited(pid: int, progress: String, windows: int, started_ms: int) -> String:
+	var began_at: int = Time.get_ticks_msec()
+	var deadline: int = _deadline(began_at, -1, windows)
+	var walking: bool = false
+	var looked_at: int = began_at
+	var frames: int = 0
+	while OS.is_process_running(pid):
+		var now: int = Time.get_ticks_msec()
+		if now - looked_at >= LOOK_MS or now > deadline:
+			looked_at = now
+			var marked: String = FileAccess.get_file_as_string(progress)
+			if not walking and marked.contains("loaded "):
+				walking = true
+				deadline = _deadline(began_at, now, windows)
+			if marked.contains("answered "):
+				var _ended: Error = OS.kill(pid)
+				return ""
+		if now > deadline:
+			var _killed: Error = OS.kill(pid)
+			var reached: String = _reached(
+				FileAccess.get_file_as_string(progress),
+				started_ms,
+				int(Time.get_unix_time_from_system() * 1000.0)
+			)
+			var _gone: Error = DirAccess.remove_absolute(progress)
+			return _stopped(now - began_at, reached, frames)
+		await _host.get_tree().process_frame
+		frames += 1
+	return ""
+
+
+static func _stopped(waited_ms: int, reached: String, frames: int) -> String:
+	return (
+		(
+			"UI Automation had not read the tree after %d ms, so it was stopped: %s. The game "
+			+ "ran %d frame%s in that time."
+		)
+		% [waited_ms, reached, frames, "" if frames == 1 else "s"]
+	)
+
+
+func _match_windows(
+	windows: Array, ids: Array[int], made_by: Dictionary, placing: GdhPlacing
+) -> void:
+	for at: int in windows.size():
+		var window: Dictionary = windows[at]
+		window["window_id"] = ids[at] if at < ids.size() else -1
+		_match(window, made_by, placing)
+
+
+static func _note_reading(result: Dictionary, placing: GdhPlacing, answer: Dictionary) -> void:
+	if placing.tooltips > 0:
+		result["tooltip_note"] = (
+			"tooltip is the node's tooltip_text, which the engine puts in the tree, and UI "
+			+ "Automation, as AccessKit fills it in, has no property that carries it (measured on "
+			+ "4.7.2), so a screen reader on Windows is not told it. Say what a reader needs in "
+			+ "accessibility_description."
+		)
+	if placing.asked > 0 and placing.placed == 0:
+		result["node_note"] = (
+			"No element could be matched to the node that made it: UI Automation's runtime ids did "
+			+ "not carry the engine's element ids, so node and part_of are the windows' alone."
+		)
+	if answer.has("description_unread"):
+		result["description_note"] = (
+			"Descriptions could not be read, so none is shown: %s"
+			% str(answer["description_unread"])
+		)
+
+
+static func _tree_unbuilt() -> String:
+	var setting: String = _setting()
+	var read_aloud: bool = (
+		setting == "auto" and DisplayServer.accessibility_screen_reader_active() == 1
+	)
+	if setting == "always" or read_aloud:
+		return ""
+	return (
+		(
+			"UI Automation found nothing in the game's windows: the engine builds the "
+			+ "tree a screen reader reads only with "
+			+ "accessibility/general/accessibility_support at Always Active, or at "
+			+ "Auto with a screen reader running when it starts, and this project's "
+			+ "is %s. "
+			+ 'Start the run with engineArgs ["--accessibility", "always"].'
+		)
+		% setting
+	)
+
+
+func get_accessibility(params: Dictionary) -> Dictionary:
+	var unread: String = _unreadable_here()
+	if not unread.is_empty():
+		return _refused(unread)
+	var handles: Array[String] = []
+	var ids: Array[int] = []
+	for id: int in DisplayServer.get_window_list():
+		var handle: int = DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE, id)
+		if handle != 0:
+			handles.append(str(handle))
+			ids.append(id)
+
+	var out: String = OS.get_temp_dir().path_join(
+		"gdharness-accessibility-%d-%d.json" % [OS.get_process_id(), Time.get_ticks_usec()]
+	)
+	var progress: String = out + ".progress"
+	var script: String = (
+		(
+			(
+				"$Handles = @(%s)\n$Out = '%s'\n$Progress = '%s'\n$SettleMs = %d\n$EmptyMs = "
+				+ "%d\n$MostLevels = %d\n"
+			)
+			% [
+				", ".join(handles),
+				out.replace("'", "''"),
+				progress.replace("'", "''"),
+				SETTLE_MS,
+				EMPTY_MS,
+				MOST_LEVELS,
+			]
+		)
+		+ WALK
+	)
+	var started_ms: int = int(Time.get_unix_time_from_system() * 1000.0)
+	# The system's own PowerShell by its path, so a powershell.exe earlier on PATH is not what runs.
+	var shell: String = OS.get_environment("SystemRoot").path_join(
+		"System32/WindowsPowerShell/v1.0/powershell.exe"
+	)
+	var pid: int = (
+		OS
+		.create_process(
+			shell,
+			[
+				"-NoProfile",
+				"-NonInteractive",
+				"-EncodedCommand",
+				Marshalls.raw_to_base64(script.to_utf16_buffer()),
+			]
+		)
+	)
+	if pid <= 0:
+		return _refused("PowerShell could not be started from %s to read the tree" % shell)
+	var stopped: String = await _walk_waited(pid, progress, handles.size(), started_ms)
+	if not stopped.is_empty():
+		return _refused(stopped)
+
+	var text: String = FileAccess.get_file_as_string(out)
+	var took: Dictionary = _took(
+		FileAccess.get_file_as_string(progress),
+		started_ms,
+		int(Time.get_unix_time_from_system() * 1000.0)
+	)
+	var _removed: Error = DirAccess.remove_absolute(out)
+	var _progress_removed: Error = DirAccess.remove_absolute(progress)
+	var read: Variant = GdhRead.json_or_null(text)
+	if not read is Dictionary:
+		return _refused("UI Automation answered nothing readable: %s" % text.left(500))
+	var answer: Dictionary = read
+	if answer.has("error"):
+		return _refused(
+			"UI Automation could not read the game's windows: %s" % str(answer["error"])
+		)
+
+	var windows: Array = answer.get("windows", [])
+	var made_by: Dictionary = {}
+	_note_elements(_host.get_tree().root, made_by)
+	var placing: GdhPlacing = GdhPlacing.new()
+	var elements: int = 0
+	var unnamed: int = 0
+	_match_windows(windows, ids, made_by, placing)
+	for at: int in windows.size():
+		var window: Dictionary = windows[at]
+		var window_id: int = window["window_id"]
+		var holder: Window = _window_with(_host.get_tree().root, window_id)
+		if holder != null:
+			window["node"] = str(holder.get_path())
+			_attribute(window, holder, placing, true)
+		else:
+			_unmark(window)
+		elements += _count(window)
+		unnamed += _unnamed_text(window)
+	var result: Dictionary = { "windows": windows, "elements": elements }
+	if not took.is_empty():
+		result["tookMsBy"] = took
+	_note_reading(result, placing, answer)
+	if elements <= windows.size():
+		var unbuilt: String = _tree_unbuilt()
+		if not unbuilt.is_empty():
+			return _refused(unbuilt)
+		result["_note"] = (
+			"The windows hold nothing a screen reader is told: Controls are in the tree, and "
+			+ "Node2D and Node3D are not unless the game creates elements for them."
+		)
+	elif unnamed > 0:
+		result["_note"] = (
+			(
+				"%d text element(s) on screen have no name, so a screen reader reads them as "
+				+ "nothing. Static text is read from its value, "
+				+ "DisplayServer.accessibility_update_set_value, and a name set on it is not read."
+			)
+			% unnamed
+		)
+	_narrow(result, params)
+	return result
+
+
+static func _narrow(result: Dictionary, params: Dictionary) -> void:
+	var under: String = str(params.get("node_path", "")).trim_suffix("/")
+	var said: String = str(params.get("says", ""))
+	var windows: Array = result.get("windows", [])
+	if not under.is_empty() or not said.is_empty():
+		var matched: int = 0
+		for window: Variant in windows:
+			if not window is Dictionary:
+				continue
+			var holder: Dictionary = window
+			if _matches(holder, under, said):
+				matched += 1
+				continue
+			var kept: Array = []
+			_outermost(holder, under, said, kept)
+			holder["children"] = kept
+			matched += kept.size()
+		result["matched"] = matched
+	var fields: Array = params.get("properties", [])
+	if not fields.is_empty():
+		for window: Variant in windows:
+			if window is Dictionary:
+				var holder: Dictionary = window
+				_keep_only(holder, fields)
+	var limit: int = GdhRead.as_int(params.get("limit", 0), 0)
+	if limit > 0:
+		var left: Array[int] = [limit]
+		var omitted: Array[int] = [0]
+		for window: Variant in windows:
+			if window is Dictionary:
+				var holder: Dictionary = window
+				_cut(holder, left, omitted)
+		if omitted[0] > 0:
+			result["omitted"] = omitted[0]
+	var counted: int = 0
+	for window: Variant in windows:
+		if window is Dictionary:
+			var holder: Dictionary = window
+			counted += _count(holder)
+	result["elements"] = counted
+
+
+static func _matches(element: Dictionary, under: String, said: String) -> bool:
+	if not under.is_empty():
+		var path: String = str(element.get("node", element.get("part_of", "")))
+		if path != under and not path.begins_with(under + "/"):
+			return false
+	if not said.is_empty():
+		for field: String in ["name", "value", "value_text"]:
+			if element.has(field) and GdhSays.matches(str(element[field]), said):
+				return true
+		return false
+	return true
+
+
+static func _outermost(element: Dictionary, under: String, said: String, kept: Array) -> void:
+	var children: Array = element.get("children", [])
+	for child: Variant in children:
+		if not child is Dictionary:
+			continue
+		var inner: Dictionary = child
+		if _matches(inner, under, said):
+			kept.append(inner)
+		else:
+			_outermost(inner, under, said, kept)
+
+
+static func _keep_only(element: Dictionary, fields: Array) -> void:
+	for key: Variant in element.keys():
+		if key != "children" and not fields.has(key):
+			var _dropped: bool = element.erase(key)
+	var children: Array = element.get("children", [])
+	for child: Variant in children:
+		if child is Dictionary:
+			var inner: Dictionary = child
+			_keep_only(inner, fields)
+
+
+static func _cut(element: Dictionary, left: Array[int], omitted: Array[int]) -> void:
+	var children: Array = element.get("children", [])
+	var kept: Array = []
+	for child: Variant in children:
+		if not child is Dictionary:
+			continue
+		var inner: Dictionary = child
+		if left[0] <= 0:
+			omitted[0] += _count(inner)
+			continue
+		left[0] -= 1
+		kept.append(inner)
+		_cut(inner, left, omitted)
+	element["children"] = kept
+
+
+static func _setting() -> String:
+	match GdhRead.as_int(
+		ProjectSettings.get_setting("accessibility/general/accessibility_support", 0), 0
+	):
+		1:
+			return "always"
+		2:
+			return "disabled"
+	return "auto"
+
+
+static func _count(element: Dictionary) -> int:
+	var total: int = 1
+	var children: Array = element.get("children", [])
+	for child: Variant in children:
+		if child is Dictionary:
+			var inner: Dictionary = child
+			total += _count(inner)
+	return total
+
+
+static func _note_elements(node: Node, made_by: Dictionary) -> void:
+	var element: RID = node.get_accessibility_element()
+	if element.is_valid():
+		made_by[element.get_id()] = node
+	for child: Node in node.get_children(true):
+		_note_elements(child, made_by)
+
+
+static func _window_with(node: Node, window_id: int) -> Window:
+	if node is Window:
+		var window: Window = node
+		if window.get_window_id() == window_id:
+			return window
+	for child: Node in node.get_children(true):
+		var found: Window = _window_with(child, window_id)
+		if found != null:
+			return found
+	return null
+
+
+static func _match(element: Dictionary, made_by: Dictionary, placing: GdhPlacing) -> void:
+	var children: Array = element.get("children", [])
+	for child: Variant in children:
+		if not child is Dictionary:
+			continue
+		var inner: Dictionary = child
+		var parts: Array = inner.get("element_id", [])
+		var _dropped: bool = inner.erase("element_id")
+		if parts.size() == 4:
+			placing.asked += 1
+			var node: Node = _made(parts, made_by)
+			if node != null:
+				placing.placed += 1
+				placing.shown[node.get_instance_id()] = true
+				inner["node"] = str(node.get_path())
+				inner[NODE_ID] = node.get_instance_id()
+				if node is Control:
+					var control: Control = node
+					if not control.tooltip_text.is_empty():
+						inner["tooltip"] = control.tooltip_text
+						placing.tooltips += 1
+		_match(inner, made_by, placing)
+
+
+static func _attribute(
+	element: Dictionary, holder: Node, placing: GdhPlacing, is_window: bool
+) -> void:
+	var children: Array = element.get("children", [])
+	for child: Variant in children:
+		if not child is Dictionary:
+			continue
+		var inner: Dictionary = child
+		if inner.has(NODE_ID):
+			var node: Node = instance_from_id(GdhRead.as_int(inner[NODE_ID], 0))
+			var _dropped: bool = inner.erase(NODE_ID)
+			_attribute(inner, node if node != null else holder, placing, false)
+			continue
+		var owners: Array[Node] = _owners_of(inner, holder, placing)
+		if owners.size() == 1:
+			inner["part_of"] = str(owners[0].get_path())
+		else:
+			inner["part_of"] = str(holder.get_path())
+			var paths: Array[String] = []
+			for owner: Node in owners:
+				paths.append(str(owner.get_path()))
+			inner["part_of_candidates"] = paths
+		var only_holder: bool = owners.size() == 1 and owners[0] == holder
+		if is_window and inner.get("role") == "text" and not inner.has("bounds") and only_holder:
+			inner["part"] = "announcement"
+		_attribute(inner, owners[0] if owners.size() == 1 else holder, placing, false)
+
+
+static func _owners_of(element: Dictionary, holder: Node, placing: GdhPlacing) -> Array[Node]:
+	var bounds: Variant = element.get("bounds")
+	if not bounds is Dictionary:
+		return [holder]
+	var box: Dictionary = bounds
+	var drawn: Rect2 = Rect2(
+		GdhRead.as_float(box.get("x", 0)),
+		GdhRead.as_float(box.get("y", 0)),
+		GdhRead.as_float(box.get("width", 0)),
+		GdhRead.as_float(box.get("height", 0))
+	)
+	var found: Array[Node] = []
+	_drawn_around(holder, drawn, placing, found)
+	if found.is_empty():
+		return [holder]
+	# A RichTextLabel's line ends in a zero-width space its text does not have.
+	var words: String = str(element.get("name", "")).replace(String.chr(0x200b), "").strip_edges()
+	if found.size() > 1 and not words.is_empty():
+		var saying: Array[Node] = []
+		for node: Node in found:
+			if _text_of(node).contains(words):
+				saying.append(node)
+		if not saying.is_empty():
+			return saying
+	return found
+
+
+static func _drawn_around(
+	node: Node, drawn: Rect2, placing: GdhPlacing, found: Array[Node]
+) -> void:
+	for child: Node in node.get_children(true):
+		if placing.shown.has(child.get_instance_id()):
+			continue
+		if child is CanvasItem:
+			var item: CanvasItem = child
+			if not item.is_visible_in_tree():
+				continue
+		var before: int = found.size()
+		_drawn_around(child, drawn, placing, found)
+		if found.size() > before or not child is Control:
+			continue
+		var control: Control = child
+		var around: Rect2 = control.get_screen_transform() * Rect2(Vector2.ZERO, control.size)
+		if around.grow(2.0).encloses(drawn):
+			found.append(control)
+
+
+static func _unmark(element: Dictionary) -> void:
+	var _dropped: bool = element.erase(NODE_ID)
+	var children: Array = element.get("children", [])
+	for child: Variant in children:
+		if child is Dictionary:
+			var inner: Dictionary = child
+			_unmark(inner)
+
+
+static func _text_of(node: Node) -> String:
+	if node is RichTextLabel:
+		var rich: RichTextLabel = node
+		return rich.get_parsed_text()
+	if "text" in node:
+		return str(node.get("text"))
+	return ""
+
+
+static func _made(parts: Array, made_by: Dictionary) -> Node:
+	var halves: Array[int] = []
+	for part: Variant in parts:
+		halves.append(GdhRead.as_int(part, 0) & 0xffffffff)
+	for at: int in [0, 2]:
+		var id: int = (halves[at] << 32) | halves[at + 1]
+		if made_by.has(id):
+			return made_by[id]
+	return null
+
+
+static func _unnamed_text(element: Dictionary) -> int:
+	var total: int = 0
+	if (
+		element.get("role") == "text"
+		and str(element.get("name", "")).is_empty()
+		and element.has("bounds")
+	):
+		total += 1
+	var children: Array = element.get("children", [])
+	for child: Variant in children:
+		if child is Dictionary:
+			var inner: Dictionary = child
+			total += _unnamed_text(inner)
+	return total
+
+
+static func _deadline(began_at: int, loaded_at: int, windows: int) -> int:
+	if loaded_at < 0:
+		return began_at + START_MS
+	return loaded_at + SETTLE_MS * maxi(1, windows) + WALK_SLACK_MS
+
+
+static func _marks(progress: String) -> Array:
+	var marks: Array = []
+	for line: String in progress.split("\n", false):
+		var words: PackedStringArray = line.strip_edges().split(" ", false)
+		if words.size() >= 2 and words[words.size() - 1].is_valid_int():
+			var stage: String = " ".join(words.slice(0, words.size() - 1))
+			marks.append([stage, words[words.size() - 1].to_int()])
+	return marks
+
+
+static func _reached(progress: String, started_ms: int, stopped_ms: int) -> String:
+	var marks: Array = _marks(progress)
+	var at: Dictionary = {}
+	var walks: int = 0
+	var last: String = ""
+	var last_at: int = 0
+	for mark: Array in marks:
+		var stage: String = mark[0]
+		if stage.begins_with("walked "):
+			walks += 1
+			last = stage.trim_prefix("walked ")
+			last_at = mark[1]
+		elif not at.has(stage):
+			at[stage] = mark[1]
+	if not at.has("began"):
+		return "PowerShell had not begun the client"
+	var began: int = at["began"] - started_ms
+	if not at.has("loaded") and not at.has("assemblies"):
+		return "PowerShell began the client after %d ms and was still loading UI Automation" % began
+	if not at.has("loaded"):
+		return (
+			(
+				"PowerShell began the client after %d ms and loaded UI Automation's assemblies in "
+				+ "%d ms, and was still setting up the description reader and the JSON serialiser"
+			)
+			% [began, at["assemblies"] - at["began"]]
+		)
+	var loaded: int = at["loaded"] - at["began"]
+	if walks == 0:
+		return (
+			(
+				"PowerShell began the client after %d ms and loaded UI Automation in %d ms, and the"
+				+ " first walk of the windows had not ended"
+			)
+			% [began, loaded]
+		)
+	var walked: String = (
+		(
+			"PowerShell began the client after %d ms and loaded UI Automation in %d ms, and the "
+			+ "windows were walked %d time%s, the last finding %s element%s and ending %d ms "
+			+ "before the client was stopped"
+		)
+		% [
+			began,
+			loaded,
+			walks,
+			"" if walks == 1 else "s",
+			last,
+			"" if last == "1" else "s",
+			stopped_ms - last_at,
+		]
+	)
+	if not at.has("answering"):
+		return walked
+	var answering: int = stopped_ms - at["answering"]
+	return walked + ", which had been writing the answer for %d ms" % answering
+
+
+static func _took(progress: String, started_ms: int, done_ms: int) -> Dictionary:
+	var at: Dictionary = {}
+	for mark: Array in _marks(progress):
+		var stage: String = mark[0]
+		if not at.has(stage):
+			at[stage] = mark[1]
+	if not at.has("began") or not at.has("loaded"):
+		return {}
+	return {
+		"start": at["began"] - started_ms,
+		"load": at["loaded"] - at["began"],
+		"walk": done_ms - at["loaded"],
+	}
+
+
+static func _refused(message: String) -> Dictionary:
+	return { "type": "error", "message": message }
+
+
+class GdhPlacing:
+	extends RefCounted
+	var asked: int = 0
+	var placed: int = 0
+	var tooltips: int = 0
+	var shown: Dictionary = {}

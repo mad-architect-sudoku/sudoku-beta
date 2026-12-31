@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where *)",
+      "Bash(godot *)",
+      "Bash(dir *)",
+      "Bash(npx *)",
+      "Bash(node *)",
+      "Bash(\"c:\\users\\oleg\\.ziva\\engines\\godot\\4.7.2\\godot.exe\" *)",
+      "Bash(timeout *)",
+      "Bash(powershell *)",
+      "Bash(python *)",
+      "artifact"
+    ]
+  },
+  "$version": 4
+}

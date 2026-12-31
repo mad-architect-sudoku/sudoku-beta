@@ -1,0 +1,329 @@
+pictureContext — контекст картинок предметов (иконок) для судоку Олега
+Дата фиксации: 2026-12-13. Этот файл — единый источник правды по стилю
+предметов. Если что-то ниже противоречит памяти/чатам — прав этот файл.
+
+====================================================================
+1. ГЛАВНЫЙ РАЗБОР: ЧТО ЗА РЕФЕРЕНС В РАННИХ ТЕМАХ (Sea / Japanese)
+====================================================================
+
+Ранние темы (act0: toys, sweets, sea, japanese, books, garden) нарисованы
+в стиле hand-painted inventory icon (в духе классических RPG: Warcraft /
+Torchlight / Diablo-инвентарь, скетч-арт инди-игр 2010-х).
+
+Признаки стиля — именно они делают предмет «сильным»:
+- Ракурс 3/4 (объект слегка повёрнут, видны верх/бок), НЕ строгий анфас.
+- Объём строится СКУЛЬПТУРНЫМИ плоскостями: светлая грань → полутень →
+  глубокая тень. Не плоская заливка и не фотореализм.
+- Свет всегда СВЕРХУ И СЛЕВА. Тени НЕ просто «тот же цвет темнее», а
+  hue-shift: оранжевый уходит в терракотово-бордовый, синий — в
+  фиолетово-синий и т.д.
+- Edge highlights: тонкие почти белые линии по гребням/рёбрам, обращённым
+  к свету. Именно они «продают» твёрдость и глянец материала.
+- Фактура — ШИРОКИМИ мазками-символами по форме предмета: грани камня,
+  зернистость риса, волокнистость нори, ворс/штриховка. НЕ мелкий шум.
+- Обводка живая, слегка неидеальная (variable line weight), тёмная, но не
+  стерильно-векторная. Внешний контур чуть толще внутреннего.
+- Иерархия деталей «большое — среднее — мелкое»: одна доминирующая масса,
+  вокруг средние формы, по краям мелочь. Никакой равномерной грязи.
+- Падающая тень/контактная окклюзия под объектом «приземляет» его.
+
+Эталоны (смотреть глазами, не по описанию):
+- res://assets/items/sea/shell.png      — кораллово-розовая гребешок-ракушка
+- res://assets/items/sea/star.png       — морская звезда (идеал стиля)
+- res://assets/items/sea/pebble.png     — гранёная галька
+- res://assets/items/sea/glass.png      — кристалл (грани + блики по рёбрам)
+- res://assets/items/japanese/onigiri.png, maki.png, tamago.png,
+  edamame.png, ginger.png, sauce.png    — суши-тема целиком
+- res://assets/items/toys/bear.png      — плюшевый мишка (шов, блики, фактура)
+
+ВАЖНАЯ ОГОВОРКА про 9×9:
+Микродетали ранних тем (трещинки, тонкие прожилки, десятки зёрен риса)
+в клетке 48 px превращаются в «кашу». Поэтому для 9×9 берём НЕ копию 1-в-1,
+а ГИБРИД (см. раздел 2): монолит + объём плоскостями + 2–3 крупных
+фактурных знака. Не переусердствовать ни в «фоторязбь», ни в «плоскую
+пиктограмму» — обе крайности уже были ошибками (раздел 5).
+
+====================================================================
+2. ТРИ СТИЛЕВЫХ ЛИНИИ ПРОЕКТА (не путать)
+====================================================================
+
+A) Ранние темы 4×4 / 6×6 (Sea, Japanese, toys, sweets, books, garden)
+   — чистый hand-painted как в разделе 1. Клетки крупные, детализация
+   допустима. Эти предметы НЕ перерисовывать под 9×9-правила.
+
+B) Кофе (act2, тема coffee) — ГОТОВО, НЕ ТРОГАТЬ.
+   Финальные файлы: res://assets/items/coffee/coffee_*.png (256×256).
+   Стиль: cel / Borderlands-комикс, толстая чёрная обводка, 2–3 тональные
+   плоскости, УНИКАЛЬНЫЙ доминантный цвет у каждого напитка:
+	 espresso — оранжевый, latte — синий, cappuccino — фиолетовый,
+	 raf — бирюзовый, matcha — розовый (+зелёный напиток),
+	 americano — жёлтый, cocoa — тёмно-красный,
+	 tea — белый/чайник золотой, iced — тёмное стекло.
+   На 9×9 смотрятся отлично (проверено на Poco M5). Менять не нужно.
+
+C) Сувениры (act2, тема souvenirs) — PAINTED-CEL ГИБРИД, ФИНАЛ v7.
+   Финальные файлы: res://assets/items/souvenirs/souvenir_*.png (512×512).
+   Формула: «кофейный монолит + уникальный цвет» (линия B) ПЛЮС
+   «объём плоскостями, свет слева сверху, hue-shift теней, блики по
+   гребням, 2–3 широких фактурных знака» (линия A). Без микрошума,
+   без плоских пиктограмм.
+   Доминантные цвета v7 (все разные, дублей нет):
+	 globe — голубой купол + коричневая подставка
+	 eiffel — фиолетовый
+	 postcard — жёлтая карточка + зелёная пальма
+	 shell — оранжево-терракотовая ракушка
+	 bear — тёплый коричневый
+	 mug — бирюзовая кружка + белая волна
+	 nutcracker — тёмно-зелёный мундир + чёрная шапка + белая борода
+	 keychain — ярко-розовое сердце + серебристое кольцо
+	 matryoshka — красный + жёлтый цветок
+
+====================================================================
+3. ПРОМПТЫ v7 (СУВЕНИРЫ) — ТОЧНЫЕ ФОРМУЛИРОВКИ, ДАВШИЕ ФИНАЛ
+====================================================================
+
+Все генерировались как sprite 512×512, finish=smooth, ОДИН объект на
+сплошном ЧЁРНОМ фоне, без текста. Общие хвосты ниже уже вшиты в каждый
+промпт; индивидуальные части — до точки «One object only».
+
+[ОБЩИЙ ХВОСТ v7]
+"One object only, monolithic silhouette filling most of frame,
+thick dark outline, painterly cel shading with sculpted planes
+(NOT flat vector, NOT photorealistic). Solid BLACK background, no text."
+У shell/eiffel/postcard/bear/mug/nutcracker/keychain/matryoshka хвост
+дополнен запретами под предмет (см. ниже).
+
+1) souvenir_shell_v7.png — РАКУШКА (главный кейс сравнения с морем)
+"One single hand-painted game inventory icon: a scallop seashell in
+three-quarter view tilted slightly, built from 5-6 LARGE rounded ribs
+like thick rollers, each rib is a sculpted volume with a bright
+highlight strip down its center and a deep warm shadow in the groove
+between ribs, light from upper left, shadows shift from orange into
+terracotta and burgundy, a few broad painterly growth-line strokes
+across the ribs, small ear hinges at the base, glossy wet sheen on
+the rib crests. One object only, monolithic silhouette filling most
+of frame, thick dark warm-brown outline, painterly cel shading with
+sculpted planes (NOT flat vector, NOT photorealistic, NO white stripe
+decals, NO micro cracks, NO noise). Solid BLACK background, no text."
+
+2) souvenir_globe_v7.png — СНЕЖНЫЙ ШАР
+"One single hand-painted game inventory icon: a snow globe in
+three-quarter view, glass dome with a soft blue gradient depth and one
+big curved white shine streak on the upper left, light from upper
+left, inside the dome ONE simple white winter cabin with a red roof
+built from sculpted planes (no trees, no snowflakes, no tiny details),
+wooden base with broad wood-grain strokes and a warm shadow side.
+One object only, monolithic silhouette filling most of frame, thick
+dark outline, painterly cel shading with sculpted planes and
+hue-shifted shadows (NOT flat vector, NOT photorealistic).
+Solid BLACK background, no text."
+
+3) souvenir_eiffel_v7.png — ЭЙФЕЛЕВА БАШНЯ
+"One single hand-painted game inventory icon: the Eiffel Tower in
+three-quarter view, chunky solid sculpted form built from large
+planes, violet-purple metal with warm light from upper left, bright
+edge highlights along the left silhouette and platform edges, deep
+plum shadows on the right side, visible arched legs and two platforms
+as solid masses, slight painterly brush texture, no fine lattice
+detail. One object only, monolithic silhouette filling most of frame,
+thick dark outline, painterly cel shading with sculpted planes
+(NOT flat vector, NOT photorealistic). Solid BLACK background, no text."
+
+4) souvenir_postcard_v7.png — ОТКРЫТКА
+"One single hand-painted game inventory icon: a slightly tilted
+yellow postcard in three-quarter view, thick dark border, on the card
+ONE bold palm tree built from sculpted planes — thick curved trunk
+with a warm shadow side and a few LARGE simple fronds, each frond a
+solid mass with a light edge and a teal-green shadow plane, light
+from upper left, painterly paper texture with a couple of broad tone
+strokes. One object only, monolithic silhouette filling most of frame,
+thick dark outline, painterly cel shading (NOT flat vector, NO thin
+leaf veins, NO tiny details, NO stamp, NO text).
+Solid BLACK background."
+
+5) souvenir_bear_v7.png — МИШКА
+"One single hand-painted game inventory icon: a plush teddy bear
+sitting in three-quarter view, soft sculpted volumes with big planes
+of light and shadow, warm brown fur with a few broad fur-stroke
+textures, cream muzzle and belly with soft shadow occlusion under
+the chin and arms, dark glossy nose and bead eyes with tiny white
+highlights, one visible stitched seam line down the belly, light from
+upper left. One object only, monolithic silhouette filling most of
+frame, thick dark warm outline, painterly cel shading with sculpted
+planes (NOT flat vector, NOT photorealistic, NO fine fur noise).
+Solid BLACK background, no text."
+
+6) souvenir_mug_v7.png — КРУЖКА
+"One single hand-painted game inventory icon: a teal ceramic souvenir
+mug in three-quarter view with a big thick handle on the right,
+sculpted cylindrical volume built from large planes, light from upper
+left with bright glossy streak highlights on the left wall and rim,
+deep teal-green shadow planes on the right, ONE bold white ocean wave
+painted across the front built as a solid sculpted shape with its own
+light and shadow planes, glossy ceramic glints. One object only,
+monolithic silhouette filling most of frame, thick dark outline,
+painterly cel shading with sculpted planes (NOT flat vector, NOT
+photorealistic, NO fine cracks). Solid BLACK background, no text."
+
+7) souvenir_nutcracker_v7.png — ЩЕЛКУНЧИК
+"One single hand-painted game inventory icon: a wooden nutcracker
+figurine shown from the waist up in three-quarter view, WIDE blocky
+sculpted form — tall black hat, big simple face with dot eyes and
+rosy cheeks, one large white beard as a sculpted triangular mass with
+light on its left plane and grey-blue shadow on the right, green coat
+as large sculpted planes with a warm highlight side and a deep green
+shadow side, absolutely no buttons, no epaulettes, no belt, no trim,
+no teeth details. One object only, monolithic silhouette filling most
+of frame, thick dark outline, painterly cel shading with sculpted
+planes (NOT flat vector pictogram, NOT photorealistic).
+Solid BLACK background, no text."
+
+8) souvenir_keychain_v7.png — БРЕЛОК-СЕРДЦЕ
+"One single hand-painted game inventory icon: a chunky pink
+heart-shaped keychain pendant hanging from a thick silver ring, heart
+is one big sculpted solid mass NOT flat — faceted planes like a cut
+gemstone, light from upper left with a bright pink highlight plane on
+the upper left facets and a deep magenta shadow plane on the lower
+right, glossy metal ring with strong specular streaks, small connector
+link. One object only, monolithic silhouette filling most of frame,
+thick dark outline, painterly cel shading with sculpted planes
+(NOT flat vector, NOT photorealistic, NO tiny charms, NO bell).
+Solid BLACK background, no text."
+
+9) souvenir_matryoshka_v7.png — МАТРЁШКА
+"One single hand-painted game inventory icon: a Russian matryoshka
+nesting doll in three-quarter view, glossy lacquered wood with
+sculpted pear-shaped volume, RED headscarf and dress built from large
+planes — bright scarlet light plane on the upper left, deep burgundy
+shadow crescent on the right, a big curved white shine streak down
+the left side, simple painted face with dot eyes and rosy cheeks, ONE
+bold yellow flower painted on the belly as a solid sculpted shape, a
+couple of broad lacquer strokes. One object only, monolithic
+silhouette filling most of frame, thick dark outline, painterly cel
+shading with sculpted planes (NOT flat vector, NOT photorealistic,
+NO fine folk ornament noise). Solid BLACK background, no text."
+
+Почему эти промпты сработали (правила на будущее):
+- «hand-painted game inventory icon» + «three-quarter view» задают
+  ракурс и живописность; без них генератор даёт анфас-стикер.
+- «sculpted planes / sculpted volume» + запрет «NOT flat vector»
+  заставляют строить объём гранями, а не заливкой.
+- «light from upper left» + hue-shift тени называются ЯВНО.
+- Запреты микрошума поимённо (NO micro cracks / NO thin veins /
+  NO fine lattice / NO buttons) — генератор иначе их добавляет сам.
+- Сложный предмет = крупный план (nutcracker по пояс, shell крупным
+  планом), а не весь объект целиком мелко.
+- Один объект — без сцен (чайник ≠ чайник+чашка+пар).
+
+====================================================================
+4. ПАЙПЛАЙН ОБРАБОТКИ (ФАЙЛЫ И ПРОВЕРКИ)
+====================================================================
+
+Исходники v7: res://assets/generated/souvenir_*_v7.png (512×512).
+Финал для игры: res://assets/items/souvenirs/souvenir_*.png.
+
+ВАЖНО ПРО ФИНАЛ v7: файлы в items/souvenirs/ — это БАЙТ-В-БАЙТ копии
+v7-исходников (проверено md5 2026-12-13, 9/9 совпадают), переложенные
+вручную пользователем и проверенные им на Poco M5. Конвертер
+make_souvenir_icons.gd на v7 НЕ прогонялся: он всё ещё указывает на
+старые версии (globe v4, eiffel v2, postcard v6, shell v2, bear v2,
+mug v2, nutcracker v5, keychain v3, matryoshka v2) и пишет 256×256.
+Если когда-то понадобится пересборка — сначала обновить PAIRS на v7.
+
+v7 уже 512×512 с прозрачными углами (corner alpha=0 у всех девяти),
+повторная обработка только испортит объём ресайзом. НЕ прогонять
+конвертер по v7 без причины.
+
+Стандартный кофе-пайплайн (для новых тем 256×256, НЕ для v7 выше):
+1) Генерация на ЧЁРНОМ фоне (sprite, smooth).
+2) Конвертер: непрозрачные пиксели (a>=0.98) НЕ трогать — чёрный
+   контур генератора сохранять как есть! Иначе контур «съедается».
+   Только полупрозрачные (a<0.98): ключ фона по яркости lum*6,
+   распаковка цвета c/a. Потом crop+pad 14, bbox в общий квадрат
+   FIT×FIT по центру кадра (единый масштаб темы), resize 256.
+3) Переимпорт в редакторе (@tool-сцена reimport_*.gd):
+   EditorInterface.get_resource_filesystem().reimport_files([...]).
+   Файловая система сама внешние PNG не подхватывает.
+4) Проверка: corner alpha == 0; сравнение raw Image.load_from_file
+   с импортированной текстурой; живой запуск доски на телефоне.
+
+Раскладка по папкам (сделана 2026-12-13):
+- Предметы: res://assets/items/<тема>/<id>.png
+  (toys, sweets, sea, japanese, books, garden, test_classic,
+   coffee, souvenirs). Предметы, переиспользуемые между темами
+  (act1 test_classic берёт car/bear/shell из act0), продублированы
+  файлами в папке своей темы — у каждой темы свои картинки.
+- Резолвер пути — ОДИН, в Levels: Levels.item_path(id) /
+  Levels.item_texture(id). Он сканирует папки тем при загрузке и
+  строит карту id→путь. Плоского "items/<id>.png" в коде больше нет;
+  board.gd, scenes/map.gd и onboarding.gd ходят только через резолвер.
+- Арт: res://assets/art/common/ (логотипы, Аканэ, Микан, bg_title),
+  res://assets/art/coffee/ (barista, cafe_bg — VN-подводка кофе).
+
+====================================================================
+5. ИСТОРИЯ ОШИБОК (ЧТОБЫ НЕ ПОВТОРЯТЬ)
+====================================================================
+
+1) Первая генерация сувениров (v1): «шевелёнка» — тонкие кольца брелка,
+   ажурная башня, пейзаж+марка на открытке, домик/снежинки в шаре,
+   пуговицы/эполеты у щелкунчика. На 48 px = визуальный шум.
+   Плюс дубли цветов: nutcracker+matryoshka оба красные,
+   mug+globe оба голубые, bear+eiffel оба тёмно-коричневые.
+   Плюс разный визуальный вес (кружка крупная, брелок тонкий).
+2) Лечение «только монолиты» (v2–v6): ушла рябь и дубли цветов,
+   появился общий bbox 200×200, но тема скатилась в ПЛОСКИЕ
+   ПИКТОГРАММЫ. Худший случай — souvenir_shell (оранжевый веер с белыми
+   полосами на 48 px = дорожный знак) и souvenir_nutcracker v5
+   (человечек из прямоугольников). Читаемо, но визуально слабее
+   морской ракушки и кофейных чашек — пользователь это и заметил.
+3) Финал v7 (painted-cel гибрид, раздел 2C/3): объём плоскостями,
+   свет слева сверху, блики по гребням, материал широкими мазками,
+   при этом монолит и уникальный цвет у каждого. Принято пользователем,
+   проверено на Poco M5 (скриншот доски 9×9, 2026-12-13).
+
+Вывод одной строкой: для 9×9 нужен painted-cel гибрид; плоская
+пиктограмма читается, но проигрывает по «дороговизне» соседним темам,
+а фото-детальность на 48 px превращается в грязь.
+
+====================================================================
+6. БЫСТРАЯ ПАМЯТКА ДЛЯ НОВЫХ ТЕМ
+====================================================================
+
+- Сначала смотреть эталоны глазами: sea/* и japanese/* (раздел 1).
+- Промпт: hand-painted inventory icon + three-quarter + sculpted
+  planes + light upper left + hue-shift + запреты микрошума поимённо
+  + один объект на чёрном фоне (шаблон — раздел 3).
+- У каждого предмета темы — СВОЙ доминантный цвет; проверять пары
+  «красный/розовый», «голубой/бирюзовый» особенно внимательно.
+- Сложное показывать крупно (по пояс), простое — целиком.
+- Проверка финала: лист 256/512 + уменьшенные до 48 px рядом с
+  bear/caramel (coffee-эталон) и sea/shell; затем живая доска.
+- Кофе (items/coffee/) — эталон линии B, не перерисовывать.
+  Ранние темы 4×4/6×6 — эталон линии A, не «упрощать» под 9×9.
+
+===================================================================
+7. ФОНЫ (VN-подводка + фон доски) — СТИЛЬ И КОНВЕНЦИЯ
+===================================================================
+
+Фон темы живёт в res://assets/art/<тема>/<тема>_bg.png (720x1280,
+портрет 9:16) и подключается полем vn_bg в data/onboarding.json.
+Исключение: coffee = assets/art/coffee/cafe_bg.png. У souvenirs
+рабочий souvenirs_bg.png, home_bg/home_bg2 — запасные, не подключены.
+Один и тот же файл служит и VN-подводкой, и фоном доски (board.gd),
+поэтому ЦЕНТР кадра должен быть спокойным и малодетальным.
+
+Готовые фоны (стиль-эталоны): toys, sweets, sea, japanese, books,
+garden, coffee, souvenirs, sport (sport — только доска, без VN).
+
+Стиль фона:
+- Hand-painted comic cel, графический роман: жирная чёрная обводка
+  переменной толщины, штриховка/кросс-штриховка, жёсткие плоские
+  тональные плоскости + мягкие тёплые градиенты света/неба.
+- Палитра тёплая медово-янтарная (мёд, карамель, дерево, крем,
+  терракота) + один-два акцента темы (бирюза моря, зелень сада).
+- Свет: тёплое солнце сверху слева (окно, закат), длинные мягкие
+  тени; уютная ностальгическая атмосфера, «пустая комната» после уроков.
+- Композиция: вид от первого лица, лёгкая перспектива в глубину;
+  детальный передний план внизу, фон вверху; детали по краям
+  (окно слева, полки справа...), центр — пустая стена/пол/стол.
+- НИКОГО, никакого текста/букв/логотипов/знаков. Без людей вообще.

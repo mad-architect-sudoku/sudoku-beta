@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cci6ohtgfnru1"]
+
+[sub_resource type="GDScript" id="GDScript_oub5q"]
+script/source = "@tool
+extends Node
+## Переимпорт новой комнаты и Микана в коробке.
+
+func _ready() -> void:
+	var files: PackedStringArray = PackedStringArray([
+		\"res://assets/art/souvenirs/home_bg.png\",
+		\"res://assets/art/common/mikan_vn.png\",
+	])
+	EditorInterface.get_resource_filesystem().reimport_files(files)
+	print(\"REIMPORT_HOME2_DONE\")
+"
+
+[node name="ReimportHome2" type="Node" unique_id=587413781]
+script = SubResource("GDScript_oub5q")

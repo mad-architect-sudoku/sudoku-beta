@@ -1,0 +1,89 @@
+{
+  "name": "Пролог · Детство",
+  "themes": [
+	{
+	  "id": "toys",
+	  "name": "Игрушки в детском саду",
+	  "items": ["toys_car", "toys_cube", "toys_ball", "toys_bear"],
+	  "size": 4,
+	  "region_type": "classic",
+	  "bw": 2,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "sweets",
+	  "name": "Сладости",
+	  "items": ["sweets_caramel", "sweets_marmalade", "sweets_chocolate", "sweets_lollipop"],
+	  "size": 4,
+	  "region_type": "classic",
+	  "bw": 2,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "sea",
+	  "name": "Поездка на море",
+	  "items": ["sea_shell", "sea_star", "sea_pebble", "sea_glass"],
+	  "size": 4,
+	  "region_type": "jigsaw",
+	  "bw": 2,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "japanese",
+	  "name": "Японский обед",
+	  "items": ["japanese_onigiri", "japanese_maki", "japanese_tamago", "japanese_edamame", "japanese_ginger", "japanese_sauce"],
+	  "size": 6,
+	  "region_type": "classic",
+	  "bw": 2,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "books",
+	  "name": "Коробки с книгами",
+	  "items": ["books_fairy", "books_detective", "books_textbook", "books_comic", "books_dictionary", "books_atlas"],
+	  "size": 6,
+	  "region_type": "classic",
+	  "bw": 3,
+	  "bh": 2,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	},
+	{
+	  "id": "garden",
+	  "name": "Огород",
+	  "items": ["garden_tomato", "garden_carrot", "garden_cucumber", "garden_beet", "garden_cabbage", "garden_onion"],
+	  "size": 6,
+	  "region_type": "jigsaw",
+	  "bw": 2,
+	  "bh": 3,
+	  "levels": [
+		{ "difficulty": "easy" },
+		{ "difficulty": "medium" },
+		{ "difficulty": "hard" }
+	  ]
+	}
+  ]
+}

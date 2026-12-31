@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c1l8s4f1cnjn1"]
+
+[sub_resource type="GDScript" id="GDScript_katqo"]
+script/source = "@tool
+extends Node
+## Переимпорт фона дома и Микана после обработки конвертером.
+
+func _ready() -> void:
+	var files: PackedStringArray = PackedStringArray([
+		\"res://assets/art/souvenirs/home_bg.png\",
+		\"res://assets/art/common/mikan_vn.png\",
+	])
+	EditorInterface.get_resource_filesystem().reimport_files(files)
+	print(\"REIMPORT_HOME_DONE\")
+"
+
+[node name="ReimportHome" type="Node" unique_id=1925500924]
+script = SubResource("GDScript_katqo")

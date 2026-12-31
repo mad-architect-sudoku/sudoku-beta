@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bafnxuktepfg5"]
+
+[ext_resource type="Script" uid="uid://c5wso3p72laj6" path="res://scripts/tools/make_cleanup.gd" id="1_rigay"]
+
+[node name="Node" type="Node" unique_id=834415267]
+script = ExtResource("1_rigay")

@@ -1,0 +1,17 @@
+{
+  "economy": {
+    "daily_reward": 50,
+    "hint_cost": 25,
+    "rewards": {
+      "easy": 15,
+      "hard": 40,
+      "medium": 25
+    },
+    "star_bonus": {
+      "2": 5,
+      "3": 15
+    },
+    "star_gate": 36,
+    "start_coins": 100
+  }
+}

@@ -1,0 +1,363 @@
+extends RefCounted
+
+const GdhRead = preload("reading.gd")
+const GdhValues = preload("runtime_values.gd")
+const GdhPlaces = preload("runtime_places.gd")
+const GdhScreen = preload("runtime_screen.gd")
+const GdhPictures = preload("picture_saves.gd")
+const ZOOM_MOST: int = 16
+
+var _host: Node
+var _values: GdhValues
+
+
+func _init(host: Node, values: GdhValues) -> void:
+	_host = host
+	_values = values
+
+
+func capture_screenshot(params: Dictionary) -> Dictionary:
+	return await _capture(_host.get_tree().root, params, true)
+
+
+func capture_viewport(params: Dictionary) -> Dictionary:
+	var viewport_path: String = str(params.get("viewportPath", ""))
+	if viewport_path.is_empty():
+		return await capture_screenshot(params)
+
+	var standing: Dictionary = GdhValues.node_at(_host.get_tree().root, viewport_path)
+	if standing.has("message"):
+		return standing
+	var node: Node = standing["node"]
+	if not node is Viewport:
+		return { "type": "error", "message": "Node is not a Viewport: " + viewport_path }
+	var viewport: Viewport = node
+	# A hidden or minimised window holds no frame, and asking for its image logs an engine error.
+	if viewport is Window and viewport != _host.get_tree().root:
+		var window: Window = viewport
+		if not window.visible:
+			return {
+				"type": "error",
+				"message":
+				(
+					(
+						"The Window at %s is hidden, so nothing is drawn to it. Show it (its "
+						+ "visible property) and ask again."
+					)
+					% viewport_path
+				),
+			}
+		if not window.can_draw():
+			return {
+				"type": "error",
+				"message":
+				(
+					(
+						"Nothing is being drawn to the Window at %s, which is minimised. Restore "
+						+ "it and ask again."
+					)
+					% viewport_path
+				),
+			}
+	if not viewport is SubViewport:
+		return await _capture(viewport, params)
+	# Drawn now: a SubViewport the game does not redraw every frame keeps its last frame.
+	var sub: SubViewport = viewport
+	var mode: SubViewport.UpdateMode = sub.render_target_update_mode
+	if mode == SubViewport.UPDATE_ALWAYS or not _host.get_tree().root.can_draw():
+		return await _capture(viewport, params)
+	# Asked for before the wait: in low-processor mode a still game draws no frame of its own.
+	sub.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	var answer: Dictionary = await _capture(viewport, params)
+	sub.render_target_update_mode = mode
+	return answer
+
+
+func _lay_native_windows(image: Image) -> void:
+	var root: Window = _host.get_tree().root
+	if root.gui_embed_subwindows:
+		return
+	var pending: Array[Node] = [root]
+	while not pending.is_empty():
+		var node: Node = pending.pop_back()
+		var children: Array[Node] = node.get_children(true)
+		for index: int in range(children.size() - 1, -1, -1):
+			pending.append(children[index])
+		if node == root or not node is Window:
+			continue
+		var window: Window = node
+		if not window.visible or window.is_embedded() or not window.can_draw():
+			continue
+		var drawn: Image = window.get_texture().get_image()
+		if drawn == null or drawn.is_empty():
+			continue
+		drawn.convert(image.get_format())
+		image.blend_rect(
+			drawn, Rect2i(Vector2i.ZERO, drawn.get_size()), window.position - root.position
+		)
+
+
+func _cut_asked(params: Dictionary, in_window: bool) -> Dictionary:
+	var region_given: Variant = params.get("region")
+	var node_path: String = str(params.get("nodePath", ""))
+	var zoom: int = GdhRead.as_int(params.get("zoom", 1), 1)
+	var sized: bool = (
+		GdhRead.as_int(params.get("width", 0)) > 0 or GdhRead.as_int(params.get("height", 0)) > 0
+	)
+	if region_given != null and not node_path.is_empty():
+		return _refused("region and nodePath each name the part to capture. Give one of them")
+	if (region_given != null or not node_path.is_empty()) and not in_window:
+		return _refused(
+			(
+				"region and nodePath are in the window's pixels, and this viewport's texture is in "
+				+ "its own: capture the screen with them, or this viewport whole"
+			)
+		)
+	if zoom < 1 or zoom > ZOOM_MOST:
+		return _refused(
+			"zoom is a whole factor from 1 to %d, and %d was asked for" % [ZOOM_MOST, zoom]
+		)
+	if zoom > 1 and sized:
+		return _refused(
+			(
+				"zoom enlarges by a whole factor and keeps every pixel square, and width and "
+				+ "height scale to a size. Give one or the other"
+			)
+		)
+	var asked: Dictionary = { "zoom": zoom }
+	if region_given != null:
+		var region: Variant = region_of(_values, region_given)
+		if region == null:
+			var shape: String = (
+				"region is a rectangle in window pixels with an area: x, y, width and height, or "
+				+ "the window rectangle runtime_inspect rect answers, passed back as it came. %s "
+				+ "is neither"
+			)
+			return _refused(shape % JSON.stringify(region_given))
+		asked["region"] = region
+	if not node_path.is_empty():
+		var standing: Dictionary = GdhValues.node_at(_host.get_tree().root, node_path)
+		if standing.has("message"):
+			return standing
+		asked["node_path"] = node_path
+	return asked
+
+
+static func _refused(message: String) -> Dictionary:
+	return { "type": "error", "message": message }
+
+
+static func region_of(values: GdhValues, given: Variant) -> Variant:
+	if not given is Dictionary:
+		return null
+	var fields: Dictionary = given
+	fields = fields.duplicate()
+	if not fields.has("_type"):
+		fields["_type"] = "Rect2"
+	var rebuilt: Variant = values.deserialize(fields)
+	var region: Rect2
+	if rebuilt is Rect2:
+		region = rebuilt
+	elif rebuilt is Rect2i:
+		var whole: Rect2i = rebuilt
+		region = Rect2(whole)
+	else:
+		return null
+	if not region.has_area():
+		return null
+	return region
+
+
+static func drawn_rect_of(node: Node) -> Variant:
+	if node is Control:
+		var control: Control = node
+		return GdhScreen.rect_in_window(
+			control.get_viewport(),
+			control.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, control.size)
+		)
+	if node is Node3D:
+		var spatial: Node3D = node
+		var found: Dictionary = GdhPlaces.in_frame(spatial)
+		if not found.has("rect"):
+			return (
+				"%s is not drawn by any current camera, so it covers nothing on screen"
+				% node.get_path()
+			)
+		var covered: Rect2 = found["rect"]
+		return GdhScreen.rect_in_window(spatial.get_viewport(), covered)
+	if node is Node2D and node.has_method("get_rect"):
+		var item: Node2D = node
+		var own: Rect2 = item.call("get_rect")
+		return GdhScreen.rect_in_window(
+			item.get_viewport(), item.get_global_transform_with_canvas() * own
+		)
+	var no_extent: String = (
+		"%s is a %s, which has a position on screen and no extent. Give region around the point "
+		+ "runtime_inspect rect answers for it"
+	)
+	return no_extent % [node.get_path(), node.get_class()]
+
+
+static func in_picture(region: Rect2, window: Vector2i, drawn: Vector2i) -> Rect2i:
+	return widened(region, window, drawn).intersection(Rect2i(Vector2i.ZERO, drawn))
+
+
+static func widened(region: Rect2, window: Vector2i, drawn: Vector2i) -> Rect2i:
+	var scale: Vector2 = Vector2.ONE
+	if window.x > 0 and window.y > 0:
+		scale = Vector2(drawn) / Vector2(window)
+	var start: Vector2 = (region.position * scale).floor()
+	var end: Vector2 = (region.end * scale).ceil()
+	return Rect2i(Vector2i(start), Vector2i(end - start))
+
+
+static func in_window_pixels(picture: Rect2i, window: Vector2i, drawn: Vector2i) -> Dictionary:
+	var scale: Vector2 = Vector2.ONE
+	if drawn.x > 0 and drawn.y > 0 and window.x > 0 and window.y > 0:
+		scale = Vector2(window) / Vector2(drawn)
+	var start: Vector2 = Vector2(picture.position) * scale
+	var size: Vector2 = Vector2(picture.size) * scale
+	return { "x": start.x, "y": start.y, "width": size.x, "height": size.y }
+
+
+static func cut(image: Image, picture: Rect2i, zoom: int) -> Image:
+	var part: Image = image.get_region(picture)
+	if zoom > 1:
+		part.resize(part.get_width() * zoom, part.get_height() * zoom, Image.INTERPOLATE_NEAREST)
+	return part
+
+
+func _capture(viewport: Viewport, params: Dictionary, with_windows: bool = false) -> Dictionary:
+	var requested_path: String = str(params.get("output_path", ""))
+	if requested_path.is_empty():
+		return { "type": "error", "message": "output_path required" }
+	var asked: Dictionary = _cut_asked(params, with_windows)
+	if asked.has("message"):
+		return asked
+
+	var undrawn: Dictionary = _undrawn()
+	if not undrawn.is_empty():
+		return undrawn
+
+	# Until a frame has been drawn the texture is blank on one machine and solid white on another.
+	while Engine.get_frames_drawn() == 0:
+		await _host.get_tree().process_frame
+
+	var viewport_texture: ViewportTexture = viewport.get_texture()
+	if viewport_texture == null:
+		return { "type": "error", "message": "No viewport texture available" }
+
+	var image: Image = viewport_texture.get_image()
+	if image == null:
+		return { "type": "error", "message": "Failed to capture viewport image" }
+	if with_windows:
+		_lay_native_windows(image)
+
+	var described: Dictionary = {}
+	var region: Variant = asked.get("region")
+	if asked.has("node_path"):
+		var node_path: String = asked["node_path"]
+		region = _node_region(node_path, described)
+		if region is Dictionary:
+			return region
+	if region != null:
+		var picked: Variant = _cut_to(image, region, described)
+		if picked is Dictionary:
+			return picked
+		image = picked
+	var zoom: int = asked["zoom"]
+	image = _sized(image, zoom, params, described)
+
+	var screenshot_path: String = requested_path
+	if screenshot_path.begins_with("user://") or screenshot_path.begins_with("res://"):
+		screenshot_path = ProjectSettings.globalize_path(screenshot_path)
+	# Saving into a folder the server already removed raises an engine error that counts against the
+	# game.
+	if not DirAccess.dir_exists_absolute(screenshot_path.get_base_dir()):
+		return _refused(
+			(
+				(
+					"The folder to save the capture in, %s, is gone: the server that asked for it "
+					+ "stopped waiting"
+				)
+				% screenshot_path.get_base_dir()
+			)
+		)
+	var answer: Dictionary = GdhPictures.saved(image, screenshot_path)
+	answer.merge(described)
+	return answer
+
+
+func _undrawn() -> Dictionary:
+	if DisplayServer.get_name() == "headless":
+		return {
+			"type": "error",
+			"message":
+			(
+				"This game runs headless, so it has no window and draws nothing to capture. Start "
+				+ "it with a window (editor_run start with headless false) to capture it."
+			),
+		}
+	if not _host.get_tree().root.can_draw():
+		return {
+			"type": "error",
+			"message":
+			(
+				"Nothing is being drawn to the game's window because it is minimised. The texture "
+				+ "still holds the last frame that was drawn, so this and every capture after it "
+				+ "would be that frame. Restore the window and ask again."
+			),
+		}
+	return {}
+
+
+func _node_region(node_path: String, described: Dictionary) -> Variant:
+	var standing: Dictionary = GdhValues.node_at(_host.get_tree().root, node_path)
+	if standing.has("message"):
+		return standing
+	var node: Node = standing["node"]
+	var placed: Variant = drawn_rect_of(node)
+	if placed is String:
+		var why: String = placed
+		return _refused(why)
+	if not GdhScreen.shown(node):
+		described["note"] = (
+			"%s is hidden, so this is what is drawn where it would be rather than the node"
+			% node_path
+		)
+	return placed
+
+
+func _cut_to(image: Image, region: Variant, described: Dictionary) -> Variant:
+	var asked_region: Rect2 = region
+	var window: Vector2i = _host.get_tree().root.size
+	var picture_size: Vector2i = image.get_size()
+	var whole: Rect2i = widened(asked_region, window, picture_size)
+	var picture: Rect2i = whole.intersection(Rect2i(Vector2i.ZERO, picture_size))
+	if not picture.has_area():
+		return _refused(
+			(
+				"The region at %s, %s pixels across, is outside the window, which is %dx%d pixels"
+				% [asked_region.position, asked_region.size, window.x, window.y]
+			)
+		)
+	described["region"] = in_window_pixels(picture, window, picture_size)
+	if picture != whole:
+		described["clipped"] = true
+	if picture_size != window:
+		described["drawnAt"] = { "width": picture_size.x, "height": picture_size.y }
+	return cut(image, picture, 1)
+
+
+static func _sized(image: Image, zoom: int, params: Dictionary, described: Dictionary) -> Image:
+	if zoom > 1:
+		described["zoom"] = zoom
+		return cut(image, Rect2i(Vector2i.ZERO, image.get_size()), zoom)
+	var drawn: Vector2i = Vector2i(image.get_width(), image.get_height())
+	var target: Vector2i = GdhPictures.scaled_to(
+		drawn, GdhRead.as_int(params.get("width", 0)), GdhRead.as_int(params.get("height", 0))
+	)
+	if target != drawn:
+		image.resize(target.x, target.y)
+	return image
